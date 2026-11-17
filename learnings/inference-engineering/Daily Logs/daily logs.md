@@ -389,3 +389,34 @@ Watched the Andrej's video once. I need to read the "Attention is all you need" 
 Timespent: 1 hour
 
 Finished reading the architecture part of the transformer paper and understood the encoder-decoder style and how it's done. Tomorrow I need to know about the parts which I am going to implement and it's shape architecture. It's much more important. Once that's done, I should be able to write code faster.
+
+## 2026-11-12
+
+Timespent: 30 mins scattered
+
+I have written the building blocks, saw it's size and overall architecture is working properly. Tomorrow, I have to move architecture to proper file, write generate function & test it, find loss and try to optimize for small network.
+
+## 2026-11-13, 14 & 15
+
+Timespent: 3-4 hours across days
+
+I did move the architecture to proper files, wrote generate functions. Tested diff configs and logged the result in the [session14_trainlog.md](../Month%204/session14_trainlog.md) file. Training in the GPU was learning moment for me, in terms of having proper moving of data to device, time taken for the huge architecture model to train (6M, 9M param models).
+
+At the end, claude code told me that I have to use AdamW optimizer, I didn't know why. So I thought of learning SGD, Adam and then AdamW.. So started the same. Claude suggested 7 parts, out of which I have finished part 1. I have 5 exact days to finish Month 4. 
+
+2 days to finish learning optimizers
+2 days to apply those chagnes to the transformer and finish month 4
+
+Tomorrow, I have to finish part 2 and 3. I must wake up at 5AM as I slept well today
+
+## 2026-11-16
+
+Timespent: 1 hour
+
+I tried the snippet2. But it's time consuming. So I reiterated to work from SGD -> AdamW with simple concepts. I must finish it tomorrow.
+
+## 2026-11-17
+
+Timespent: 1 hour
+
+Wokeup late. Did optimizer test and have a rough idea of why to use AdamW. Saw basics of LRScheduling. Tomorrow I need to do changes to the model (from run 4) and run it.

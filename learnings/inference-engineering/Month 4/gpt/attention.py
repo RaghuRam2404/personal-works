@@ -363,7 +363,7 @@ H = 2
 csa = CausalSelfAttention(C,H,T,0.5)
 x = torch.rand(size=(B, T, C), dtype=torch.float64)
 out = csa(x)
-print(out.shape)
+#print(out.shape)
 
 # %%
 if __name__ == "__main__":
