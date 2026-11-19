@@ -1,4 +1,4 @@
-import torch
+import torch, math
 import time
 from torch import nn
 from dataclasses import dataclass
@@ -7,6 +7,7 @@ import os
 from gpt.tokenizer import CharTokenizer
 from gpt.data import encode_and_split, get_batch
 from gpt.bigram import BigramLanguageModel, estimate_loss
+from concurrent.futures import ThreadPoolExecutor
 
 torch.cuda.is_available()
 
@@ -290,7 +291,23 @@ model = TransformerDecoder(config).to(config.device)
 print(f"Total Parameters: {sum([p.numel() for p in model.parameters()])}")
 
 loss_fn = torch.nn.CrossEntropyLoss()
-opt = torch.optim.Adam(params=model.parameters(), lr=learning_rate)
+#opt = torch.optim.Adam(params=model.parameters(), lr=learning_rate)
+decay = [p for p in model.parameters() if p.dim() >= 2]
+no_decay = [p for p in model.parameters() if p.dim() < 2]
+opt = torch.optim.AdamW(
+    [{"params": decay, "weight_decay": 0.1},
+     {"params": no_decay, "weight_decay": 0.0}],
+    lr=learning_rate, betas=(0.9, 0.95),
+)
+
+warmup = 200
+min_lr_ratio = 0.1
+def lr_lambda(step):
+    if step < warmup:
+        return (step + 1) / warmup
+    progress = (step - warmup) / max(1, max_steps - warmup)
+    return min_lr_ratio + (1 - min_lr_ratio) * 0.5 * (1 + math.cos(math.pi * progress))
+sched = torch.optim.lr_scheduler.LambdaLR(opt, lr_lambda)
 
 input_idx = torch.zeros(size=(1,block_size), dtype=torch.int64, device=config.device)
 pred = model.generate(input_idx, max_tokens=300)[0]
@@ -298,15 +315,34 @@ words_pred = ct.decode(pred.tolist())
 print("Pre-Training Prediction:\n",words_pred.strip(),"\n")
 print("="*20)
 
+start = time.perf_counter_ns()
 with torch.no_grad():
-    tr = estimate_loss(model, train, batch_size, block_size, eval_batches, loss_fn)
-    va = estimate_loss(model, test, batch_size, block_size, eval_batches, loss_fn)
-    print(f"Epoch {0:5d}/{max_steps:5d} -> train_loss: {tr:.5f}, test_loss: {va:.5f}")
+    model.eval()
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        # Submit both function calls to run concurrently
+        future_tr = executor.submit(
+            estimate_loss, model, train, batch_size, block_size, eval_batches, loss_fn
+        )
+        future_va = executor.submit(
+            estimate_loss, model, test, batch_size, block_size, eval_batches, loss_fn
+        )
+        
+        # Wait for both to finish and retrieve their results
+        tr = future_tr.result()
+        va = future_va.result()
+    model.train()
+    end = time.perf_counter_ns()
+    total_seconds = (end-start)*1e-9
+    print(f"Starting Loss -> train_loss: {tr:.5f}, test_loss: {va:.5f} , in {total_seconds:.2f}s")
+
+train_loop_timing_epochs = 20
+times = []
 
 torch.manual_seed(seed)
 for epoch in range(max_steps):
     opt.zero_grad()
     
+    start = time.perf_counter_ns()
     ix, iy = get_batch(train, batch_size=batch_size, block_size=block_size)
     ix, iy = ix.to(config.device), iy.to(config.device)
     logits = model(ix)
@@ -314,13 +350,33 @@ for epoch in range(max_steps):
     losses.append(loss.item())
     
     loss.backward()
+    torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
     opt.step()
+    sched.step()
+    end = time.perf_counter_ns()
+    if epoch < train_loop_timing_epochs:
+        times.append((end-start)*1e-9)
+        if epoch == train_loop_timing_epochs - 1:
+            print(f"Avg of {train_loop_timing_epochs} training time is {torch.tensor(times).mean():.2f} seconds")
     
     if (epoch+1) % eval_interval == 0:
         with torch.no_grad():
             model.eval()
-            tr = estimate_loss(model, train, batch_size, block_size, eval_batches, loss_fn)
-            va = estimate_loss(model, test, batch_size, block_size, eval_batches, loss_fn)
+            with ThreadPoolExecutor(max_workers=2) as executor:
+                # Submit both function calls to run concurrently
+                future_tr = executor.submit(
+                    estimate_loss, model, train, batch_size, block_size, eval_batches, loss_fn
+                )
+                future_va = executor.submit(
+                    estimate_loss, model, test, batch_size, block_size, eval_batches, loss_fn
+                )
+                
+                # Wait for both to finish and retrieve their results
+                tr = future_tr.result()
+                va = future_va.result()
+
+            #tr = estimate_loss(model, train, batch_size, block_size, eval_batches, loss_fn)
+            #va = estimate_loss(model, test, batch_size, block_size, eval_batches, loss_fn)
             print(f"Epoch {epoch+1:5d}/{max_steps:5d} -> train_loss: {tr:.5f}, test_loss: {va:.5f}")
             model.train()
 print("="*20)
@@ -335,9 +391,24 @@ checkpoint = {
     'epoch': epoch,
     'model_state_dict': model.state_dict(),
     'optimizer_state_dict': opt.state_dict(),
+    'schduler_state_dict': sched.state_dict(),
     'loss': loss,
 }
-torch.save(checkpoint, f'{model.__class__.__name__}_run7_checkpoint.pt')
+torch.save(checkpoint, f'{model.__class__.__name__}_run4_modified_checkpoint.pt')
+
+# %%
+
+LOAD_MODEL = True
+
+if LOAD_MODEL:
+    ckpt = torch.load("./TransformerDecoder_run4_modified_checkpoint.pt", map_location=config.device, weights_only=True)
+    model = TransformerDecoder(config)
+    model.load_state_dict(ckpt['model_state_dict'])
+    opt.load_state_dict(ckpt['optimizer_state_dict'])
+    if "schduler_state_dict" in ckpt:
+        sched.load_state_dict(ckpt['schduler_state_dict'])
+    model.to(config.device)
+    
 
 def find_loss(tx, ty, model, loss_fn):
     n = tx.shape[0]
@@ -346,28 +417,57 @@ def find_loss(tx, ty, model, loss_fn):
     cnt = 0
     for start in torch.arange(0, n, bsize):
         end = (start+bsize) if (start+bsize) < n else n
-        #print(f"{start}-->{end}")
-        ttx, tty = tx[start:end], ty[start:end]
+        ttx, tty = tx[start:end].to(config.device), ty[start:end].to(config.device)
         pred = model(ttx)[:,-1,:]
-        #print(pred.shape)
         loss = loss_fn(pred, tty)
         losses.append(loss.item())
         cnt += 1
     return sum(losses)/cnt
 
+def evaluate_split(data, block_size, model, loss_fn):
+    x = torch.stack([data[i : i + block_size] for i in range(len(data) - block_size)], dim=0)
+    y = data[block_size:]
+    return find_loss(x, y, model, loss_fn)
+
+# Run both splits concurrently
 with torch.no_grad():
     model.eval()
-    tx = torch.stack([train[i: i+config.block_size] for i in range(len(train) - config.block_size)], dim=0)
-    ty = train[config.block_size:]
-    train_loss = find_loss(tx, ty, model, loss_fn)
-    tx = torch.stack([test[i: i+config.block_size] for i in range(len(test) - config.block_size)], dim=0)
-    ty = test[config.block_size:]
-    test_loss = find_loss(tx, ty, model, loss_fn)
+    
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        future_tr = executor.submit(evaluate_split, train, config.block_size, model, loss_fn)
+        future_va = executor.submit(evaluate_split, test, config.block_size, model, loss_fn)
+        
+        train_loss = future_tr.result()
+        test_loss = future_va.result()
+        
+    model.train()
+"""
+with torch.no_grad():
+    model.eval()
+    trainx = torch.stack([train[i: i+config.block_size] for i in range(len(train) - config.block_size)], dim=0)
+    trainy = train[config.block_size:]
+    train_loss = find_loss(trainx, trainy, model, loss_fn)
+    testx = torch.stack([test[i: i+config.block_size] for i in range(len(test) - config.block_size)], dim=0)
+    testy = test[config.block_size:]
+    test_loss = find_loss(testx, testy, model, loss_fn)
+"""
 print(f"train_loss: {train_loss}, test_loss: {test_loss}")
 
 # %%
 
+max_tokens = 10000
 input_idx = torch.zeros(size=(1,config.block_size), dtype=torch.int64).to(config.device)
-pred = model.generate(input_idx, max_tokens=10000)[0]
+
+if torch.cuda.is_available():
+    torch.cuda.synchronize()
+t0 = time.perf_counter()
+
+pred = model.generate(input_idx, max_tokens=max_tokens)[0]
+
+if torch.cuda.is_available():
+    torch.cuda.synchronize()
+t1 = time.perf_counter()
+
 words_pred = ct.decode(pred.tolist())
+print(f"{max_tokens/(t1-t0):.2f} tokens/s")
 print("Post-Training Prediction:\n",words_pred.strip(),"\n")

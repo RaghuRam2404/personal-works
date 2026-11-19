@@ -1,0 +1,119 @@
+{
+  "lecture": "Lecture2.md",
+  "parts": {
+    "1": [
+      { "q": "Why does `c = a + b` on CUDA tensors return almost instantly?",
+        "a": "The CPU only enqueues the kernel on a CUDA stream and moves on to the next Python line without waiting. The work finishes later on the GPU, which is why you need `torch.cuda.synchronize()` to actually wait for it." },
+      { "q": "A block asks for more than 1024 threads, or more registers or shared memory than an SM has. What happens?",
+        "a": "The launch fails with an error, it is not queued. A block that fits but finds every SM busy is different: it waits until a slot frees up." },
+      { "q": "How many warps does a 100-thread block use, and how much capacity is wasted?",
+        "a": "`ceil(100/32) = 4` warps. The last warp has only 4 real threads and 28 masked-off lanes, so 28 lanes of capacity are wasted, which is why block size should be a multiple of 32." },
+      { "q": "How does an SM keep busy while a DRAM access takes hundreds of cycles?",
+        "a": "Every cycle the warp scheduler picks a ready warp and skips stalled ones, with a zero-cost switch. This latency hiding only works if enough warps are resident on the SM." }
+    ],
+    "2": [
+      { "q": "Why do more ALUs not help an elementwise op like `a + b` or ReLU?",
+        "a": "Each element is read and written for very little math, so moving data is the bottleneck. The op is memory-bound, and extra arithmetic units just wait on memory." },
+      { "q": "What trace signature separates a launch-bound workload from an input-bound one?",
+        "a": "Launch-bound shows many tiny kernels, with GPU idle gaps that line up with CPU launch activity. Input-bound shows a long DataLoader region on the CPU with a GPU idle gap, because the GPU is waiting for data prep, transfer or sync." },
+      { "q": "How does shared memory make tiled matrix multiplication faster?",
+        "a": "Tiles of the inputs are loaded into on-chip shared memory once and reused for many multiply-accumulates before the next tiles are loaded. That cuts the number of slow global-memory reads." },
+      { "q": "Why does fusion help?",
+        "a": "It removes kernel launches and avoids writing intermediate tensors to memory and reading them back." }
+    ],
+    "3": [
+      { "q": "How are the 16 bits split in FP16 and in BF16, and what does each trade?",
+        "a": "FP16 is 1 sign, 5 exponent, 10 fraction bits. BF16 is 1 sign, 8 exponent, 7 fraction bits. FP16 trades range for precision, while BF16 keeps FP32's range with a coarser fraction." },
+      { "q": "What are FP16's max, smallest normal and smallest subnormal values?",
+        "a": "**6.55e+04**, **6.10e-05** and **5.96e-08**. Anything smaller than about 6e-8 becomes exactly 0 (underflow), and anything above 65,504 becomes inf (overflow)." },
+      { "q": "Predict the result: `torch.tensor(1e-8)` cast to FP16 and to BF16.",
+        "a": "FP16 gives **0.0** and BF16 gives 1.0012e-08. FP16's exponent cannot go that negative, so the value underflows, while BF16's 8-bit exponent reaches it." },
+      { "q": "Why does `1.003` become `1.0` in BF16 but stay 1.0029 in FP16?",
+        "a": "BF16 has 7 fraction bits, so its steps near 1 are `2^-7 ≈ 0.0078` wide. FP16's steps are `2^-10 ≈ 0.001`, fine enough to keep the difference. This is a precision failure, not a range failure." },
+      { "q": "How many distinct values does each format have in `[0.5, 1)`, and why?",
+        "a": "FP32 has 2²³ = 8,388,608, FP16 has 2¹⁰ = 1,024 and BF16 has 2⁷ = 128. Every binade `[2^k, 2^(k+1))` holds exactly `2^fraction` values, so the fraction bits set the resolution." }
+    ],
+    "4": [
+      { "q": "What does `torch.autocast` decide, and what does `GradScaler` decide?",
+        "a": "Autocast picks the execution dtype of each eligible op in the forward pass and loss, while parameters stay FP32. GradScaler scales the loss by `S`, unscales gradients, skips steps with inf/NaN gradients and adapts `S`. They are independent mechanisms." },
+      { "q": "If `loss.backward()` runs outside the autocast block, does backward run in FP32?",
+        "a": "No. Autograd recorded the forward dtype choices and backward ops mirror them, so FP16 backward ops still run in FP16. That is exactly why they need scaling." },
+      { "q": "Why does scaling the loss by `S` not change the result of training?",
+        "a": "The gradient of `S·L` is `S` times the gradient of `L`, and dividing by `S` recovers the exact gradient. It only lifts small gradients into FP16's range during backward and does not change the effective learning rate." },
+      { "q": "FP16 autocast on CPU went from 3.514 s to 3.306 s. Why so little?",
+        "a": "The speedup from low precision comes from Tensor Cores on a GPU, not from the dtype itself. On CUDA the same loop with GradScaler took 0.602 s for 1 epoch." },
+      { "q": "What is wrong with calling `clip_grad_norm_` right after `scaled_loss.backward()` in Run 4?",
+        "a": "It clips the still-scaled gradients, so `max_norm=1.0` is effectively `1.0 / S`. The correct order is scale and backward, then `scaler.unscale_(opt)`, then `clip_grad_norm_`, then `scaler.step(opt)` and `scaler.update()`." }
+    ],
+    "5": [
+      { "q": "Why does `time.time()` around a GPU call usually give a wrong answer?",
+        "a": "Launches are asynchronous, so the timer mostly measures the launch and stops before the GPU finishes the work." },
+      { "q": "In Pattern A, why synchronize both before starting and before stopping the timer?",
+        "a": "Synchronizing before starting drains earlier queued work so it is excluded. Synchronizing before stopping waits for the measured work so it is included." },
+      { "q": "With CUDA events, why is `torch.cuda.synchronize()` called before `start.elapsed_time(end)`?",
+        "a": "Events are timestamped on the GPU's own timeline, and the end event may not have been reached yet. The CPU has to wait for it before reading the elapsed time." }
+    ],
+    "6": [
+      { "q": "What does the profiler give you that a single `perf_counter_ns` number cannot?",
+        "a": "A breakdown of where time goes: per-operator rows, a CPU/CUDA split, memory columns and a timeline of launches, gaps and overlap. On CUDA the naive number can also be wrong because of async launches." },
+      { "q": "Why can `aten::conv2d` show a large total time but a tiny self time?",
+        "a": "Total time includes nested child calls and self time excludes them. The real work happens in its children." },
+      { "q": "What does `record_shapes=True` add, and why is it useful?",
+        "a": "An `Input Shapes` column, and it enables `group_by_input_shape=True`. That splits one operator into a row per input shape, exposing odd shapes such as a short last batch." },
+      { "q": "With `schedule(skip_first=1, wait=1, warmup=1, active=1, repeat=4)` over 10 steps, which steps are recorded?",
+        "a": "Steps **4, 7 and 10**, matching `trace_4.json`, `trace_7.json` and `trace_10.json`. After skipping one step, each cycle is wait, warmup, then active." },
+      { "q": "In the notebook's GPU run, a lot of CPU time went to `Runtime Triggered Module Loading` (58 calls). How should you read that?",
+        "a": "As one-off warm-up cost, not steady state. This is why you profile only a steady-state window with a schedule." }
+    ],
+    "7": [
+      { "q": "Where do the 147,584 parameters of conv4 come from?",
+        "a": "Each conv has `in×out×3×3 + out` parameters, so `128×128×9 + 128 = 147,584`. Its BatchNorm adds `2×128 = 256`, and the whole model totals **262,218**." },
+      { "q": "What is wrong with the test set's transforms, and what should they be?",
+        "a": "The same `tranforms` is passed to the test set, so `RandomHorizontalFlip` and `RandomCrop` randomize test images too. Evaluation should use only `ToImage → ToDtype → Normalize`, otherwise every accuracy number gets extra noise." },
+      { "q": "Why does a checkpoint store the optimizer state, and the AMP checkpoint the scaler state?",
+        "a": "Adam's moment buffers are needed to resume training faithfully. The scaler's state holds the current scale factor, so a resumed run does not restart scale discovery." },
+      { "q": "Under autocast, `logits.dtype` prints `torch.float16`. Which tensors are still FP32?",
+        "a": "The parameters and the optimizer state. Only the forward and loss activations are FP16, and the checkpoint is always saved in FP32." },
+      { "q": "Can you conclude anything from the 70% / 58% / 68% accuracies?",
+        "a": "No. Seeds differ (FP32 has no seed, AMP has `seed=42`) and AMP trained 1 epoch against FP32's 15, so the spread is noise plus these differences, not a device or precision effect." }
+    ],
+    "8": [
+      { "q": "Why does `batch_loss.item()` cost ~18 ms, about 120x the loss itself?",
+        "a": "It copies a value to the CPU, which forces the CPU to wait for every queued kernel. That synchronization point drains the async pipeline, and the GPU then sits idle while Python issues the next batch." },
+      { "q": "How do you keep the per-epoch loss without a sync every batch?",
+        "a": "Accumulate on the GPU with `running += batch_loss.detach()`, then call `(running / len(loader)).item()` once per epoch, so there is one sync per epoch." },
+      { "q": "`update_gradients` takes 585 ms under AMP against 2.709 ms in FP32. Is that a real AMP cost?",
+        "a": "No. 581.5 ms of it is one `.item()` sync where the scaler checks for inf/NaN. Also, that table is CPU submit time, not GPU time." },
+      { "q": "What do the dominant conv kernel names tell you about autocast?",
+        "a": "FP32 ran `..._scudnn_128x64_relu_xregs_large_nn_v1` (11.330 ms) and FP16 ran `..._fp16_scudnn_fp16_128x64_relu_medium_nn_v1` (5.702 ms). cuDNN picked a different kernel, so autocast changes which kernel runs, not just how bits are read." }
+    ],
+    "9": [
+      { "q": "Why does the BF16 path in `gpu_configs` build no GradScaler?",
+        "a": "BF16 has the same range as FP32, so small gradients do not underflow the way they do in FP16. The run trained fine without one, matching the range argument from Part 3." },
+      { "q": "Did lower precision hurt accuracy on the LeNet-style model?",
+        "a": "No. Every precision landed within about 0.2 percentage points, for example 45.01% (FP32), 44.98% (FP16) and 45.02% (BF16) at 10 epochs on the L4." },
+      { "q": "Why was there no speedup on the L4 (8.7 to 8.9 s per epoch), while MPS FP16 was about 2.4x faster?",
+        "a": "The model is tiny, so on the L4 the time goes to kernel launches, the DataLoader and `.item()` syncs, not Tensor Core math. On MPS, FP16 went from 9.6 s to 4.0 s, showing the device and its kernels decide whether the dtype matters." },
+      { "q": "What does `verify_checkpoint` check, and what did it show?",
+        "a": "It reloads the checkpoint and asserts the logits match exactly. The `True` / `tensor(0., ...)` lines in each output show the round trip is exact." }
+    ],
+    "10": [
+      { "q": "Why did a 1.99x faster convolution give only 0.76x–1.13x end to end?",
+        "a": "The convolution is only part of the step. The FP32 loss, optimizer, CPU data loading, host-to-device transfer, launch overhead and `.item()` syncs did not speed up, so the gain is diluted." },
+      { "q": "Use Amdahl's law: what is the overall speedup if 20% of the step becomes 2x faster?",
+        "a": "`1 / ((1 - 0.2) + 0.2/2) ≈ 1.11x`. Even half the step at 2x gives only 1.33x, because the unaccelerated part sets the floor." },
+      { "q": "Why did the optimizer stage get slightly slower under AMP?",
+        "a": "Parameters and optimizer state stay FP32, and Adam's moment updates are elementwise, so they get no Tensor Core benefit. GradScaler's unscale and inf-check add work on top." },
+      { "q": "Why can't you add up the Part 8 per-stage numbers (about 12.45 ms FP32, 13.70 ms AMP) to get a step time?",
+        "a": "They are CPU submission times, not GPU execution times. A proper speedup calculation needs GPU time per stage from the CUDA rows of the trace, measured with the profiler off." }
+    ],
+    "11": [
+      { "q": "Why should you not compare the FP32 and AMP epoch times from these runs?",
+        "a": "The AMP run covered 1 epoch against FP32's 15. Only the single-batch range and the isolated-kernel numbers are reliable." },
+      { "q": "What is the first fix on the list of next experiments?",
+        "a": "Remove the per-batch `.item()` and add `set_seed` to both scripts. The sync was identified but never removed, and the missing seed makes accuracy runs incomparable." },
+      { "q": "Which measurement was never taken, and how would you take it?",
+        "a": "GPU utilization. Run `nvidia-smi dmon` or `nvidia-smi --query-gpu=utilization.gpu` alongside a training run." }
+    ]
+  }
+}

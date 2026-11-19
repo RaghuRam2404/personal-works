@@ -14,7 +14,7 @@ opt = torch.optim.Adam(params=model.parameters(), lr=learning_rate)
 
 Changed things are put in the below corresponding config prints
 
-## Run 1:
+## Run 1 in CPU:
 
 ```python
 class TransformerWithOnlyEmbeddings(nn.Module):
@@ -69,7 +69,7 @@ train_loss: 2.453227996826172, test_loss: 2.4846363067626953
 
 ---
 
-## Run 2: Transformer with 1 block
+## Run 2: Transformer with 1 block in CPU
 
 ```
 Config(vocab_size=65, block_size=8, n_embd=128, n_head=16, dropout=0.2, n_times=6, dtype=torch.float32, device='cpu')
@@ -118,7 +118,7 @@ train_loss: 1.6243995796596002, test_loss: 1.8022779842855734
 
 ---
 
-## Run 3: Full Transformer run
+## Run 3: Full Transformer run in CPU
 
 ```
 Config(vocab_size=65, block_size=8, n_embd=128, n_head=16, dropout=0.2, n_times=6, dtype=torch.float32, device='cpu')
@@ -161,7 +161,7 @@ But thou quick; banish requirty counto come
 train_loss: 1.474833861504467, test_loss: 1.6830668900537928
 ```
 
-## Run 4: Full Transformer run with big config
+## Run 4: Full Transformer run with big config in CPU
 
 ```
 Config(vocab_size=65, block_size=16, n_embd=128, n_head=16, dropout=0.2, n_times=6, dtype=torch.float32, device='cpu')
@@ -200,6 +200,409 @@ DUKE VINCENTIO:
 O, le 
 
 train_loss: 1.294147203091105, test_loss: 1.5558756106627096
+```
+
+### Run 4.2: Full Transformer with modified learning rate, grad clip in GPU
+
+```
+Config(vocab_size=65, block_size=256, n_embd=128, n_head=4, dropout=0.2, n_times=6, dtype=torch.float32, device='cuda')
+Total Parameters: 1236289
+Pre-Training Prediction:
+ ,BcuZ't!iXbhn D-S$A;l'yg?c&!FOxsAOaK'!UbwFixn: MEOLyaH'YMUIcs'Brx;jMW!?FPRItWRSzx:bvk
+.tmIBCohfA qMntRDm'W
+nAcaO
+mCLfzd;a:bF'N!.yjD:LK'ngqYGPihrvH'!KaGQxRbMhB3VxC:zyak,;nxfSbS;MFHAiS'xiQQ.SvvRuOna ,jwfdFg: 3-Sz;Tmz'?cA'KhkT bLf3u!vbFDtucZ:HMGi?bELr3S
+&mIhxK'ePRcADuXMNSPFd: aG.?zGSGqdF agM. vOwhnngb 
+
+====================
+Starting Loss -> train_loss: 4.30750, test_loss: 4.30961 , in 11.42s
+Avg of 20 training time is 0.09 seconds
+Epoch  2000/20000 -> train_loss: 1.43261, test_loss: 1.62710
+Epoch  4000/20000 -> train_loss: 1.28178, test_loss: 1.51013
+Epoch  6000/20000 -> train_loss: 1.21078, test_loss: 1.47510
+Epoch  8000/20000 -> train_loss: 1.17202, test_loss: 1.45672
+Epoch 10000/20000 -> train_loss: 1.13813, test_loss: 1.45398
+Epoch 12000/20000 -> train_loss: 1.11192, test_loss: 1.44099
+Epoch 14000/20000 -> train_loss: 1.08970, test_loss: 1.44574
+Epoch 16000/20000 -> train_loss: 1.07232, test_loss: 1.44173
+Epoch 18000/20000 -> train_loss: 1.05723, test_loss: 1.44534
+Epoch 20000/20000 -> train_loss: 1.04970, test_loss: 1.44442
+====================
+Post-Training Prediction:
+ T&&CES:
+MERCUMION:
+I know we all: Angelo.
+
+SLE:
+WANTIUS:
+What, so would you have, how must draw.
+
+MERCUTIO:
+
+HERMIONE:
+What you have half in beck whom well?
+
+AUFIDIUS:
+Well, what say you speak? what's you have?
+
+POLIXEN:
+O wretch:
+O, you old boy, I will devish you of you.
+
+CORIOLANUS:
+If you be good 
+====================
+train_loss: 1.025724527681076, test_loss: 1.4233292026766415
+====================
+147.14 tokens/s
+====================
+Post-Training Prediction:
+ CAUTwo&:
+
+AULLAhusband
+Are:
+I am bottles of to gladly; we have deliver'd now,
+Make your voices, we never infemitocary
+Beholding to me a work.
+
+LUCIO:
+Do not well.
+
+ISABELLA:
+Camillo?
+
+ANCALUS:
+I would stiff were her, for he as young up,
+Deserves you, speed finisher.
+
+POMPEY:
+He had separed; a champilied nobly base real to that you
+To hear it him, which I will be silen; and to hoot
+For your gret be seat, my friends and jest,
+Are I said? fear me speen'd the villain;
+I must do't, and no less, even of his mere orators'
+Put finish'd;'twas three my shamely is no
+pity: or any an one offenced, and
+the grass and is purse would have warm.
+
+First Huntingstard roog; I'll know him;
+Sixties, seems that Henry hast won show his wife:
+But,, sulles, but thou art to lost? lords, else 't.
+Because thou hast liberty son: 'tis in thy queen, yet
+you made as half some your brothers things heart,
+Come do your voices are strenged in deaths.
+
+Lord Warwick, Bluest of your lord,' hast they rail,
+Mo be procate ungrateful guzred revenger:
+Hear me not sometime, most knowledge thyself!
+
+KING RICHard, cousin, Lord Hastings, doth greaters?
+And, art thou myself? teach cance mote, and forget
+Make death, time wash'd worthy to be issued.
+In this confortant the bark precious men
+For we many-days good uncholent;
+So many sister and forth pelesaus gross, norward sliligably
+A freshoor, who opposited ichard shuts!
+
+DUKE VINCENTIO:
+Nay, good stay; I trike!
+
+ISABELLA:
+Good musician:
+If tie comes be reaceed and draw not,
+But else thy private sceptre hate foil my valiant
+But but envious man'd act.
+
+DUKE VINCENTIO:
+Therefore, as must are stay mine own impossible.
+
+LUCIO:
+By my thought I have no man's unto past light,
+My conditioner: more that doth calamour
+Than mine siving pasture I would much.
+But, as I did never hear the stocks we have your bastard,
+Go to his way: and without a whole peoplant
+Ay, every woll calumn me;
+Do bitter to knowle seel knowled sistily,
+Or alburities to none but as welcome beforn
+You, gracious, as true -in that one,--once.
+Who's the number, who borought mercy?
+
+Evenses her will to woo't. The manners good
+sever hath terror to a crowledge from her napk,
+As a might the stone whose good and life and weep
+Her news, and theu upon that thou war'st,
+Though every blemiss--
+By forture I am glad by heavy unlike proofs,
+To make me as let have interrest!
+
+Murderer:
+The curseding are a glory!
+
+HERMIONE:
+As Stinnally Meamenes, Jeron how two word:
+I am offend thee that Angelo.
+
+
+ISABELLA:
+Are you in voices for strange,
+Or; but there I know the queen,--ave you a cord
+And them as one you to win with your gross,--
+Yea, he wook meets and he'll seem'd him in the
+labor.
+
+DUKE VINCENTIO:
+I chose no soon. What our carel to your queen?
+I would find you leave you, good day but be no married,
+And you do remember I now; but that this
+She's family have made in this the witness of this
+Brother'd such a man as a glofs over his mortall.
+Come and tell solemn ape witherites,
+A white honourable debt: he should speak a sight:
+I mustle it in grief cannot attain.
+
+POMPEYCUS:
+Ha,'tis to thembrageth!
+
+AUTOLYCUS:
+Well, Vaughan, I do not:
+The issue.
+You was the means of you: my mindset,
+When the gods do not seem the world to bite throw,
+I slept honour.
+
+AUTOLYCUS:
+Hear, dispatch, my lord!
+
+ESCALUS:
+I do know my grace my bosom, better your deed;
+Have been in recovery, my lord, he carefully
+For so long on peace; let go him hither from us
+In a oath and hour by these typolicy
+Will nole clost like inventurance,'tis for one in
+this brother. Ah, is the advantage to many yout-faced!
+
+BUCKINGHAM:
+What holy mother?
+
+GLOUCESTER:
+
+Pord Gentlemen:
+How be a brother beseeming?
+
+CLARENCE:
+Many hangs it dones them on him.
+
+KING EDWARD IV:
+I come to sure all to us child hold me,
+And yet he died me now often,
+And uprowed tread his patienherite.
+
+KING HENRY VI:
+I love thee take in this poor Juliet.
+
+KING HENRY VI:
+And if thou far here, thou hast next'st violent.
+O Duke of Wifshire thou couldst name in Sienor king!
+
+HENRY BOLINGBROKE:
+O Abhorsock, father, gaitifiels commit myself,
+I would under fear the wild of Edward am spray;
+Te Lord Werdward with Angelo's face,
+To bring it for any hand, as is nurse, to pass
+Then and his still together hate suppliance.
+What open the Duke of Norfolk, with who such
+As I am for lions become and end
+With suspiciety beggaret; on me so gross above,
+I leave to be three an oath man in thine in other,
+And by noble times to look to Rome years,
+That ragonst sors at these helpers,
+And leave me learn so call us happy.
+
+JULIETES:
+And injure
+Lament and bull stumbleg is patient, I'll take our face
+As firles to the other here
+Of the returned blood
+Than to be prroporous.
+
+DUKE VINCENTIO:
+Turn temper, what, take the king's bounds to Lord.
+
+LEONTES:
+Familest, I unchurp'd nighty.
+
+POLIXENES:
+Thou must shouldst well speak.
+
+PETRUCHIO:
+I remember then; anciently, but hoot to till
+For this indeed and lady, most virtuous spake.
+
+HERMIONE:
+So is, my lord:
+Make us desperate
+Dost temper to the large accordial sum arms,
+But, he is as cott, is never proported well,
+With prince and contell'd men's Duke of groons.
+
+HASTINGS:
+Lord from the kingdom, kings me in my tear;
+Even with many winds make bore this brother heaven
+But this helm flatter, but but night;
+But kept, help. he queen, our first, Aufidius entreats;
+Dear keeps at least you have fair, since our fift
+With sport thunder: became. Soft, seek the heart
+Are heaven another left much deserved no other
+Sometime still some perish than peputed is not
+To plut us on mine, soin, or, how from his brother,
+In to encountervers of his head, and calling,
+And 'tis the joys of us, and the more of mine
+That bitterly habit in his unto his lie.
+
+RICHIDAMUS:
+What, I will live there is too much king;
+And, in truth, till I believe it? is in anger's
+Oft the pack of your hands, and every nothing
+With such a read of day his rheum.
+Speck now to Cate's to-night for us, Northamph,
+A grantage o'er more.
+
+First Senator:
+You know them, sir, good.
+
+ANTIGONUS:
+Who changing it?
+
+SLY:
+Ghost tapster.
+
+Lord:
+No, let us in goodly
+Underseity and redfully not; O shall that anthough
+My life, who would it think it our sistering,
+I could speak for an hand; behold it sin,
+Our dreacherous lips, it most manaper mand,
+Tell you knowest can proace of the proof;
+But his temples being of lighwing king.
+
+DUKE OF YORK:
+Son save the free son for the child,
+And be entering stick on the daughter Angelo
+Is justifion'd Richard come all.
+
+LUCIO:
+By God-queen, two orators.
+
+EDWARD:
+Thus time of men's kings and kind thy grandering sheets,
+Thy open house will teno till gross on thy dear.
+
+PRINCE EDWARD IV:
+Suppose your Clarence! and, I hope not,
+But here we covet my thronging king.
+
+LUCENTIO:
+Then bid you are abused by oath, with Snowness'd.
+Why stabb'd remember of methinks the bliss
+Our coveasking flare to making himself
+Heighbind the sea of swords that he loves him;
+That custors have sey got, or unto heaven!
+
+RANCS:
+This for further's unaboracusness supposed
+With tinexon commissety all the tonther's leversa.
+
+RICHARD:
+A father: I hearl the beast of eagle,
+And make me leave up it shall usurp us to him.
+
+GREGE:
+I mean, fellowled with a most doubt;
+The avoid of his mads.
+
+POMPEY:
+Tis'd a Dorset, I will have we as become as sight with
+Some justice of his society did, would darkly think
+We fear and sleep: their ways are proud, sweeted,
+Sty nothing a kirt o'erthrow their causes;
+And if thy tear worth winds that lease hath got
+From feasting up an Helmione brother,
+Than be patiently scurcy: but the heavenly worse,
+For I slept at many in haps, may thee as deadly was:
+Eof to the good hours like soldied well,
+To that'st thou wish'd me in and rare!
+
+RUMEO:
+A pearl, tempting it the mool,
+To sworn with their oath and men of medt.
+The better the new of TiF York you slaw in ourself!
+
+RICHARD:
+I am Angelo borrowing there,
+One an rightful name: I proud government shrile
+Else thou a par seen thy temperance. Thoughtst sweet!
+Come, resolution, true attend me to take
+your money, and seeking that to your vanquers
+fastic of a heartsic man stood too:
+I have ease mine acceptivation of my power,
+On light hinest fective marcy: by guilty;
+think I laid by what never, since, I know not
+Of shivalish have pierce or yought to lay:
+But whither time his part is well not reason to her
+After her our state, he being rebedien.
+
+JOHN O EDWARD:
+Ay, sir, I will know came King of Gloucester.
+Seek up, my gracious lord, love it your mouths
+To wrongs above the muting, I lightly work:
+Mine renoon
+Is yielding i' the sea and mark that did
+Their will change to many humours;
+And I shall ne'er no grandat doth command
+Two hour their perigmant on the otherbs king,
+By no man partly fish, and at the hangman more
+That sick mean, and nothing, to make aspite
+To four allest your greatily. I'll give you against the tiding
+For present terror. But, that I tire in the case
+Of that he five blushings' recompening blushings
+With tcoppanience to my some acquainted thire.
+I have made me, sith myself and unfringer,
+Which was yours for us, to make to the issue
+He sends it him. Alas, we will think, if you are
+As day, my greece greetings music short,
+He lively entrolled loud timeless winter'd with
+Made any woman wither there where you make pacture
+'O, no, sitiify thou, and make some about the
+roversly ease of a chair! Farewell: and, in gell of
+thine one indeeds, but not posterity.
+
+DUKE VINCENTIO:
+Nay, do you no cear
+voice honour, despition with us and farther; confirmed
+Unsweat when he, entifien young revengeance.
+3 KING HENRY VI
+
+SLERCUTIO:
+Soft sovereign ne worthy fair, they in.
+
+DUKE VINCENTIO:
+O, be he content, there was the day;
+And I shot aspect it from
+That shouldst not get down you must.
+
+Provost:
+No, get you too, my Lord Angelo:
+But, no, on my master: you'll have much.
+
+Provost:
+Sir, neither, you can it.
+
+DUKE VINCENTIO:
+We heave do,
+And so unless unto our usign of yourself honesty,
+As so you no know what's news swears
+Should pose then about lookes unto the n 
 ```
 
 ## Run 5: Full Transformer in GPU with much bigger config

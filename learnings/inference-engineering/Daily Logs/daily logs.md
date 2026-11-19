@@ -420,3 +420,9 @@ I tried the snippet2. But it's time consuming. So I reiterated to work from SGD 
 Timespent: 1 hour
 
 Wokeup late. Did optimizer test and have a rough idea of why to use AdamW. Saw basics of LRScheduling. Tomorrow I need to do changes to the model (from run 4) and run it.
+
+## 2026-11-18
+
+Timespent: 1.5 hour
+
+Finished LR scheduling & gradclip. Trained the model in GPU and stored it locally in the "TransformerDecoder_run4_modified_checkpoint" file, found train/test loss and tokens/sec.. Tomorrow, I need check the last part of session 16 to wrap up Month 4 with lecture notes.

@@ -1,0 +1,221 @@
+{
+  "lecture": "Lecture4.md",
+  "parts": {
+    "1": [
+      { "q": "What first loss should a freshly initialized names MLP give, and what does a much larger one tell you?",
+        "a": "About `log 27 = 3.2958`, the loss of a uniform guess over 27 characters. A first loss far above it means the network is confidently wrong, which is an initialization problem, not an optimizer problem." },
+      { "q": "With `W2 = randn` and `b2 = randn` the first mini-batch loss was **23.5189**. What two changes brought it to **3.3221**?",
+        "a": "`W2 = randn * 0.01` and `b2 = 0`. The logits then sit near 0, the softmax is near uniform, and the loss starts near `log 27`." },
+      { "q": "Why is the improved first loss 3.3221 and not exactly 3.2958?",
+        "a": "The logits are small but not exactly zero, so the softmax is only close to uniform. A tiny spread costs a little more than a perfectly uniform guess." },
+      { "q": "What is lost by keeping the unscaled output layer, even though it still trains?",
+        "a": "The first stretch of training is spent only on shrinking the logits. Those steps are wasted rather than spent learning the data." }
+    ],
+    "2": [
+      { "q": "How is tanh saturation measured after the first forward pass, and what was it for `W1 = randn`?",
+        "a": "As the fraction of `|h1| > 0.97`, also drawn as an image where white means saturated. For `W1 = randn` it was 68.42 %, because most pre-activations land where tanh is flat." },
+      { "q": "Why does `W1 = randn` give pre-activations with std around 5.5?",
+        "a": "Each pre-activation is a sum over 30 inputs, so its std is about `std(W1) · √30 · std(emb) ≈ 5.5`. Independent variances add, so the sum's spread grows with fan-in." },
+      { "q": "In the `(100, 200) @ (200, 100)` test, why did `randn * 0.2` give std 2.81, and why is it still the wrong fix?",
+        "a": "With std-1 weights the output std is about `√200 ≈ 14.1`, so `0.2 × 14.1 = 2.83`, matching 2.81. The constant only fits this fan-in. Only `1/√fan_in` brings the output back to std 1 for every layer size." },
+      { "q": "`W1, b1 = randn * 0.01` gave 0 % saturation. Why is that not the best choice?",
+        "a": "It is a magic constant, and the pre-activations become so close to 0 that tanh is almost linear. The layer then barely uses its nonlinearity." },
+      { "q": "Why can scaling `W2` not fix saturated hidden units?",
+        "a": "`W2` acts after the tanh, so it cannot change `h1`. Overconfident logits and saturated units are fixed in two different places in the chain: the output layer and the first layer." }
+    ],
+    "3": [
+      { "q": "With `W1, b1, W2, b2` all zero, why is `dW2` exactly 0 at every step?",
+        "a": "`h1 = tanh(0) = 0` for every unit and example, and `dL/dW2 = h1ᵀ @ dlogits`. Since `h1` is 0, `W2` never moves, so `h1` stays 0 forever." },
+      { "q": "Which parameter is the only one that trains under zero init, and what model does that leave?",
+        "a": "Only `b2`, because `dL/db2 = sum(dlogits)` does not depend on `h1`. The model becomes one constant logit vector: a context-free unigram model that gives every input the same prediction." },
+      { "q": "If every weight started at the same nonzero constant instead of 0, would the problem go away?",
+        "a": "No. All hidden units would still be identical and get identical gradients, so they could never specialize. Randomness is what breaks the symmetry; scale controls saturation and confidence." }
+    ],
+    "4": [
+      { "q": "Why is a bias before BatchNorm redundant?",
+        "a": "Subtracting the batch mean removes any constant bias, and `beta` plays its role afterwards. That is why the deep network's Linear layers use `bias=False`." },
+      { "q": "What would happen without the learned `gamma` (`bngain`) and `beta` (`bnbias`)?",
+        "a": "Every unit would be pinned to N(0, 1) forever. The learned scale and shift let the network undo the normalization when that helps." },
+      { "q": "Why are the running mean and std updated under `torch.no_grad()`?",
+        "a": "They are bookkeeping, not parameters. No gradient should flow into them, and the optimizer never sees them." },
+      { "q": "The first BN version averaged a mini-batch loss of 2.1733 but evaluated at train 3.6285, dev 4.0111. What was wrong?",
+        "a": "The evaluation function was a different network: it ran tanh first, then normalized, and skipped the tanh before `W2`. The reworked script evaluates in exactly the training order, swapping only batch stats for running stats." },
+      { "q": "BN with an unscaled `W1 = randn` reached dev 2.2830. What does that show about BN's main job?",
+        "a": "It already matches the well-initialized network (2.2779 without BN), because BN makes the forward pass insensitive to the weight scale. Part 6 shows what that insensitivity costs." }
+    ],
+    "5": [
+      { "q": "Why does each layer class store its result in `self.out`?",
+        "a": "So the diagnostic tools can inspect every layer's last output (and, with `retain_grad()`, its gradient) after a forward and backward pass." },
+      { "q": "Why must `layer.out.retain_grad()` be called before `loss.backward()` for Tool 2?",
+        "a": "`layer.out` is an intermediate tensor. Autograd frees intermediate gradients by default and keeps them only for leaves." },
+      { "q": "What does Tool 4 compute at every step, and what value is the target?",
+        "a": "`log10(std(lr·grad) / std(param))` for each parameter. The target is about -3, meaning each step changes the weight by about 1/1000 of its scale." },
+      { "q": "Where do the 57,251 parameters of the FinalRun network come from?",
+        "a": "`C` 270, Linear 30→100 3,000, five Linear 100→100 50,000, six BatchNorm1D(100) 1,200, Linear 100→27 with bias 2,727, and BatchNorm1D(27) 54." }
+    ],
+    "6": [
+      { "q": "Run A1 (std-1 weights, no BN) showed activation std about 0.98. Why is that a bad sign, not a stable one?",
+        "a": "For tanh, 1.0 is the ceiling, so std near 1 means 90–93 % of units sit at ±1. Std must be read together with the saturation %." },
+      { "q": "In Part B, why does every run show std ≈ 0.64 and 2–3 % saturation, even B1 with 10× too big weights?",
+        "a": "BatchNorm locks the forward pass. Tanh of a standard normal has std 0.628 and 3.6 % beyond |0.97|, which is BN's fingerprint." },
+      { "q": "Run C1 (lr 0.001) has the largest Tool 3 ratio yet learns the least. What does that teach?",
+        "a": "A Tool 3 ratio means nothing without the lr. The real step size is lr × ratio, and C1's was about -3.7, so its dev loss stayed barely below a uniform guess." },
+      { "q": "D2 changed BN momentum from 0.001 to 0.1. Why did dev move from 2.598 to 2.539 while Tools 1–3 stayed identical?",
+        "a": "Training never reads the running stats, so the weights did not change. `get_loss` evaluates with the running stats, so momentum is purely an evaluation knob." },
+      { "q": "Depth 4, 6 and 11 gave dev 2.564, 2.541 and 2.536. Why not conclude that deeper is better?",
+        "a": "B4, the same setup with 5 tanh layers, got dev 2.630, so the seed alone moves dev by up to about 0.09. Differences this small are seed noise, and at 1000 steps the model is limited by training time, not size." }
+    ],
+    "7": [
+      { "q": "Why is the row max subtracted from the logits before `exp`?",
+        "a": "For numerical stability: `exp` of a large logit overflows. Subtracting the row max leaves the softmax unchanged." },
+      { "q": "What is the backward rule for a broadcast, and for a reduction?",
+        "a": "A broadcast's gradient is summed over the broadcast axis with `keepdim=True`, because the one value was used many times. A reduction's gradient is broadcast back over that axis (times `1/B` for a mean). They are each other's backward." },
+      { "q": "Why does `d_logits_exp` get assigned once and then `+=` a second term?",
+        "a": "`logits_exp` has two consumers, `probs` and `logits_exp_sum`. A node with two consumers gets one gradient contribution from each, and the contributions add." },
+      { "q": "Why is `d_h1_preact` computed as `(1 - h1**2) * d_h1`?",
+        "a": "The tanh derivative can be written from its output, `1 - tanh²`, so it reuses the forward result `h1` and needs no second `tanh`." },
+      { "q": "Why compare every intermediate against autograd, not just the parameter gradients?",
+        "a": "It makes a bug locatable: the first node that disagrees is where the mistake is. The recorded run (loss 3.3032627) matched exactly on every node, max diff 0.0000000." }
+    ],
+    "8": [
+      { "q": "How does the manual-gradient training loop avoid building an autograd graph?",
+        "a": "The forward and the hand-written backward run inside `with torch.no_grad():`, and the update is `param += -lr * grad` using the hand-made gradients directly." },
+      { "q": "This script's running statistic tracks `batch_std_inv`. How does that change the evaluation path?",
+        "a": "It multiplies by the running value instead of dividing: `l1_norm = (l1 - running_mean) * running_std`, in `get_loss` and in sampling." },
+      { "q": "What did 200,000 steps of manual-gradient training reach?",
+        "a": "Train 2.0497, dev 2.3733, test 2.3974, with name-like samples such as `nikaleigh` and `mythaellen`, and no `loss.backward()` anywhere in the loop." }
+    ],
+    "9": [
+      { "q": "With `block_size = 8` and one leading `.`, why did training loss race toward 0 while dev and test stayed bad?",
+        "a": "A name shorter than 8 characters produced no window at all (`\".emma.\"` has length 6, so `range(len(word) - block_size)` is empty). Padding every name with `block_size` dots gives `len(name) + 1` windows per name." },
+      { "q": "What does `FlattenConsecutive(2)` do to a `[B, 8, 10]` tensor?",
+        "a": "It views it as `[B, 4, 20]`, merging each pair of neighbours into the channel axis. At the last level the time axis becomes 1 and is squeezed away." },
+      { "q": "Why does BatchNorm1D normalize over `(0, 1)` for rank-3 input?",
+        "a": "Batch and time share one set of statistics per channel, so each channel still gets a single mean and variance." },
+      { "q": "Why can one `[2C, n_hidden]` weight be applied to every pair at a level?",
+        "a": "`Linear` is `x @ w`, which acts on the last axis only. Every pair has the same (left, right) layout, and the rule for combining two neighbours should not depend on where in the name they are, like a convolution with kernel 2 and stride 2." },
+      { "q": "The bigger hierarchy (emb 27, hidden 200) reached train 1.6860. Why was it not the better model?",
+        "a": "Its dev was 2.2603, worse than the smaller hierarchy's 2.2424. It fit the training set far better but started to overfit." }
+    ],
+    "10": [
+      { "q": "Why is the tokenizer's character list `sorted`?",
+        "a": "A Python `set` has no stable order, so unsorted IDs could differ between runs and break saved models. Sorting gives deterministic IDs for the same text." },
+      { "q": "Why is the train/validation split contiguous instead of assigning windows at random?",
+        "a": "Overlapping windows assigned at random would leak almost-identical text into validation. The first 90 % trains and the last 10 % validates; random windows inside each region are fine." },
+      { "q": "With `B = 32` and `T = 8`, how many predictions does one bigram step train on, and how much context does each see?",
+        "a": "256 independent predictions, after reshaping to `[B*T, V]` and `[B*T]`. Each one sees only one character: the positions are computed in parallel but never look at each other." },
+      { "q": "Why are the bigram's train 2.4637 and test 2.4916 so close?",
+        "a": "A `V × V` table is too small to overfit. Both are well below the uniform start of about 4.17." },
+      { "q": "Why is generation sequential even though training is parallel?",
+        "a": "The next input does not exist until the current one has been sampled, so each `multinomial` draw must finish before the next step can run." }
+    ],
+    "11": [
+      { "q": "Why can raw query-key dot products not be used directly as mixing weights?",
+        "a": "They are unbounded and can be negative. Softmax over the key axis turns each row into non-negative weights that sum to 1, which can then average the values." },
+      { "q": "What two problems appear if `q = k = v = x`?",
+        "a": "The score matrix is symmetric, so directional relations cannot be expressed, and the self-score `|x_i|²` tends to dominate each row. With projections the score uses `Wq Wkᵀ`, which is generally not symmetric." },
+      { "q": "In the walkthrough, `query` and `key` are `[6, 24]` but `value` is `[6, 28]`. Why is that allowed?",
+        "a": "`dq == dk` is required because query and key enter a dot product. Values never enter a dot product, so `dv` can differ." },
+      { "q": "Row 1 (\"is\") gave a self-weight of only 0.0106. What does that show?",
+        "a": "The projections already break the self-match even with random weights. The largest weight in that row, 0.4917, went to position 4, where `omega_24 = 11.1466`." },
+      { "q": "How does the article's `q = W_q @ x` with `W_q: [d_q, d]` appear in code?",
+        "a": "As `embed @ W_query.T`. The month keeps this `[out, in]` storage, which is also `nn.Linear.weight`'s layout, and projects with `x @ W.T`." }
+    ],
+    "12": [
+      { "q": "If `q` and `k` have independent unit-variance components, what is `Var(q·k)` and why?",
+        "a": "It is `D`. Each product `q_x k_x` has variance 1, and the dot product sums `D` of them, so the variances add. Dividing by `√D` brings it back to 1." },
+      { "q": "What did the `10000 × 20` experiment measure for the dot product before and after scaling?",
+        "a": "`(Q*K).sum(-1).var()` was 20.07, close to `D = 20`, and after dividing by `√20` it was 1.0035." },
+      { "q": "Multiplying a row of 10 scores by 10 pushed the max probability from 0.5175 to 0.99995. Why does that starve `Wq` and `Wk`?",
+        "a": "A nearly one-hot softmax has a Jacobian `p_i(δ_ij − p_j)` with every entry near 0, so almost no gradient reaches the query and key weights." },
+      { "q": "Why did the Raschka run's scaled scores still have variance 137?",
+        "a": "`/√D` is exact only when `q` and `k` start with unit-variance components. The `torch.rand` weights gave `query.var()` 3.4 and `key.var()` 3.7, so the initialization, not the divisor, was off." }
+    ],
+    "13": [
+      { "q": "How does the loop form enforce causality without any mask?",
+        "a": "Position `i` only loops over keys in `range(i + 1)`, so the future is never scored at all." },
+      { "q": "In the hand example (`q = k = v = x`), why does token 2 get weight 0.5035 on itself?",
+        "a": "Its dot products are `[1, 1, 2]`: it matches itself best. After scaling by `√2` and the softmax, the weights are `[0.2483, 0.2483, 0.5035]` and the output is `[0.7517, 0.7517]`." },
+      { "q": "Why do the loop-attention tests use all-different sizes like `B, T, D, dq, dv = 2, 5, 6, 4, 3`?",
+        "a": "So an axis mix-up raises an error instead of passing silently, which it could if two sizes were equal." },
+      { "q": "What does `test_wq0_same_prob` check, and why must the result be uniform?",
+        "a": "With `Wq = 0` every score is 0, so the softmax over the allowed keys gives row `i` the uniform weight `1/(i+1)`." },
+      { "q": "What happens to compute and memory when `T` doubles?",
+        "a": "Both quadruple. Scores cost `O(B·T²·D)` and the stored weights are `B·T·T` numbers, while the projections are only linear in `T`." }
+    ],
+    "14": [
+      { "q": "Why does `masked_fill(..., -inf)` remove a future position exactly, not approximately?",
+        "a": "`exp(-inf) = 0`, so a masked entry adds exactly 0 to both the numerator and the denominator of the softmax." },
+      { "q": "Why can a causal row never come out as `nan` in vectorized attention?",
+        "a": "The diagonal is always allowed, so no row is fully masked. A fully `-inf` row would give `0/0 = nan`." },
+      { "q": "The leakage test asserts the prefix is unchanged **and** that later outputs did change. Why the second assert?",
+        "a": "It shows the test can see a difference at all. Together they check causality by behaviour, not by reading the mask." },
+      { "q": "Why did the `k.reshape(B, D, T)` bug pass the row-sum test when `T == D`?",
+        "a": "With `T == D` the reshape is a no-op, so it computes `q @ k`, which is still masked and normalized. Only parity and leakage caught it: shape-valid bugs pass invariant tests." },
+      { "q": "In the benchmark, time was flat up to `T = 64`. What does that flat region measure?",
+        "a": "Fixed per-call overhead (Python dispatch, kernel launch), not arithmetic. From 128 to 256 time grew only 1.66×, so the quadratic regime had not started, while the weights memory grew 4× per doubling to 1 MiB at `T = 256`." }
+    ],
+    "15": [
+      { "q": "Why does `Q.view(B, T, H, Dq)` give each head exactly the rows the loop version gave it?",
+        "a": "`view` splits channel `c` into `(c // D, c % D)`, so `[:, :, h, :]` is the same block of rows as the slice `Wq[h*DQ : DQ*(h+1), :]`. No data moves." },
+      { "q": "After `transpose_(1, 2)` the stride went from `(24, 12, 4, 1)` to `(24, 4, 12, 1)`. Why does `.view(B, T, dv)` then fail?",
+        "a": "`transpose` only swaps stride entries, so the merged `(H, Dv)` axes are no longer laid out uniformly in memory. `.contiguous()` copies the data into row-major order (stride `(24, 8, 4, 1)`) so `view` works." },
+      { "q": "Why does `CausalSelfAttention` keep `last_weights` from before dropout?",
+        "a": "After dropout the weight rows stop summing to 1, since survivors are scaled by `1/(1−p)`. The pre-dropout weights are what the tests check." },
+      { "q": "What does `register_buffer(..., persistent=False)` do for the mask?",
+        "a": "It puts the mask in `named_buffers()`, never in `named_parameters()`, so the optimizer never sees it, and leaves it out of `state_dict()` because it is a fixed function of `block_size` that can be rebuilt." },
+      { "q": "Why set the same `manual_seed` before each train-mode run in the causality test?",
+        "a": "Both runs must draw the same dropout masks. Otherwise a prefix difference could come from dropout rather than from leakage." }
+    ],
+    "16": [
+      { "q": "Why does the model need a position embedding at all?",
+        "a": "Attention scores depend only on content, so without it the model could not tell \"ab\" from \"ba\" in the same window. The position embedding adds a learned vector for where each token is." },
+      { "q": "What share of a block's parameters is the feed-forward network?",
+        "a": "`8C²` of the block's `12C² + 9C`, about two thirds. For `C = 128` one block is `197,760` parameters." },
+      { "q": "Why is LayerNorm used instead of BatchNorm in the Transformer?",
+        "a": "BatchNorm would mix statistics across sequences and positions and would need running stats at generation time, when one sequence grows by one token at a time. LayerNorm works on one position's `C` features and behaves the same in training and evaluation." },
+      { "q": "Why does `generateTokens` crop the input to `idx[:, -config.block_size:]`?",
+        "a": "The position table only goes up to `block_size`, so the model can only take that many positions. Each step re-runs the cropped window and keeps only the last position's logits." },
+      { "q": "What was the main practical lesson of the GPU runs?",
+        "a": "Every tensor the model touches must be on the same device: `device=` on the embedding tables, `torch.arange(..., device=...)` for positions, `.to(device)` for the data, batches and a reloaded model." }
+    ],
+    "17": [
+      { "q": "Run 1 (embeddings only) reached full-context test 2.4846. What does that tell you?",
+        "a": "It lands where the Session 10 bigram did (2.4916), so the pipeline is unchanged and a position bias alone adds almost nothing." },
+      { "q": "Which single change gave the biggest gain of the month?",
+        "a": "Run 2's one block of attention, which dropped validation from 2.486 to 1.938, because positions can now read each other." },
+      { "q": "Run 4 doubled the context from 8 to 16. How did it compare to adding blocks?",
+        "a": "It helped more: periodic validation went to 1.680 from Run 3's 1.874, and full-context test reached 1.5559." },
+      { "q": "Run 5's validation was best at step 4,000 (1.53502) and ended at 1.76639. What happened?",
+        "a": "It overfit: validation rose at every evaluation while train fell to 0.80, with 6.36M parameters on 1,003,854 training characters. The saved checkpoint was from the final step." }
+    ],
+    "18": [
+      { "q": "On the ravine loss `0.5·(1·w₀² + 100·w₁²)`, why does SGD at lr 0.03 explode while lr 0.01 leaves `w₀ = 0.366`?",
+        "a": "The steep direction explodes once `lr > 2/100`, and at a safe lr the shallow direction crawls. The steepest direction limits the speed of every other direction." },
+      { "q": "With momentum 0.9 and a constant gradient of 1, what does the buffer approach and why?",
+        "a": "It grows 1, 1.9, 2.71, … to 10.0 by step 99, approaching `1/(1−μ) = 10×`. Consistent directions speed up, while sign flips are damped." },
+      { "q": "RMSprop's first steps were `[1.0, 0.71, 0.32, 0.13]` at lr 0.1. What does Adam change to make them `[0.1, 0.1, 0.1, 0.1]`?",
+        "a": "Bias correction, `m̂ = m/(1−0.9ᵗ)` and `v̂ = v/(1−0.999ᵗ)`. RMSprop's `v` starts at 0, which makes the first step 10× too big." },
+      { "q": "What does `clip_grad_norm_(data, 1.0)` do to the gradient `[0, 10, 20, 30, 40]`?",
+        "a": "It returns the pre-clip norm 54.7723 and rescales the gradient to `[0.0000, 0.1826, 0.3651, 0.5477, 0.7303]`: norm 1, same direction, data untouched." },
+      { "q": "In Run 4.2, which parameters get weight decay 0.1 and which get 0?",
+        "a": "Parameters with `p.dim() >= 2` (weight matrices, embedding tables) get 0.1. Those with `p.dim() < 2` (biases, LayerNorm scale and shift) get 0.0." }
+    ],
+    "19": [
+      { "q": "Why should the rows of the names-MLP results table not be compared across the whole table?",
+        "a": "They use different scripts, step counts and architectures. Compare within a part instead." },
+      { "q": "Which TinyShakespeare model has the best full-context test loss, and how big is it?",
+        "a": "Run 4.2 (AdamW + schedule + clip, T 256, H 4) with 1.4233, from 1,236,289 parameters. Its best periodic val was 1.44099 at step 12k." },
+      { "q": "Where does the bigram's 4,225 parameter count come from?",
+        "a": "A `65 × 65` table: one row of next-character logits for each of the 65 characters." }
+    ],
+    "20": [
+      { "q": "The deep-net runs reported \"Total Params\" without the 270 of `C`. What was the consequence and the fix?",
+        "a": "`params` was built from `layers` only, so the embedding table stayed at its random init. The fix is `params = [C] + [p for layer in layers for p in layer.parameters()]`." },
+      { "q": "Why did the Shakespeare bigram run at the wrong learning rate?",
+        "a": "`learning_rate` was defined but not passed to Adam, which then used its default 1e-3. The fix is `lr=learning_rate`." },
+      { "q": "Why did the first loop attention give weight to future positions?",
+        "a": "`scores` started as zeros, and softmax of 0 is `exp(0) = 1`, not 0. The fix is a softmax over the slice `:i+1` only, and `-inf` fill in the vectorized version." }
+    ]
+  }
+}

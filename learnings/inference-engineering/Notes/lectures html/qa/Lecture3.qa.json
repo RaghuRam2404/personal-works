@@ -1,0 +1,307 @@
+{
+  "lecture": "Lecture3.md",
+  "parts": {
+    "1": [
+      {
+        "q": "Why is the central difference `(f(x+h) - f(x-h))/(2h)` preferred over the one-sided `(f(x+h) - f(x))/h`?",
+        "a": "It is more accurate, because the error terms of the two sides cancel."
+      },
+      {
+        "q": "Why does the derivative of `a` in `((a+b)**2) + (a*c)/d + d + b/2` have two terms, `2(a+b) + c/d`?",
+        "a": "`a` appears in two places, `(a+b)²` and `a·c/d`, and the derivative is the sum of the contributions from every place a variable appears. This is the reason gradients must accumulate in Part 4."
+      },
+      {
+        "q": "How many forward passes would the numerical method need for one gradient of a 1,000,000-parameter model, and what does backprop need?",
+        "a": "2,000,000, since it costs two forward passes per parameter. Backpropagation gets every gradient from one forward and one backward pass, so the numerical method survives only as an independent test."
+      },
+      {
+        "q": "What goes wrong if `h` is made much smaller than `1e-8`, or much larger?",
+        "a": "Much smaller, and the subtraction `f(x+h) - f(x-h)` loses all its significant digits to rounding. Much larger, and the slope stops being local. `1e-8` is near the sweet spot for float64."
+      }
+    ],
+    "2": [
+      {
+        "q": "Why is the graph of `tanh(((a+b)**2) + (a*c)/d + d + b/2)` a DAG and not a tree?",
+        "a": "`a`, `b` and `d` each have two outgoing edges (for example `a` feeds `a+b` and `a*c`). A value used by two operations means two paths to the output, which is also why `.grad` must accumulate with `+=`."
+      },
+      {
+        "q": "Why does the engine build more nodes than the formula suggests, for example the node `h = 2**-1`?",
+        "a": "`Value` builds division from `*` and `**`, so `x / y` is really `x * y**-1`. Constants become nodes too, so `b/2` creates `h = 2**-1` and then `u = b * h`."
+      },
+      {
+        "q": "In the tanh run (`a=0.3, b=0.1, c=0.12, d=0.4`), how is `a.grad = 0.6982` obtained from the Part 1 derivative?",
+        "a": "Without tanh the derivative is `2(a+b) + c/d = 1.1`. The tanh node contributes the factor `1 - e² = 1 - 0.6044² ≈ 0.6347`, so `a.grad = 1.1 × 0.6347 ≈ 0.698`."
+      },
+      {
+        "q": "What does multiplication do to the upstream gradient, and why must forward values be kept?",
+        "a": "Multiplication swaps: each input's gradient is scaled by the other input's value (`∂out/∂a = b`). Backward needs those forward values, so they must be stored. Addition, by contrast, routes the upstream gradient unchanged to both inputs."
+      },
+      {
+        "q": "Why does `tanh` saturate, in terms of its local derivative?",
+        "a": "The local derivative is `1 - out²`. When `|out|` is near 1 it is near 0, so almost no gradient flows through the node."
+      }
+    ],
+    "3": [
+      {
+        "q": "What are the five fields of `Value`, and which one exists only for debugging?",
+        "a": "`value` (the number), `children` (the graph edges, kept for backward), `_backward` (a closure with this op's local rule), `grad` (accumulated sensitivity of the final output) and `name`, which is only a label for `repr`."
+      },
+      {
+        "q": "What does `_clean` make possible?",
+        "a": "It turns a bare `int` or `float` into a leaf `Value`, which is what makes `a + 2` and `b / 2` work. NumPy scalars also pass, because `np.float64` is a subclass of Python `float`."
+      },
+      {
+        "q": "Why is the backward rule written as a closure inside `__add__` and `__mul__`?",
+        "a": "Defined inside the operator, `backward` captures `self`, `other` and `out` exactly as they were. Each node carries its own derivative rule, with no lookup table and no switch on the operation type."
+      },
+      {
+        "q": "How are `a - b` and `a / b` built, and why does that make them correct for free?",
+        "a": "`a - b` is `a + (b * -1)` and `a / b` is `a * b**-1`. They reuse the backward rules of `+`, `*` and `**`, so no new rule has to be written or debugged."
+      },
+      {
+        "q": "In `__pow__`, why does `other.grad` stay 0, and when would that be wrong?",
+        "a": "Only `self.grad` is updated because the exponent is treated as a constant. That is right for `x**2` or `x**-1`, but wrong for a variable exponent like `2**x`."
+      }
+    ],
+    "4": [
+      {
+        "q": "Why does `backward()` start with `self.grad = 1.0`, and what would a seed of 0 do?",
+        "a": "It encodes `∂L/∂L = 1`, and every other gradient is a product that starts from it. Seeding 0 would make every gradient in the graph 0. It is a seed, not a loss value."
+      },
+      {
+        "q": "The forward order is `a, b, e, c, d, f`. What goes wrong if `_backward()` runs in that order instead of reversed?",
+        "a": "`a._backward()` would run first with `a.grad` still 0 and push nothing, and `f` would run last, too late for anyone to use it. A node may run only after every consumer has pushed into its `grad`, which reversed order guarantees."
+      },
+      {
+        "q": "Why can the `visited` set compare nodes by identity, and why is the set needed at all?",
+        "a": "A node reachable through two paths must be added to `nodes` once. `Value` defines no `__eq__` or `__hash__`, so the set compares by object identity, which is exactly what is wanted."
+      },
+      {
+        "q": "For `y = x + x`, what does `x.grad` come out as with `+=`, and with `=`?",
+        "a": "With `+=` it is 2, the correct answer, because each of the two edges runs `x.grad += 1.0 * y.grad`. With `=` the second edge overwrites the first and you get 1."
+      },
+      {
+        "q": "What happens to the gradients if `backward()` is called a second time without clearing?",
+        "a": "The root is reseeded to 1.0, but every other node keeps its old `grad` and adds again, so their gradients double. Clearing is the caller's job, done by `zero_grad()`."
+      }
+    ],
+    "5": [
+      {
+        "q": "How many parameters does `MLP([3, 4, 4, 1])` have?",
+        "a": "`(3·4+4) + (4·4+4) + (4·1+1) = 16 + 20 + 5 = 41`, because each neuron has `nin + 1` parameters (its weights plus a bias)."
+      },
+      {
+        "q": "What separates a parameter from an activation, when both are `Value` nodes?",
+        "a": "A parameter is a `Value` you created and you update. An activation is produced by an operation. Only parameters are returned by `parameters()` and changed by the update step."
+      },
+      {
+        "q": "Why must there be a `tanh` between layers?",
+        "a": "Two stacked linear layers compute `W2(W1 x) = (W2 W1) x`, which is one linear layer. The nonlinearity is what lets depth add expressive power."
+      },
+      {
+        "q": "Why is the update written `p.value += -0.01 * p.grad` and not as a `Value` operation?",
+        "a": "Editing a plain number creates no node and has no gradient. If the update were inside the graph, the next backward pass would differentiate through the optimizer. The minus sign is there because the gradient points toward increasing loss."
+      },
+      {
+        "q": "The run uses `xs = randn(5, 4)` and `ys = randn(5)`. Why can the loss never reach 0 for some points?",
+        "a": "The last layer ends in `tanh`, so predictions live in `(-1, 1)`, but `randn` targets can fall outside that range. The data is random noise anyway, so falling loss only shows the model memorizing 5 points."
+      }
+    ],
+    "6": [
+      {
+        "q": "What simplifying assumption makes a model a bigram model?",
+        "a": "Only the previous token matters: `P(x_t | x_1, …, x_{t-1}) ≈ P(x_t | x_{t-1})`. Everything before the previous character is lost, so after `n` it cannot tell `ann`, `kin` or `zan` apart."
+      },
+      {
+        "q": "How many pairs does `emma` produce, and how many pairs does the whole corpus give?",
+        "a": "With `.` on both ends, `emma` gives 5 pairs: `(. e) (e m) (m m) (m a) (a .)`, which is `len(word) + 1`. Over the 32,033 names that sums to 228,146 pairs."
+      },
+      {
+        "q": "Why is one `.` symbol used both at the start and at the end of each name?",
+        "a": "As an input in `(. e)` it says what starts a name, and as a target in `(a .)` it says what ends one. One symbol serves both roles, so the model learns when to stop as well as what to say."
+      },
+      {
+        "q": "Why does `chars = [eow] + list(sorted(chars)[1:])` drop the first sorted character and put `.` back?",
+        "a": "`sorted` places `.` (ASCII 46) before `a` (ASCII 97), so `[1:]` drops it and it is put back explicitly at index 0. The result is `V = 27` with `.` → 0, `a` → 1, … `z` → 26."
+      }
+    ],
+    "7": [
+      {
+        "q": "In the count matrix, what do row `i`, column `j` and `N[i, j]` mean, and what does `pairs[('.', 'a')] = 4410` say?",
+        "a": "Row `i` is the previous character, column `j` the next one, and `N[i, j]` counts how many times `j` followed `i`. `4410` means 4,410 names start with `a`. The whole model is these `27 × 27 = 729` numbers."
+      },
+      {
+        "q": "Why does FP16 store the count `4410` as `4408`?",
+        "a": "FP16 keeps only 10 fraction bits, so in the range 4096–8192 (`e = 12`) the spacing is `2^(12-10) = 4`. `4410` sits exactly halfway between `4408 = 1102 × 4` and `4412 = 1103 × 4`, and round-to-nearest-even picks the even multiple, `4408`."
+      },
+      {
+        "q": "Predict: what does `torch.tensor(4414.).half()` give, and why does it not round down like 4410?",
+        "a": "`4416.0`. `4414` is a tie between `4412 = 1103 × 4` (odd) and `4416 = 1104 × 4` (even), and ties go to the even one, so rounding does not always go down."
+      },
+      {
+        "q": "What does `keepdim=True` do in `N / N.sum(dim=1, keepdim=True)`, and what silent bug happens without it?",
+        "a": "It keeps the row sums as shape `[27, 1]`, so they broadcast across columns and each row is divided by its own total. As shape `[27]` PyTorch aligns it with the last axis and divides each column by the wrong total with no error. Check with `P.sum(1)`, which should be all ones."
+      },
+      {
+        "q": "Why can adding a test draw of 100 samples before the sampling loop change every later name?",
+        "a": "The `torch.Generator` is stateful: every `multinomial` call consumes random numbers, even when the result is unused. Reproducibility means the same seed and the same sequence of calls."
+      }
+    ],
+    "8": [
+      {
+        "q": "Why is the likelihood turned into an average negative log, instead of using the product directly?",
+        "a": "Multiplying 228,146 numbers below 1 underflows to 0. The log turns the product into a sum, the negation turns maximizing into minimizing, and dividing by `M` stops the number depending on dataset size."
+      },
+      {
+        "q": "What NLL does a model with no knowledge get, and why is it a useful reference?",
+        "a": "Every character gets `1/V`, so the per-token NLL is `-log(1/V) = log 27 = 3.296`. Any model that cannot beat 3.296 has learned nothing."
+      },
+      {
+        "q": "What NLL does the count model give with `α = 1`?",
+        "a": "`2.4543561935424805`, from `N = bigram_matrix + 1.0` followed by row normalization."
+      },
+      {
+        "q": "With `α = 0`, why does training NLL look fine while a new name could get NLL = ∞?",
+        "a": "Unseen pairs get probability 0 and `log(0) = -inf`, but training only evaluates pairs that exist, so it never sees them. A new name containing such a pair gets probability 0. Only a held-out set can expose this."
+      },
+      {
+        "q": "What happens to the NLL as `α` becomes huge?",
+        "a": "The pseudo-counts swamp the real counts, each row becomes `1/27`, and the NLL approaches the uniform value `log 27 = 3.296`."
+      }
+    ],
+    "9": [
+      {
+        "q": "Why does `xenc @ w` act like a table lookup?",
+        "a": "Each row of `xenc` is one-hot with a single 1, so for input `c` the product is `1·w[c, :]` plus zeros, which is row `c` of `w`. Each row of `w` holds the next-character scores for one previous character."
+      },
+      {
+        "q": "What does `prob[torch.arange(M), ys]` pick out?",
+        "a": "For each example `i` it picks `prob[i, ys[i]]`, the probability given to the correct next character, which is the `P(y_m | x_m)` in the NLL. `torch.arange` supplies the row index and `ys` the column index."
+      },
+      {
+        "q": "Why is `lr = 50` reasonable for the neural bigram?",
+        "a": "The loss is a mean over 228,146 examples, so each gradient entry is tiny, and the problem is a single shallow layer. A sum loss would need a far smaller learning rate."
+      },
+      {
+        "q": "The neural model starts at 3.7686. Why is that worse than the uniform 3.296?",
+        "a": "`w` is `randn`, so the logits spread by about 1 and the softmax is confidently wrong in random directions. A confidently wrong model is penalized more than one that knows nothing."
+      },
+      {
+        "q": "Why do the count and neural samplers give four of five identical names, and why is that weak evidence of agreement?",
+        "a": "The distributions are close, and the generator is reset with the same seed, so both loops get the same random numbers and land in the same slice almost every time. They differ only when a draw falls in the thin gap between the cumulative boundaries, as at the end of name 2 (`tynn` vs `tyha`). The losses, 2.4544 and 2.4901, are the real comparison."
+      }
+    ],
+    "10": [
+      {
+        "q": "What weight setting makes the neural bigram reproduce the smoothed count table exactly?",
+        "a": "`W[x, y] = log(N[x, y] + α)`. Then `exp(W[x, y]) = N[x, y] + α` and the softmax of the row is identical to the smoothed count formula."
+      },
+      {
+        "q": "If the two models represent the same distributions, why does the neural version matter?",
+        "a": "They differ only in how parameters are found: 729 counts set in one pass versus 729 weights found by gradient descent. Gradient descent scales to models where no closed form exists, like the MLP and later the transformer."
+      },
+      {
+        "q": "How does L2 regularization on `W` act like smoothing?",
+        "a": "A penalty `λ · mean(W²)` pulls `W` toward 0. When a row's logits are equal, softmax is uniform, so like adding `α` it pushes the model toward uniform probabilities. A bigger `λ` corresponds to a bigger `α`."
+      },
+      {
+        "q": "Why does the hand-written exp-divide-log path fail where `F.cross_entropy` does not?",
+        "a": "`exp(100)` is already `inf` in float32, so explicit `exp` overflows for large logits. `F.cross_entropy` takes raw logits and fuses log-softmax with NLL using the log-sum-exp trick. Applying softmax before it would normalize the distribution twice."
+      }
+    ],
+    "11": [
+      {
+        "q": "Why not extend the count table to a 3-character context instead of building an MLP?",
+        "a": "It would need `27³ = 19,683` rows, and most contexts would never be seen. The MLP turns each character into a short learned vector, so similar contexts share parameters."
+      },
+      {
+        "q": "With one leading `.` and `block_size = 3`, what examples does `emma` give?",
+        "a": "The padded word `. e m m a .` has 6 characters, so the loop runs `6 - 3 = 3` times: `[. e m] -> m`, `[e m m] -> a`, `[m m a] -> .`. That is `len(name) - 1` examples."
+      },
+      {
+        "q": "What does this padding mean for generation, which starts from `[0, 0, 0]`?",
+        "a": "The first two letters are never targets, and the all-boundary context `[. . .]` never appears in the data, yet generation starts from exactly that context. Padding with `block_size` leading dots gives `len(name) + 1` examples and fixes it."
+      },
+      {
+        "q": "What are the roles of train, dev and test?",
+        "a": "Train updates parameters, dev chooses hyperparameters, and test is looked at once at the very end."
+      },
+      {
+        "q": "What is wrong with the way this script makes its 80/10/10 split?",
+        "a": "It slices windows rather than words, and it does not shuffle, so dev and test are the last 20% of the examples in `names.txt` order. Splitting by word after shuffling keeps each name's windows in one split and makes the sets comparable."
+      }
+    ],
+    "12": [
+      {
+        "q": "What shape does `C[[0, 0, 1]].view(-1)` have, and why?",
+        "a": "`torch.Size([30])`. Indexing `C` (`[27, 10]`) with three IDs returns three 10-vectors, and `.view(-1)` lays them end to end."
+      },
+      {
+        "q": "How does flattening `C[xdata]` to `[B, 30]` keep the position of each character?",
+        "a": "The embeddings are joined side by side: numbers 0–9 come from the oldest character, 10–19 from the middle one, 20–29 from the newest. Flattening has no parameters; it only reinterprets the same numbers."
+      },
+      {
+        "q": "What is the MLP's parameter count, and where does each term come from?",
+        "a": "`270 + 6000 + 200 + 5400 + 27 = 11,897`: `C` is `[27, 10]`, `W1` is `[30, 200]`, `b1` is `[200]`, `W2` is `[200, 27]` and `b2` is `[27]`."
+      },
+      {
+        "q": "Predict the shape of `W1` if the context grew to `T = 6`.",
+        "a": "`[60, 200]`, because its first dimension is `T * emb_size`. A longer context grows only the first weight matrix; the rest of the network is unchanged."
+      },
+      {
+        "q": "Which rows of `C` receive gradient in a step, and what if a character appears twice in the batch?",
+        "a": "Only the rows that were indexed; rows of absent characters get zero. A character used twice gets both contributions added, the same accumulation rule as Part 4.3."
+      }
+    ],
+    "13": [
+      {
+        "q": "Why does the script still give different numbers on each run even though `g` is seeded with 42?",
+        "a": "`C` is created without `generator=g`, so it comes from the global random state, and `torch.randint` for the mini-batches is not seeded either. Runs repeat only if `torch.manual_seed` is also set."
+      },
+      {
+        "q": "Why was the first forward pass, `logits = l1 @ W2 + b2` with no `tanh`, no better than one linear layer?",
+        "a": "Two linear layers compose into one: `embed @ (W1 @ W2) + (b1 @ W2 + b2)`, so the 200 hidden units added no capacity. The one-line fix is `h1 = l1.tanh()`, with the output layer reading `h1`."
+      },
+      {
+        "q": "What was wrong with `lr = 0.1 if i < 100000 else 0.01`, and how did it show?",
+        "a": "The loop variable is `epoch`; `i` was a leftover that stays small, so the condition was always true and `lr` stayed 0.1 for all 200,000 steps. No error was raised. Printing `lr` at a few steps would have shown it."
+      },
+      {
+        "q": "What does `torch.tensor(losses).view(-1, 1000)` produce, and what is `avg_losses[-1]`?",
+        "a": "200 rows of 1000 losses, averaged into 200 plot points. `avg_losses[-1]` is the average training mini-batch loss over the last 1000 steps: a training signal, not a dev or test loss."
+      },
+      {
+        "q": "What were the full-split train, dev and test losses, and why might dev be higher than train?",
+        "a": "`train_loss = 2.0133`, `dev_loss = 2.4013`, `test_loss = 2.4281`. Some gap is expected from fitting the training examples, but the unshuffled file-order split also puts dev and test in a different part of `names.txt`, and the script cannot separate the two causes."
+      }
+    ],
+    "14": [
+      {
+        "q": "What did fixing the `lr` schedule change in `avg_losses[-1]`, and why?",
+        "a": "It went from 2.2841 to 2.1691, about 0.115 lower. With only 8 examples per step a large step keeps the weights jittering around the minimum; dropping to 0.01 lets them settle."
+      },
+      {
+        "q": "What did adding `tanh` change, and why?",
+        "a": "2.1691 to 2.0340, about 0.135 lower. Without `tanh` the two linear layers collapsed into one linear map; with it the model can use combinations of the three context characters."
+      },
+      {
+        "q": "Why did two runs of the same version-3 code print 1.9462 and 2.0340?",
+        "a": "`C` and the mini-batch sampling are not seeded, so each run starts from different numbers and sees different batches. The gap of about 0.09 is comparable to the schedule fix's 0.115, so with one run per version the exact sizes are uncertain."
+      }
+    ],
+    "15": [
+      {
+        "q": "Why can `__radd__` just call `__add__`, while `__rsub__` cannot just call `__sub__`?",
+        "a": "`+` and `*` commute, but `2 - x` must compute `2 - x`, not `x - 2`. A correct form is `(-1 * self) + other`, tested with `x = Value(5)`, where `2 - x` must be `-3`."
+      },
+      {
+        "q": "Why can `tanh` written via `exp(2x)` crash, and what is the fix?",
+        "a": "`math.exp(2*x)` raises `OverflowError` for large `x` (beyond about 355). `math.tanh` is the stable form."
+      },
+      {
+        "q": "Why does the lecture recommend new names like `P` and `nll_counts`?",
+        "a": "Reusing a name hides bugs: `N` is counts and then probabilities, and `nll` is the count model's loss and then the neural loss. Distinct names keep each value readable and inspectable."
+      }
+    ]
+  }
+}
