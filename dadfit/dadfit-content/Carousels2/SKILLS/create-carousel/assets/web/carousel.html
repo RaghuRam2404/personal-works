@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>DadFit carousel</title>
+<link rel="stylesheet" href="/assets/web/slides.css">
+<link rel="stylesheet" href="/assets/web/ui.css">
+</head><body>
+<header>
+  <a class="home" href="/">← all carousels</a>
+  <h1 id="title">DAD<span class="g">FIT</span> carousel</h1>
+  <span class="sp"></span>
+  <button class="ghost" id="modeBtn" title="Switch between the full Instagram set and the 4-image X cut">View: Instagram</button>
+  <button class="primary" data-export="ig">Export Instagram PNGs</button>
+  <button class="primary" data-export="x">Export X cut</button>
+  <button id="openBtn">Open export folder</button>
+</header>
+<main>
+  <div class="panel" id="statusPanel" style="display:none"></div>
+  <div class="panel" id="warnPanel" style="display:none"><h2>Checks</h2><ul class="warn" id="warnList"></ul></div>
+  <div class="strip" id="strip"></div>
+  <div class="grid2">
+    <div class="panel"><h2>Instagram caption</h2><pre class="copybox" id="caption"></pre><button data-copy="caption">Copy caption</button></div>
+    <div class="panel"><h2>X post / thread</h2><div id="tweets"></div></div>
+  </div>
+  <div class="panel"><h2>Alt text (<span id="altMode">X cut</span>)</h2><div id="alts"></div></div>
+  <div class="panel"><h2>Exported files</h2><div id="exports"></div></div>
+</main>
+<div class="lightbox" id="lb"><div class="big"><div id="lbHost"></div></div></div>
+<div class="toast" id="toast"></div>
+<script src="/assets/web/slides.js"></script>
+<script>
+const folder = decodeURIComponent(location.pathname.split("/").pop());
+let data = null, mode = "ig", pollTimer = null;
+const $ = (id) => document.getElementById(id);
+const api = async (path, body) => {
+  const r = await fetch(path, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ folder, ...body }) } : {});
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || j.log || r.statusText);
+  return j;
+};
+function toast(msg, ms = 4000) { const t = $("toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => (t.style.display = "none"), ms); }
+
+async function load() {
+  data = await api("/api/carousel/" + encodeURIComponent(folder));
+  const sc = data.script;
+  const cover = sc.slides.find((s) => s.layout === "cover") || {};
+  document.title = `N° ${String(sc.number).padStart(3, "0")} — ${(cover.lines || []).join(" ").replace(/[\[\]]/g, "")}`;
+  $("title").innerHTML = `N° ${String(sc.number).padStart(3, "0")} <span class="g">${DadFit.esc(sc.type || "")}</span>`;
+  await renderAll();
+  renderTexts();
+  renderStatus();
+}
+
+function slideOrder() {
+  const ids = data.script.slides.map((s) => s.id);
+  if (mode === "x") return (data.script.x_cut || []).map((id) => ids.indexOf(id)).filter((i) => i >= 0);
+  return ids.map((_, i) => i);
+}
+
+async function renderAll() {
+  const strip = $("strip");
+  // Keep the reader where they were: build every card first (fixed size), restore the scroll, then draw.
+  const keepX = strip.scrollLeft, keepY = window.scrollY;
+  strip.innerHTML = "";
+  const warnings = [...(data.warnings || [])];
+  const order = slideOrder();
+  const jobs = [];
+  for (let k = 0; k < order.length; k++) {
+    const i = order[k];
+    const s = data.script.slides[i];
+    const card = document.createElement("div");
+    card.className = "card-slide";
+    card.dataset.slide = s.id;
+    const frame = document.createElement("div");
+    frame.className = "frame";
+    const host = document.createElement("div");
+    frame.appendChild(host);
+    frame.onclick = () => openLb(i, k + 1);
+    card.innerHTML = `<div class="cap"><span>${mode === "x" ? k + 1 + " / 4 · " : ""}SLIDE ${s.id} · ${s.layout.toUpperCase()}</span><span>${s.bg || ""}</span></div>`;
+    card.appendChild(frame);
+    if (s.image && (s.image.prompt || DadFit.selectedVariant(data, s.id))) card.appendChild(toolsFor(s, host, i, k));
+    strip.appendChild(card);
+    jobs.push([host, i, k]);
+  }
+  strip.scrollLeft = keepX;
+  window.scrollTo(window.scrollX, keepY);
+  for (const [host, i, k] of jobs) {
+    const r = await DadFit.renderSlide(host, data, i, { mode, xIndex: k + 1 });
+    warnings.push(...r.warnings);
+  }
+  const uniq = [...new Set(warnings)];
+  $("warnPanel").style.display = "block";
+  $("warnList").innerHTML = uniq.length ? uniq.map((w) => `<li>${DadFit.esc(w)}</li>`).join("") : `<li class="ok" style="list-style:none">All checks pass.</li>`;
+}
+
+function toolsFor(s, host, i, k) {
+  const wrap = document.createElement("div");
+  wrap.className = "slide-tools";
+  const e = (data.manifest.slides || {})[s.id];
+  const vars = document.createElement("div");
+  vars.className = "vars";
+  (e ? e.variants : []).forEach((v, idx) => {
+    const d = document.createElement("div");
+    d.className = "var" + ((e.selected || 0) === idx ? " sel" : "");
+    d.style.backgroundImage = `url("/posts/${encodeURIComponent(folder)}/images/final/${encodeURIComponent(v.file)}")`;
+    d.title = `${v.file} · ${v.model}`;
+    d.onclick = async () => {
+      // Redraw only this slide: no full rebuild, so the strip keeps its scroll position.
+      await api("/api/select", { slide: s.id, variant: idx });
+      e.selected = idx;
+      vars.querySelectorAll(".var").forEach((x, j) => x.classList.toggle("sel", j === idx));
+      await DadFit.renderSlide(host, data, i, { mode, xIndex: k + 1 });
+    };
+    vars.appendChild(d);
+  });
+  wrap.appendChild(vars);
+  const ta = document.createElement("textarea");
+  ta.value = (s.image && s.image.prompt) || "";
+  wrap.appendChild(ta);
+  const row = document.createElement("div");
+  row.className = "row";
+  row.innerHTML = `<button class="regen">Generate 2 more</button><label><input type="checkbox" class="cheap"> cheaper model</label>`;
+  row.querySelector(".regen").onclick = async (ev) => {
+    ev.target.disabled = true;
+    try {
+      if (ta.value.trim() !== ((s.image && s.image.prompt) || "")) await api("/api/prompt", { slide: s.id, prompt: ta.value });
+      await api("/api/regenerate", { slide: s.id, variants: 2, cheap: row.querySelector(".cheap").checked });
+      toast(`Generating 2 new sketches for slide ${s.id}… (about 30–60 s)`);
+      startPolling();
+    } catch (e) { toast("Could not start: " + e.message, 8000); ev.target.disabled = false; }
+  };
+  wrap.appendChild(row);
+  return wrap;
+}
+
+function renderTexts() {
+  const sc = data.script;
+  $("caption").textContent = sc.caption || "(no caption in script.json)";
+  const tweets = Array.isArray(sc.tweet) ? sc.tweet : sc.tweet ? [sc.tweet] : [];
+  $("tweets").innerHTML = "";
+  tweets.forEach((t, i) => {
+    const pre = document.createElement("pre");
+    pre.className = "copybox"; pre.textContent = t;
+    const b = document.createElement("button");
+    b.textContent = `Copy ${tweets.length > 1 ? "tweet " + (i + 1) : "tweet"} (${[...t].length} chars)`;
+    b.onclick = () => { navigator.clipboard.writeText(t); toast("Copied"); };
+    $("tweets").append(pre, b);
+  });
+  const ids = sc.slides.map((s) => s.id);
+  const order = (sc.x_cut || []).map((id) => ids.indexOf(id)).filter((i) => i >= 0);
+  $("alts").innerHTML = "";
+  order.forEach((i, k) => {
+    const alt = DadFit.altText(sc, i, "x");
+    const pre = document.createElement("pre");
+    pre.className = "copybox"; pre.textContent = `${k + 1}.png — ${alt}`;
+    const b = document.createElement("button"); b.textContent = `Copy alt ${k + 1}`;
+    b.onclick = () => { navigator.clipboard.writeText(alt); toast("Copied"); };
+    $("alts").append(pre, b);
+  });
+  $("exports").innerHTML = data.exports.length
+    ? data.exports.map((f) => `<a href="/posts/${encodeURIComponent(folder)}/${f}" target="_blank">${f}</a>`).join(" · ")
+    : "Nothing exported yet.";
+}
+
+function renderStatus() {
+  const st = data.status || {};
+  const p = $("statusPanel");
+  if (st.running) {
+    p.style.display = "block";
+    p.innerHTML = `<h2>Generating sketches</h2>${st.done || 0} / ${st.total || "?"} done… the page refreshes by itself.`;
+    startPolling();
+  } else if (st.errors && st.errors.length) {
+    p.style.display = "block";
+    p.innerHTML = `<h2>Last generation</h2><ul class="warn">${st.errors.map((e) => `<li>${DadFit.esc(e)}</li>`).join("")}</ul>`;
+  } else p.style.display = "none";
+}
+
+function startPolling() {
+  if (pollTimer) return;
+  pollTimer = setInterval(async () => {
+    const d = await api("/api/carousel/" + encodeURIComponent(folder));
+    const was = JSON.stringify(data.manifest);
+    data.status = d.status;
+    renderStatus();
+    if (JSON.stringify(d.manifest) !== was || !d.status.running) { data = d; await renderAll(); }
+    if (!d.status.running) { clearInterval(pollTimer); pollTimer = null; renderAll(); }
+  }, 3000);
+}
+
+async function reload() { data = await api("/api/carousel/" + encodeURIComponent(folder)); await renderAll(); renderTexts(); }
+
+async function openLb(i, k) {
+  $("lb").style.display = "flex";
+  await DadFit.renderSlide($("lbHost"), data, i, { mode, xIndex: k });
+}
+$("lb").onclick = () => ($("lb").style.display = "none");
+
+$("modeBtn").onclick = async () => {
+  mode = mode === "ig" ? "x" : "ig";
+  $("modeBtn").textContent = "View: " + (mode === "ig" ? "Instagram" : "X cut (4)");
+  await renderAll();
+};
+document.querySelectorAll("[data-export]").forEach((b) => (b.onclick = async () => {
+  const target = b.dataset.export;
+  document.querySelectorAll("[data-export]").forEach((x) => (x.disabled = true));
+  toast("Exporting… (a few seconds per slide)", 60000);
+  try {
+    const r = await api("/api/export", { target });
+    toast("Exported ✓\n" + r.log.trim(), 8000);
+    await reload();
+  } catch (e) { toast("Export failed:\n" + e.message, 15000); }
+  document.querySelectorAll("[data-export]").forEach((x) => (x.disabled = false));
+}));
+$("openBtn").onclick = () => api("/api/open", { sub: "export" });
+document.querySelector('[data-copy="caption"]').onclick = () => { navigator.clipboard.writeText($("caption").textContent); toast("Copied"); };
+load().catch((e) => toast("Failed to load: " + e.message, 20000));
+</script></body></html>

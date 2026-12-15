@@ -1,0 +1,214 @@
+{
+  "slides": {
+    "01": {
+      "variants": [
+        {
+          "file": "01-v1.png",
+          "mask": "01-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            360,
+            572,
+            1056,
+            1611
+          ],
+          "green_pixels": 175255,
+          "raw": "01-v1.jpg",
+          "prompt": "An empty office swivel chair seen from a low three-quarter angle, standing alone like a strict gym coach waiting for its trainee: a coach's metal whistle on a cord hangs from one armrest. The seat cushion has a deep worn dent and the backrest is bent slightly forward from years of a slouching body. The chair's upholstery (seat and backrest) in flat green (#34C363) is the only green; its metal base, wheels, armrests and the whistle are grey pencil",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T20:18:55"
+        },
+        {
+          "file": "01-v2.png",
+          "mask": "01-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            283,
+            465,
+            1114,
+            1595
+          ],
+          "green_pixels": 204814,
+          "raw": "01-v2.jpg",
+          "prompt": "An empty office swivel chair seen from a low three-quarter angle, standing alone like a strict gym coach waiting for its trainee: a coach's metal whistle on a cord hangs from one armrest. The seat cushion has a deep worn dent and the backrest is bent slightly forward from years of a slouching body. The chair's upholstery (seat and backrest) in flat green (#34C363) is the only green; its metal base, wheels, armrests and the whistle are grey pencil",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T20:18:56"
+        },
+        {
+          "file": "01-v3.png",
+          "mask": "01-v3-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            317,
+            550,
+            1191,
+            1608
+          ],
+          "green_pixels": 42599,
+          "raw": "01-v3.jpg",
+          "prompt": "The DadFit Dad seen from the side with his face turned away, standing up beside his office desk with his legs straight, but his upper body still frozen in the curved shape of sitting: head pushed forward, shoulders rounded, back hunched in a C-curve, arms half-bent as if still typing, as though an invisible chair were still under him. Right behind him, his empty office swivel chair drawn in grey pencil. His t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T20:19:38"
+        },
+        {
+          "file": "01-v4.png",
+          "mask": "01-v4-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            163,
+            471,
+            1257,
+            1575
+          ],
+          "green_pixels": 50095,
+          "raw": "01-v4.jpg",
+          "prompt": "The DadFit Dad seen from the side with his face turned away, standing up beside his office desk with his legs straight, but his upper body still frozen in the curved shape of sitting: head pushed forward, shoulders rounded, back hunched in a C-curve, arms half-bent as if still typing, as though an invisible chair were still under him. Right behind him, his empty office swivel chair drawn in grey pencil. His t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T20:19:37"
+        }
+      ],
+      "selected": 1
+    },
+    "04": {
+      "variants": [
+        {
+          "file": "04-v1.png",
+          "mask": "04-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            75,
+            764,
+            1323,
+            1592
+          ],
+          "green_pixels": 27678,
+          "raw": "04-v1.jpg",
+          "prompt": "A jointed metal desk lamp on an office desk at night, its arm bent forward and its head drooping low over an open laptop, hunched exactly like a tired man's head and shoulders leaning into a screen; the long springs along the back of its arm are pulled taut and stretched, the joints at the front folded tight. The lamp's shade in flat green (#34C363) is the only green; the laptop has no logo",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T20:20:26"
+        },
+        {
+          "file": "04-v2.png",
+          "mask": "04-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            222,
+            554,
+            1192,
+            1550
+          ],
+          "green_pixels": 58690,
+          "raw": "04-v2.jpg",
+          "prompt": "A jointed metal desk lamp on an office desk at night, its arm bent forward and its head drooping low over an open laptop, hunched exactly like a tired man's head and shoulders leaning into a screen; the long springs along the back of its arm are pulled taut and stretched, the joints at the front folded tight. The lamp's shade in flat green (#34C363) is the only green; the laptop has no logo",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T20:20:29"
+        }
+      ],
+      "selected": 1
+    },
+    "06": {
+      "variants": [
+        {
+          "file": "06-v1.png",
+          "mask": "06-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            160,
+            454,
+            1196,
+            1603
+          ],
+          "green_pixels": 81768,
+          "raw": "06-v1.jpg",
+          "prompt": "The DadFit Dad seen in three-quarter view from behind, half-risen from an office swivel chair at a home desk with an open laptop, one hand pressed into his lower back, his other shoulder hiked up and stiff, his whole posture stiff and careful as he straightens up; a mug of chai on the desk beside the laptop; his t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T20:20:37"
+        },
+        {
+          "file": "06-v2.png",
+          "mask": "06-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            228,
+            429,
+            1317,
+            1599
+          ],
+          "green_pixels": 92754,
+          "raw": "06-v2.jpg",
+          "prompt": "The DadFit Dad seen in three-quarter view from behind, half-risen from an office swivel chair at a home desk with an open laptop, one hand pressed into his lower back, his other shoulder hiked up and stiff, his whole posture stiff and careful as he straightens up; a mug of chai on the desk beside the laptop; his t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T20:20:36"
+        }
+      ],
+      "selected": 0
+    },
+    "11": {
+      "variants": [
+        {
+          "file": "11-v1.png",
+          "mask": "11-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            25,
+            721,
+            1350,
+            1595
+          ],
+          "green_pixels": 32753,
+          "raw": "11-v1.jpg",
+          "prompt": "A closed laptop lying flat on a wooden desk like a closed book, with a long satin bookmark ribbon tucked between the lid and the keyboard and trailing out over the front edge of the desk; a pencil lies beside it. The bookmark ribbon in flat green (#34C363) is the only green; the laptop has no logo",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T20:21:00"
+        },
+        {
+          "file": "11-v2.png",
+          "mask": "11-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            47,
+            874,
+            1357,
+            1655
+          ],
+          "green_pixels": 20942,
+          "raw": "11-v2.jpg",
+          "prompt": "A closed laptop lying flat on a wooden desk like a closed book, with a long satin bookmark ribbon tucked between the lid and the keyboard and trailing out over the front edge of the desk; a pencil lies beside it. The bookmark ribbon in flat green (#34C363) is the only green; the laptop has no logo",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T20:20:57"
+        }
+      ],
+      "selected": 1
+    }
+  }
+}

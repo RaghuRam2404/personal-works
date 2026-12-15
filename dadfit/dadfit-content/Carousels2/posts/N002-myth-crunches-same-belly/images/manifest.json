@@ -1,0 +1,195 @@
+{
+  "slides": {
+    "01": {
+      "variants": [
+        {
+          "file": "01-v1.png",
+          "mask": "01-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            6,
+            764,
+            1390,
+            1580
+          ],
+          "green_pixels": 110710,
+          "raw": "01-v1.jpg",
+          "prompt": "The DadFit Dad seen from the side with his face turned away, lying on his back on a thin rolled-out exercise mat on an Indian living-room floor, mid-crunch with his hands behind his head, his soft belly still round under the t-shirt; on the floor right beside the mat, within arm's reach, a small steel plate with two samosas and a glass of chai; his t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T22:46:39"
+        },
+        {
+          "file": "01-v2.png",
+          "mask": "01-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            28,
+            880,
+            1384,
+            1531
+          ],
+          "green_pixels": 84855,
+          "raw": "01-v2.jpg",
+          "prompt": "The DadFit Dad seen from the side with his face turned away, lying on his back on a thin rolled-out exercise mat on an Indian living-room floor, mid-crunch with his hands behind his head, his soft belly still round under the t-shirt; on the floor right beside the mat, within arm's reach, a small steel plate with two samosas and a glass of chai; his t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T22:46:43"
+        },
+        {
+          "file": "01-v3.png",
+          "mask": "01-v3-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            31,
+            748,
+            1382,
+            1613
+          ],
+          "green_pixels": 103395,
+          "raw": "01-v3.jpg",
+          "prompt": "The DadFit Dad seen from the side with his face turned away, lying on his back on a thin rolled-out exercise mat on an Indian living-room floor, mid-crunch with his hands behind his head, his soft belly still round under the t-shirt; on the floor right beside the mat, within arm's reach, a small steel plate with two samosas and a glass of chai; his t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T22:46:44"
+        }
+      ],
+      "selected": 1
+    },
+    "03": {
+      "variants": [
+        {
+          "file": "03-v1.png",
+          "mask": "03-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            131,
+            523,
+            1381,
+            1623
+          ],
+          "green_pixels": 14883,
+          "raw": "03-v1.jpg",
+          "prompt": "A large round steel water drum of the kind used in Indian homes, filled almost to the brim with still water; a man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, dipping a small steel tumbler into the water at one edge of the drum; the tumbler is in flat green (#34C363) and is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T22:47:10"
+        },
+        {
+          "file": "03-v2.png",
+          "mask": "03-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            102,
+            434,
+            1377,
+            1619
+          ],
+          "green_pixels": 18661,
+          "raw": "03-v2.jpg",
+          "prompt": "A large round steel water drum of the kind used in Indian homes, filled almost to the brim with still water; a man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, dipping a small steel tumbler into the water at one edge of the drum; the tumbler is in flat green (#34C363) and is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T22:47:08"
+        }
+      ],
+      "selected": 0
+    },
+    "05": {
+      "variants": [
+        {
+          "file": "05-v1.png",
+          "mask": "05-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            56,
+            849,
+            1299,
+            1684
+          ],
+          "green_pixels": 26277,
+          "raw": "05-v1.jpg",
+          "prompt": "A simple Indian steel thali on a wooden dining table holding two rotis, a katori of dal, some sabzi and a generous heap of sliced cucumber salad; the thali's rim is in flat green (#34C363) and is the only green; a rolled-up exercise mat leans unused against the table leg behind it",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T22:47:11"
+        },
+        {
+          "file": "05-v2.png",
+          "mask": "05-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            48,
+            711,
+            1382,
+            1723
+          ],
+          "green_pixels": 85353,
+          "raw": "05-v2.jpg",
+          "prompt": "A simple Indian steel thali on a wooden dining table holding two rotis, a katori of dal, some sabzi and a generous heap of sliced cucumber salad; the thali's rim is in flat green (#34C363) and is the only green; a rolled-up exercise mat leans unused against the table leg behind it",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T22:47:13"
+        }
+      ],
+      "selected": 0
+    },
+    "08": {
+      "variants": [
+        {
+          "file": "08-v1.png",
+          "mask": "08-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            74,
+            679,
+            1354,
+            1594
+          ],
+          "green_pixels": 29129,
+          "raw": "08-v1.jpg",
+          "prompt": "A rolled-up architect's blueprint lying on a wooden table beside a pencil, tied around the middle with a ribbon; the ribbon in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T22:47:37"
+        },
+        {
+          "file": "08-v2.png",
+          "mask": "08-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            34,
+            913,
+            1354,
+            1580
+          ],
+          "green_pixels": 26329,
+          "raw": "08-v2.jpg",
+          "prompt": "A rolled-up architect's blueprint lying on a wooden table beside a pencil, tied around the middle with a ribbon; the ribbon in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T22:47:38"
+        }
+      ],
+      "selected": 1
+    }
+  }
+}

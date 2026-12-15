@@ -1,0 +1,195 @@
+{
+ "slides": {
+  "01": {
+   "variants": [
+    {
+     "file": "01-v1.png",
+     "mask": "01-v1-mask.png",
+     "size": [
+      1400,
+      1738
+     ],
+     "bbox": [
+      176,
+      617,
+      1114,
+      1651
+     ],
+     "green_pixels": 3404,
+     "raw": "01-v1.jpg",
+     "prompt": "Seen from a high angle, an old round dial weighing scale of the kind used in Indian kitchens and grocery shops, with a steel thali of home food resting on its weighing pan: a small bowl of dal, a small heap of rice, two folded rotis and a bowl of curd. The scale's single needle has swung firmly to one point on the dial. The needle in flat green (#34C363) is the only green; the scale body, the dial and the food are grey pencil. The dial face is blank, with no numbers, ticks or marks",
+     "model": "gemini-3-pro-image",
+     "created": "2026-12-13T21:35:49"
+    },
+    {
+     "file": "01-v2.png",
+     "mask": "01-v2-mask.png",
+     "size": [
+      1400,
+      1738
+     ],
+     "bbox": [
+      164,
+      615,
+      1111,
+      1646
+     ],
+     "green_pixels": 4261,
+     "raw": "01-v2.jpg",
+     "prompt": "Seen from a high angle, an old round dial weighing scale of the kind used in Indian kitchens and grocery shops, with a steel thali of home food resting on its weighing pan: a small bowl of dal, a small heap of rice, two folded rotis and a bowl of curd. The scale's single needle has swung firmly to one point on the dial. The needle in flat green (#34C363) is the only green; the scale body, the dial and the food are grey pencil. The dial face is blank, with no numbers, ticks or marks",
+     "model": "gemini-3-pro-image",
+     "created": "2026-12-13T21:35:50"
+    },
+    {
+     "file": "01-v3.png",
+     "mask": "01-v3-mask.png",
+     "size": [
+      1400,
+      1738
+     ],
+     "bbox": [
+      216,
+      589,
+      1124,
+      1708
+     ],
+     "green_pixels": 4588,
+     "raw": "01-v3.jpg",
+     "prompt": "Seen from a high angle, an old round dial weighing scale of the kind used in Indian kitchens and grocery shops, with a steel thali of home food resting on its weighing pan: a small bowl of dal, a small heap of rice, two folded rotis and a bowl of curd. The scale's single needle has swung firmly to one point on the dial. The needle in flat green (#34C363) is the only green; the scale body, the dial and the food are grey pencil. The dial face is blank, with no numbers, ticks or marks",
+     "model": "gemini-3-pro-image",
+     "created": "2026-12-13T21:35:44"
+    }
+   ],
+   "selected": 1
+  },
+  "08": {
+   "variants": [
+    {
+     "file": "08-v1.png",
+     "mask": "08-v1-mask.png",
+     "size": [
+      1400,
+      1738
+     ],
+     "bbox": [
+      53,
+      486,
+      1354,
+      1696
+     ],
+     "green_pixels": 80855,
+     "raw": "08-v1.jpg",
+     "prompt": "The desk-dad hand: a man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, setting a steel bowl of rice down onto a small flat digital kitchen scale on a kitchen counter; a phone lies face up beside the scale with a blank screen, and a steel spoon rests nearby. The kitchen scale in flat green (#34C363) is the only green; its display is blank, with no numbers",
+     "model": "gemini-3-pro-image",
+     "created": "2026-12-13T21:36:17"
+    },
+    {
+     "file": "08-v2.png",
+     "mask": "08-v2-mask.png",
+     "size": [
+      1400,
+      1738
+     ],
+     "bbox": [
+      22,
+      509,
+      1394,
+      1721
+     ],
+     "green_pixels": 111040,
+     "raw": "08-v2.jpg",
+     "prompt": "The desk-dad hand: a man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, setting a steel bowl of rice down onto a small flat digital kitchen scale on a kitchen counter; a phone lies face up beside the scale with a blank screen, and a steel spoon rests nearby. The kitchen scale in flat green (#34C363) is the only green; its display is blank, with no numbers",
+     "model": "gemini-3-pro-image",
+     "created": "2026-12-13T21:36:16"
+    }
+   ],
+   "selected": 1
+  },
+  "03": {
+   "variants": [
+    {
+     "file": "03-v1.png",
+     "mask": "03-v1-mask.png",
+     "size": [
+      1400,
+      1738
+     ],
+     "bbox": [
+      309,
+      279,
+      1321,
+      1671
+     ],
+     "green_pixels": 95705,
+     "raw": "03-v1.jpg",
+     "prompt": "The DadFit Dad seen from behind in three-quarter view, standing barefoot on a plain flat bathroom scale on a tiled bathroom floor early in the morning, head tilted down to look at his feet and the scale, a towel hanging on a hook on the wall beside him. His t-shirt in flat green (#34C363) is the only green; the scale is grey pencil and its display is blank",
+     "model": "gemini-3-pro-image",
+     "created": "2026-12-13T21:36:25"
+    },
+    {
+     "file": "03-v2.png",
+     "mask": "03-v2-mask.png",
+     "size": [
+      1400,
+      1738
+     ],
+     "bbox": [
+      173,
+      363,
+      1209,
+      1700
+     ],
+     "green_pixels": 95328,
+     "raw": "03-v2.jpg",
+     "prompt": "The DadFit Dad seen from behind in three-quarter view, standing barefoot on a plain flat bathroom scale on a tiled bathroom floor early in the morning, head tilted down to look at his feet and the scale, a towel hanging on a hook on the wall beside him. His t-shirt in flat green (#34C363) is the only green; the scale is grey pencil and its display is blank",
+     "model": "gemini-3-pro-image",
+     "created": "2026-12-13T21:36:24"
+    }
+   ],
+   "selected": 1
+  },
+  "11": {
+   "variants": [
+    {
+     "file": "11-v1.png",
+     "mask": "11-v1-mask.png",
+     "size": [
+      1400,
+      1738
+     ],
+     "bbox": [
+      68,
+      617,
+      1389,
+      1643
+     ],
+     "green_pixels": 48986,
+     "raw": "11-v1.jpg",
+     "prompt": "A three-tier steel tiffin carrier standing on an office desk beside a closed laptop, its clip handle up, ready to be carried. The tiffin's top lid in flat green (#34C363) is the only green; the rest of the tiffin, the desk and the laptop are grey pencil; the laptop has no logo",
+     "model": "gemini-3-pro-image",
+     "created": "2026-12-13T21:36:44"
+    },
+    {
+     "file": "11-v2.png",
+     "mask": "11-v2-mask.png",
+     "size": [
+      1400,
+      1738
+     ],
+     "bbox": [
+      20,
+      643,
+      1352,
+      1686
+     ],
+     "green_pixels": 45562,
+     "raw": "11-v2.jpg",
+     "prompt": "A three-tier steel tiffin carrier standing on an office desk beside a closed laptop, its clip handle up, ready to be carried. The tiffin's top lid in flat green (#34C363) is the only green; the rest of the tiffin, the desk and the laptop are grey pencil; the laptop has no logo",
+     "model": "gemini-3-pro-image",
+     "created": "2026-12-13T21:36:43"
+    }
+   ],
+   "selected": 1
+  }
+ }
+}

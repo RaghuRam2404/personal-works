@@ -1,0 +1,181 @@
+{
+  "number": 1,
+  "type": "STORY",
+  "funnel": "MOFU",
+  "story": "How Raghu went from 96 kg (out of breath on a waterfall hike in 2019) to ~63 kg with a desk job, a wife and a baby: no shortcut, fundamentals done for years.",
+  "progress": false,
+  "slides": [
+    {
+      "id": "01",
+      "layout": "cover",
+      "lines": [
+        "A WATERFALL",
+        "MADE ME LOSE",
+        "[33 KG.]"
+      ],
+      "image": {
+        "prompt": "A heavier, overweight younger version of the DadFit Dad seen from behind, bent over with both hands on his knees, out of breath on a rocky jungle trail at the foot of a tall tiered waterfall, while an older fit couple without any walking sticks jogging easily past him up the trail; his t-shirt in flat green (#34C363) is the only green",
+        "alt": "An overweight man in a green t-shirt bent over, out of breath, on a waterfall trail while an older couple walks past him."
+      }
+    },
+    {
+      "id": "02",
+      "layout": "rehook",
+      "headline": "Early 2019. 96 kg. *I couldn't finish a hike.*",
+      "body": [
+        "At Erawan Waterfalls in Thailand, I stopped every few minutes to breathe. Older people walked right past me."
+      ],
+      "closer": "Here's what took me from 96 to 63 kg, and what I'd copy if I were you..."
+    },
+    {
+      "id": "03",
+      "layout": "breath",
+      "bg": "paper",
+      "text": "That day it stopped being *about weight.*",
+      "sub": "I needed to be fit for decades, not for one summer."
+    },
+    {
+      "id": "04",
+      "layout": "body",
+      "bg": "deep",
+      "kicker": "2019-2020",
+      "headline": "I joined a gym. *About 20 kg was gone by Feb 2020.*",
+      "body": [
+        "I learned the basics: calories, protein, lifting. Then COVID shut the gym, so YouTube became my coach. I tried everything."
+      ],
+      "closer": "Fast results. Very little muscle. That was the trap..."
+    },
+    {
+      "id": "05",
+      "layout": "body",
+      "kicker": "LATE 2020",
+      "headline": "Marriage cut my gym days. *My results got better.*",
+      "body": [
+        "5-6 days a week wasn't possible with family and work. So I learned how muscle is actually built and dropped to 3-4 planned days."
+      ],
+      "closer": "Fewer days. Heavier, planned sessions.",
+      "image": {
+        "prompt": "A man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, sliding one heavy weight plate onto a loaded barbell resting on a squat rack in a quiet, empty gym; the plate he is adding is in flat green (#34C363) and is the only green",
+        "alt": "A hand in an office-shirt sleeve adding a green weight plate to a barbell."
+      }
+    },
+    {
+      "id": "06",
+      "layout": "body",
+      "bg": "deep",
+      "kicker": "LATE 2022",
+      "headline": "Then my son arrived. *His sleep became my schedule.*",
+      "body": [
+        "Every phase of his growth brought a new sleep cycle. Some weeks I was at the gym by 5:30 am."
+      ],
+      "closer": "The plan bent. It never broke.",
+      "image": {
+        "prompt": "Dawn in a dim Indian apartment bedroom: a baby asleep in a wooden cot, and on the bedside table an old round twin-bell alarm clock with a completely blank face and no numbers; the clock's two hands are in flat green (#34C363) and are the only green; a pair of sneakers waiting by the half-open door",
+        "alt": "A baby asleep in a cot at dawn beside an alarm clock with green hands and sneakers by the door.",
+        "position": "top",
+        "height": 520
+      }
+    },
+    {
+      "id": "07",
+      "layout": "breath",
+      "text": "33 kg didn't come from *a secret.*",
+      "sub": "It came from boring things, done for years:"
+    },
+    {
+      "id": "08",
+      "layout": "contrast",
+      "kicker": "WHAT CHANGED",
+      "headline": "What I stopped, *what I do now.*",
+      "pairs": [
+        {
+          "bad": "Trying every YouTube hack",
+          "good": "A calorie deficit, every single week"
+        },
+        {
+          "bad": "5-6 gym days with no plan",
+          "good": "3-4 planned strength days"
+        },
+        {
+          "bad": "Training when I found free time",
+          "good": "Training around my son's sleep"
+        }
+      ],
+      "closer": "Same fundamentals. Fitted to my life."
+    },
+    {
+      "id": "09",
+      "layout": "stat",
+      "bg": "deep",
+      "kicker": "THE BIG LEVER",
+      "number": "70%",
+      "line": "of my results came from food. It takes about 7% of my week; the gym takes about 3%.",
+      "closer": "Fix the plate before the program.",
+      "source": "my DadFit rule of thumb, not a study"
+    },
+    {
+      "id": "10",
+      "layout": "recap",
+      "kicker": "SAVE THIS",
+      "headline": "The 5 habits that *took off 33 kg.*",
+      "style": "checklist",
+      "items": [
+        "A calorie deficit first. No shortcuts.",
+        "Protein at every meal: about 1.5-1.75 g per kg.",
+        "3-4 strength days a week.",
+        "Walk wherever you can. Play with your kids.",
+        "Slow and steady: years, not weeks."
+      ],
+      "closer": "Boring works when you do it for years."
+    },
+    {
+      "id": "11",
+      "layout": "beforeafter",
+      "bg": "deep",
+      "kicker": "TODAY",
+      "headline": "Same man. Six years apart.",
+      "before": {
+        "photo": "11-before",
+        "label": "APR 2019: 96 KG"
+      },
+      "after": {
+        "photo": "11-after",
+        "label": "SEP 2025: 63 KG"
+      },
+      "line": "Good muscle. 12-15% body fat. Low visceral fat.",
+      "closer": "Not a 90-day transformation. Six years of boring habits.",
+      "alt": "Two real photos of the author. Left, April 2019 at a waterfall in Thailand, 96 kg. Right, September 2025 in a gym, flexing, 63 kg."
+    },
+    {
+      "id": "12",
+      "layout": "bridge",
+      "headline": "Knowing this is easy. *Fitting it around a desk job and a family is the hard part.*"
+    },
+    {
+      "id": "13",
+      "layout": "cta",
+      "qualifier": "If you're a desk dad who wants to start without wasting years,",
+      "action": "COMMENT THE WORD",
+      "keyword": "ASSESS",
+      "promise": "and I'll send you the 2-minute DadFit check.",
+      "x": {
+        "action": "REPLY WITH",
+        "promise": "and I'll DM you the 2-minute DadFit check."
+      },
+      "image": {
+        "prompt": "A cloth tailor's measuring tape loosely coiled on a wooden table beside a steel tiffin box, the tape in flat green (#34C363) is the only green",
+        "alt": "A green measuring tape coiled on a table beside a steel tiffin."
+      }
+    }
+  ],
+  "x_cut": [
+    "01",
+    "02",
+    "11",
+    "13"
+  ],
+  "caption": "A waterfall made me lose 33 kg.\n\nEarly 2019: 96 kg. I couldn't finish a hike at Erawan Waterfalls in Thailand while older people walked right past me.\n\nNo diet hack got me to 63. Five boring things did, for years: a calorie deficit, protein at every meal, 3-4 strength days, walking, and patience.\n\nSave this for the day you start.\n\nComment ASSESS and I'll send you the 2-minute DadFit check.\n\n#dadfit #weightlossjourney #deskjob #indiandads #fitover30",
+  "tweet": [
+    "Early 2019: 96 kg. I couldn't finish a hike at Erawan Waterfalls while older people walked past me.\n\nToday: 63 kg.\n\nNo shortcut:\n- calorie deficit\n- protein every meal\n- 3-4 strength days\n- walk, play with my kid\n\nYears, not weeks."
+  ]
+}

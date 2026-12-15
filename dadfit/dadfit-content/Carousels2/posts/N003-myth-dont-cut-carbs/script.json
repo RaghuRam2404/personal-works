@@ -1,0 +1,133 @@
+{
+  "number": 3,
+  "type": "MYTH",
+  "funnel": "TOFU",
+  "story": "Myth-bust for 1 January: quitting carbs isn't what takes weight off, a calorie deficit is. Raghu tried quitting carbs and it wasn't useful; now it's protein first, carbs to match the day, a little less in total, and slow.",
+  "progress": false,
+  "slides": [
+    {
+      "id": "01",
+      "layout": "cover",
+      "lines": [
+        "DON'T QUIT",
+        "[CARBS]",
+        "ON JAN 1."
+      ],
+      "promise": "I tried it. It wasn't useful.",
+      "image": {
+        "prompt": "A man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, pushing a heaped bowl of white rice away towards the far edge of a wooden dining table as if banishing it; around it on the table, the leftovers of a New Year's Eve night: a crumpled paper party hat and a few curled party streamers; the rice bowl in flat green (#34C363) is the only green",
+        "alt": "A hand in an office-shirt sleeve pushing a green bowl of rice to the edge of a table, among New Year's Eve party leftovers."
+      },
+      "setup": "DESK DADS"
+    },
+    {
+      "id": "02",
+      "layout": "rehook",
+      "headline": "Every January, dads *break up with carbs.*",
+      "body": [
+        "\"Zero carbs from tomorrow.\" A week later the scale drops and it feels like it's working.",
+        "By February the carbs are back, and so is the weight. Most dads blame their willpower."
+      ],
+      "closer": "It was never the carbs. Here's what actually happened:"
+    },
+    {
+      "id": "03",
+      "layout": "contrast",
+      "kicker": "MYTH VS TRUTH",
+      "pairs": [
+        {
+          "bad": "Carbs make you fat. Quit them all.",
+          "good": "Eating more than you burn makes you fat. Carbs are fuel."
+        }
+      ],
+      "closer": "There is no fat-loss food. Only a fat-loss total.",
+      "headline": "What dads believe. *What's true.*"
+    },
+    {
+      "id": "04",
+      "layout": "body",
+      "bg": "deep",
+      "kicker": "WHY IT WORKED FOR A WEEK",
+      "headline": "Your body runs on a *calorie budget.*",
+      "body": [
+        "Eat less than you burn, and weight comes off. That's the first law of thermodynamics.",
+        "Week one's quick drop is mostly water and stored carbs, not fat. Fat only goes when calories drop. Then the cravings win."
+      ],
+      "closer": "Cutting a food group is a crash diet in disguise."
+    },
+    {
+      "id": "05",
+      "layout": "body",
+      "kicker": "MY PLATE",
+      "headline": "What my plate looks like *now.*",
+      "body": [
+        "These days my plate starts with a good chunk of protein. Carbs depend on the day: more when I have to lift heavier or do more physical work, less when I'm cutting for fat loss.",
+        "96 to 63 kg over years. Individual results vary."
+      ],
+      "closer": "Protein first. Carbs based on the day.",
+      "image": {
+        "prompt": "An open three-compartment steel tiffin box on an office desk beside the corner of a closed laptop: the largest compartment piled high with dal and cubes of paneer, a smaller compartment with a modest portion of rice, a third with green-bean sabzi drawn in grey; the largest protein compartment in flat green (#34C363) is the only green",
+        "alt": "An open steel tiffin on an office desk, its largest compartment, full of dal and paneer, in green, with a smaller portion of rice beside it.",
+        "position": "top",
+        "height": 440
+      }
+    },
+    {
+      "id": "06",
+      "layout": "stat",
+      "bg": "deep",
+      "kicker": "THE PACE",
+      "number": "1-2%",
+      "unit": "OF YOUR BODY WEIGHT A MONTH",
+      "line": "For a 90 kg dad, that's about 1-2 kg a month.",
+      "closer": "Slow enough to keep eating normal food."
+    },
+    {
+      "id": "07",
+      "layout": "recap",
+      "kicker": "SAVE THIS",
+      "headline": "The New Year plan that *lasts past February.*",
+      "style": "chain",
+      "items": [
+        "PROTEIN FIRST",
+        "CARBS TO MATCH THE DAY",
+        "A LITTLE LESS IN TOTAL",
+        "GO SLOW"
+      ]
+    },
+    {
+      "id": "08",
+      "layout": "bridge",
+      "bg": "deep",
+      "headline": "How much carb is right depends on *your day.*",
+      "body": [
+        "How much you lift, how much you move, what's on your plate today and how fast you want to go all change the number.",
+        "If a doctor has asked you to watch your sugar, check with them first."
+      ]
+    },
+    {
+      "id": "09",
+      "layout": "cta",
+      "qualifier": "Know a dad who just gave up carbs for the new year?",
+      "action": "SEND THIS TO HIM",
+      "promise": "before his diet ends in February.",
+      "x": {
+        "action": "REPOST THIS FOR HIM"
+      },
+      "image": {
+        "prompt": "A paper airplane folded from a lined notebook page, gliding a little above a wooden table with a pencil lying on it; the paper airplane in flat green (#34C363) is the only green",
+        "alt": "A green paper airplane gliding above a table with a pencil on it."
+      }
+    }
+  ],
+  "x_cut": [
+    "01",
+    "02",
+    "07",
+    "09"
+  ],
+  "caption": "Don't quit carbs on Jan 1.\n\nEvery January, dads go zero-carb. By February the carbs are back, and so is the weight.\n\nIt was never the carbs. The quick drop in week one is mostly water. Fat only comes off when you eat less than you burn. I tried quitting carbs. It wasn't useful. Now it's protein first, carbs to match the day, and slow.\n\nSend this to a dad who just gave up carbs for the new year.\n\n#dadfit #newyearresolution #fatloss #indiandads #deskjob",
+  "tweet": [
+    "Every January, dads break up with carbs. By February the carbs are back, and so is the weight.\n\nIt was never the carbs:\n- eat less than you burn\n- protein first\n- carbs to match the day\n- lose 1-2% of body weight a month\n\nCutting a food group is a crash diet in disguise."
+  ]
+}

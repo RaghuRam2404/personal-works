@@ -18,7 +18,8 @@ Two pieces of work go into every page:
 
 | What | Where |
 |---|---|
-| Lecture source (read only, never edit) | `Notes/lectures/LectureN.md` |
+| Lecture source (read only, never edit; the user's own record, with links to their scripts and session numbers) | `Notes/lectures/LectureN.md` |
+| Reader copy (you write it; the page is built from it) | `Notes/lectures/reader/LectureN.md` |
 | Refresher Q&A you write | `Notes/lectures html/qa/LectureN.qa.json` |
 | Generated page | `Notes/lectures html/LectureN.html` |
 | Index of all lectures (regenerated on **every** run) | `Notes/lectures html/index.html` |
@@ -32,18 +33,32 @@ The user names one or more lectures, or "all". If they name none, use the newest
 
 ## Workflow
 
-1. **Read the whole lecture md**, top to bottom. Note every `## Part N — Title` heading. Those are the sections that get a refresher.
-2. **Write `Notes/lectures html/qa/LectureN.qa.json`** (format below). If the file already exists, keep the user's existing questions and add only what is missing.
-3. **Build** from the project root:
+1. **Read the whole lecture md** (the original in `Notes/lectures/`), top to bottom. Note every `## Part N — Title` heading. Those are the sections that get a refresher.
+2. **Write the reader copy `Notes/lectures/reader/LectureN.md`** (rules under "Reader copy" below). The pages are hosted online and read as self-contained lectures. Links to the user's local scripts are dead there, and "Session 7" or "Month 3" means nothing to a reader. If the reader copy already exists and the original md has changed since, update the reader copy to match.
+3. **Write `Notes/lectures html/qa/LectureN.qa.json`** (format below). If the file already exists, keep the user's existing questions and add only what is missing.
+4. **Build** from the project root:
    ```bash
    python3 .agents/skills/lecture-html/scripts/build_lecture_html.py Notes/lectures/LectureN.md
    ```
    (`--all` rebuilds every lecture, and `--index-only` regenerates just the index. Pygments, already in the venv, colours the code. Nothing else is needed.)
    Every run ends by rebuilding `index.html` from every `Notes/lectures/*.md` that has a built `.html`, in lecture-number order. A new lecture therefore appears in the index as soon as it is built, and its card shows the title, the first sentence or two of its intro, the Part and question counts, and a "Jump to a part" list. Don't edit the index by hand, and don't skip the index step.
-4. **Read the build report** and fix every `WARNING` (missing Q&A for a Part, a Q&A key that matches no Part, a missing image or link target). Rebuild until it is clean.
-5. **Check the counts.** `self-check Q&A` must equal the number of `**N. …**` questions in the md's Self-check part. `refresher Q&A` must equal the number of questions in your JSON.
-6. **Check the index.** The report's `index.html ->` line must list the new lecture.
-7. Reply with the html path, the number of refresher and self-check questions, and any warnings you could not clear. Keep it short.
+5. **Read the build report** and fix every `WARNING` (missing Q&A for a Part, a Q&A key that matches no Part, a missing image or link target). Rebuild until it is clean.
+6. **Check the counts.** `self-check Q&A` must equal the number of `**N. …**` questions in the md's Self-check part. `refresher Q&A` must equal the number of questions in your JSON.
+7. **Check the index.** The report's `index.html ->` line must list the new lecture.
+8. Reply with the html path, the number of refresher and self-check questions, and any warnings you could not clear. Keep it short.
+
+## Reader copy
+
+The build script uses `Notes/lectures/reader/LectureN.md` in place of `Notes/lectures/LectureN.md` whenever it exists, for the page and for the index card. It is the same lecture with the bookkeeping removed:
+
+- **Keep everything that teaches**: every `## Part N — Title` heading exactly as it is (the Q&A keys depend on them), and every code block, number, table, run result, gotcha, derivation, image and self-check question. This is a surgical rewrite, not a summary.
+- **Drop the "Source" column** of the contents table.
+- **Rewrite every local-file mention** (`[2_amp.py](../../Month%202/…)`, notebooks, trace or log files, `# condensed from x.py`) so the lesson stays and the provenance goes: "The reworked script, [2 1 batchnorm.py](…), evaluates…" becomes "The reworked version evaluates…". A package layout that teaches how the code is organised (`gpt/attention.py`, `cifar/configs.py`) may stay as plain backticked names, without links.
+- **Remove every session and month reference** ("Session 10 report", "Sessions 5–7", "Month 3 names MLP", "after Session 10"). Use a Part cross-reference where one pointed to other material ("the Part 10 bigram"), or plain wording ("the report", "What you should be able to do now"). Check every Part number you cite.
+- **Image paths get one more `../`**, because the reader copy is one folder deeper. Check that each image resolves.
+- External http(s) links and named learning sources (papers, lectures) stay. Never invent a fact.
+- Apply the same rules to the Q&A JSON.
+- Finish with a grep of the reader copy and the JSON for `\.py|\.ipynb|session|month ?[0-9]`. Only legitimate hits should remain, such as torch APIs, a kept package name, or "interactive session" in its plain English sense.
 
 ## Q&A file format
 

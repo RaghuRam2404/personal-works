@@ -1,0 +1,136 @@
+{
+  "number": 2,
+  "type": "MYTH",
+  "funnel": "MOFU",
+  "story": "Myth-bust: crunches don't burn belly fat, because nobody can choose where fat comes off. A desk-dad belly shrinks with a calorie deficit, whole-body strength training, protein and walking, kept up for months.",
+  "progress": false,
+  "slides": [
+    {
+      "id": "01",
+      "layout": "cover",
+      "lines": [
+        "100 CRUNCHES",
+        "A DAY.",
+        "[SAME BELLY.]"
+      ],
+      "image": {
+        "prompt": "The DadFit Dad seen from the side with his face turned away, lying on his back on a thin rolled-out exercise mat on an Indian living-room floor, mid-crunch with his hands behind his head, his soft belly still round under the t-shirt; on the floor right beside the mat, within arm's reach, a small steel plate with two samosas and a glass of chai; his t-shirt in flat green (#34C363) is the only green",
+        "alt": "A man in a green t-shirt doing crunches on a mat, with a plate of samosas and a glass of chai right beside him."
+      }
+    },
+    {
+      "id": "02",
+      "layout": "rehook",
+      "headline": "Crunches train the muscle. *The fat sits on top of it.*",
+      "body": [
+        "And your body decides where fat comes off first, not your workout. You can't send it to the belly."
+      ],
+      "closer": "Here's the myth, and the 3 things that actually work:"
+    },
+    {
+      "id": "03",
+      "layout": "body",
+      "kicker": "THE MYTH",
+      "headline": "Work the belly, *lose the belly.*",
+      "body": [
+        "It sounds logical. But your fat is one shared store, like water in a drum. You can't empty just one side of it."
+      ],
+      "closer": "Your body picks the order. Not you.",
+      "image": {
+        "prompt": "A large round steel water drum of the kind used in Indian homes, filled almost to the brim with still water; a man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, dipping a small steel tumbler into the water at one edge of the drum; the tumbler is in flat green (#34C363) and is the only green",
+        "alt": "A hand in an office-shirt sleeve scooping water with a green tumbler from one side of a full steel water drum."
+      }
+    },
+    {
+      "id": "04",
+      "layout": "contrast",
+      "bg": "deep",
+      "kicker": "MYTH VS TRUTH",
+      "headline": "What dads try, *what works.*",
+      "pairs": [
+        {
+          "bad": "100 crunches a day",
+          "good": "A calorie deficit, every week"
+        },
+        {
+          "bad": "Sweat belts and ab machines",
+          "good": "3 strength days for the whole body"
+        },
+        {
+          "bad": "Jeera water to melt belly fat",
+          "good": "7,000-8,000 steps a day"
+        }
+      ],
+      "closer": "Your belly is the result. Not the target."
+    },
+    {
+      "id": "05",
+      "layout": "body",
+      "kicker": "WHAT WORKS",
+      "headline": "Eat a little less *than you burn.*",
+      "body": [
+        "Fat only leaves when your body needs the energy. A steady calorie deficit makes it use its stores, belly included. For me, food did about 70% of the work."
+      ],
+      "closer": "The plate beats the mat.",
+      "image": {
+        "prompt": "A simple Indian steel thali on a wooden dining table holding two rotis, a katori of dal, some sabzi and a generous heap of sliced cucumber salad; the thali's rim is in flat green (#34C363) and is the only green; a rolled-up exercise mat leans unused against the table leg behind it",
+        "alt": "A steel thali with a green rim holding roti, dal, sabzi and salad, with a rolled-up exercise mat leaning against the table.",
+        "position": "top",
+        "height": 500
+      }
+    },
+    {
+      "id": "06",
+      "layout": "body",
+      "bg": "deep",
+      "kicker": "IN THE GYM",
+      "headline": "Train the whole body. *Then walk.*",
+      "body": [
+        "3 strength days a week. Squats, pushes, pulls and hinges use far more muscle than crunches ever will.",
+        "Add protein at every meal, 1.5-1.75 g per kg of body weight, and 7,000-8,000 steps a day."
+      ],
+      "closer": "Your abs get trained anyway."
+    },
+    {
+      "id": "07",
+      "layout": "recap",
+      "kicker": "SAVE THIS",
+      "headline": "How a belly *actually shrinks.*",
+      "style": "checklist",
+      "items": [
+        "A calorie deficit, every week",
+        "Protein at every meal: 1.5-1.75 g per kg",
+        "3 strength days for the whole body",
+        "7,000-8,000 steps a day",
+        "Months, not weeks"
+      ],
+      "closer": "The rules are the same for every dad. Your numbers aren't."
+    },
+    {
+      "id": "08",
+      "layout": "cta",
+      "qualifier": "If you're a desk dad who wants the belly gone without 100 crunches a day,",
+      "action": "COMMENT THE WORD",
+      "keyword": "PLAN",
+      "promise": "and I'll send you the free DadFit workout builder and meal plans.",
+      "x": {
+        "action": "REPLY WITH",
+        "promise": "and I'll DM you the free DadFit workout builder and meal plans."
+      },
+      "image": {
+        "prompt": "A rolled-up architect's blueprint lying on a wooden table beside a pencil, tied around the middle with a ribbon; the ribbon in flat green (#34C363) is the only green",
+        "alt": "A rolled blueprint tied with a green ribbon on a table beside a pencil."
+      }
+    }
+  ],
+  "x_cut": [
+    "01",
+    "02",
+    "04",
+    "08"
+  ],
+  "caption": "100 crunches a day. Same belly.\n\nCrunches train the muscle. The fat sits on top of it, and your body decides where fat comes off first. You can't send it to the belly.\n\nWhat works: a calorie deficit, protein at every meal, 3 strength days and 7,000-8,000 steps a day. Then months of patience.\n\nComment PLAN and I'll send you the free DadFit workout builder and meal plans.\n\n#dadfit #bellyfat #deskjob #indiandads #fitover30",
+  "tweet": [
+    "Crunches train the muscle. The fat sits on top of it, and your body picks where fat comes off first.\n\nWhat shrinks a desk-dad belly:\n- a calorie deficit, every week\n- 3 strength days, whole body\n- 7,000-8,000 steps a day\n\nYour belly is the result, not the target."
+  ]
+}

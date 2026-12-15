@@ -1,0 +1,153 @@
+{
+  "lecture": "Lecture1.md",
+  "parts": {
+    "1": [
+      { "q": "What three things does the `Value` engine need in order to compute gradients?",
+        "a": "A graph recorded during the forward pass (each result keeps its `children`), one local derivative per operation stored as a `_backward` closure, and a reverse topological walk that multiplies and accumulates. That is all autograd is." },
+      { "q": "In `__mul__`, why does `self.grad` get `other.value * out.grad`?",
+        "a": "The local derivative of `a * b` with respect to `a` is `b`. The chain rule multiplies that local derivative by the gradient arriving from above, `out.grad`." },
+      { "q": "Why does `backward()` start with `self.grad = 1`?",
+        "a": "The derivative of the output with respect to itself is 1. It is the seed that every other gradient is multiplied from." },
+      { "q": "In `build_topo`, why is a node appended only after the recursive calls on its children?",
+        "a": "So that every node appears after all of its inputs. Reversing that list then visits every consumer before the node it consumed, so each node's `.grad` is complete before it is pushed further back." }
+    ],
+    "2": [
+      { "q": "A tensor made with `torch.from_numpy(d)` and the array `d` report the same address. What does that imply?",
+        "a": "They share one block of memory, so writing to one changes the other. `torch.tensor(d)` would make an independent copy." },
+      { "q": "What dtype does `torch.tensor([1,2,3])` get, and what does `torch.rand(1,3)` get?",
+        "a": "`int64` for a list of Python ints, and `float32` for the random and constant factories such as `rand`, `ones` and `zeros`." },
+      { "q": "After `t2 = t1.to(acc)`, the two `data_ptr()` values differ. Why?",
+        "a": "`.to(device)` makes a new tensor in the device's memory, and the original stays on the CPU. Moving data between devices is always a copy." }
+    ],
+    "3": [
+      { "q": "For `t1` of shape `[2, 3, 4]`, predict the shapes of `t1[0]`, `t1[:, 1]` and `t1[..., -1]`.",
+        "a": "`[3, 4]`, `[2, 4]` and `[2, 3]`. An integer index removes its axis, and `...` stands for all the leading axes." },
+      { "q": "Why is `t1 @ t1.T` symmetric?",
+        "a": "Entry `(i, j)` is the dot product of rows `i` and `j`, which equals entry `(j, i)`. The output was `[[258,143,192],[143,118,88],[192,88,192]]`." },
+      { "q": "`torch.cat([t, t, t], dim=1)` on a `[2, 3]` tensor gives what shape, and what must match?",
+        "a": "`[2, 9]`. `cat` joins along an existing axis, so every other axis (here the 2 rows) must have the same size." },
+      { "q": "For a `[3, 4, 2]` tensor, what is `sum(dim=1, keepdim=True).shape`, and what does `.squeeze()` then give?",
+        "a": "`[3, 1, 2]`, then `[3, 2]`. The summed axis stays as size 1 with `keepdim`, and `squeeze` removes size-1 axes." }
+    ],
+    "4": [
+      { "q": "Raw FashionMNIST pixels are `uint8` in `[0, 255]`. What do `ToImage` and `ToDtype(float32, scale=True)` turn them into?",
+        "a": "A `float32` tensor of shape `[1, 28, 28]` in `[0, 1]`. `ToImage` adds the channel axis and `scale=True` divides by 255." },
+      { "q": "With 10 samples and `batch_size=8`, why do the `Getting the item` prints come in two groups?",
+        "a": "The DataLoader fetches lazily, one batch at a time. It calls `__getitem__` for indices 0–7, yields that batch, then fetches 8–9 for the second, short batch." },
+      { "q": "Where does the leading batch axis in `[8, 4, 5]` come from?",
+        "a": "Each `__getitem__` returns one `[4, 5]` sample. The DataLoader stacks the 8 samples along a new first axis." }
+    ],
+    "5": [
+      { "q": "Why do the parameter names jump from `linear_stack.0` to `linear_stack.2`?",
+        "a": "The name is the `Sequential` index. Index 1 is a `ReLU`, which has no parameters, so it never appears." },
+      { "q": "What does `nn.Flatten()` do to a `[2, 28, 28]` batch, and why does it leave the first axis alone?",
+        "a": "It gives `[2, 784]`. Its default `start_dim=1` keeps the batch axis so each sample is flattened on its own." },
+      { "q": "Why is `argmax` of the softmax probabilities the same as `argmax` of the logits?",
+        "a": "Softmax is monotonic in each logit, so it never changes which class is largest. Softmax is needed for probabilities, not for the prediction." },
+      { "q": "What is wrong with `if not torch.accelerator.is_available(): device = current_accelerator() else: device = \"cpu\"`?",
+        "a": "The condition is inverted: with a GPU present it chooses the CPU, and without one it asks for an accelerator that does not exist. The fix is `current_accelerator() if is_available() else \"cpu\"`." }
+    ],
+    "6": [
+      { "q": "Before `loss.backward()`, what are `w.grad` and `b.grad`, and why?",
+        "a": "Both are `None`. Gradients are only computed and stored when `backward()` runs." },
+      { "q": "For `z = x @ w + b` with BCE-with-logits averaged over 3 outputs and `y = 0`, what is `dL/dz`?",
+        "a": "`(sigmoid(z) - y) / 3`, which is `sigmoid(z) / 3` because `y = 0`. With `x` all ones, that row is copied into every row of `w.grad`." },
+      { "q": "What is the difference between a leaf tensor and a non-leaf tensor here?",
+        "a": "`w` and `b` are leaves you created with `requires_grad=True`, and they get `.grad`. `z` and `loss` are produced by operations and carry a `grad_fn` instead, such as `BinaryCrossEntropyWithLogitsBackward0`." },
+      { "q": "Why was `w2.grad` around `-100` in places in the four-layer chain?",
+        "a": "The weights were plain `torch.randn`, so each pre-activation summed hundreds of unit-variance terms. Activations and gradients grow with fan-in unless the weights are scaled down." },
+      { "q": "What two mistakes were in `F.binary_cross_entropy_with_logits(y, h4)` with `h4 = ReLU(l4)`?",
+        "a": "The arguments are swapped (the signature is `(input, target)`), and a ReLU sits on the output logits, clipping negatives to 0. Both are silent: gradients still flow." }
+    ],
+    "7": [
+      { "q": "Name the five steps of one training iteration in order.",
+        "a": "Forward (`model(x)`), loss (`loss_fn(y_pred, y)`), backward (`loss.backward()`), update (`optimizer.step()`), and clear (`optimizer.zero_grad()`) before the next backward." },
+      { "q": "Why must the model output logits rather than probabilities when the loss is `nn.CrossEntropyLoss`?",
+        "a": "`CrossEntropyLoss` applies log-softmax itself. Feeding it probabilities would apply softmax twice and give the wrong loss and gradients." },
+      { "q": "How many test batches are there, and why does that matter for the loss average?",
+        "a": "157: 156 of 64 and one of 16. Averaging the 157 batch means would over-weight the 16-sample batch, so each mean is multiplied by its batch size and the total divided by 10,000." },
+      { "q": "Accuracy went from 11.86% to 64.11% in 5 epochs, with test loss still falling. What does that say?",
+        "a": "The model is far from converged. Plain SGD at `lr = 1e-3` without momentum takes small steps, so the limit is the optimiser and the training time, not the model size." }
+    ],
+    "8": [
+      { "q": "What does `torch.load(path, weights_only=True)` return here, and why is that not yet a usable model?",
+        "a": "An `OrderedDict` of parameter names to tensors. It has no code or architecture, so you must build `vgg16()` and copy the numbers in with `load_state_dict`." },
+      { "q": "Why are conv weights shaped like `[64, 3, 3, 3]`?",
+        "a": "`[out_channels, in_channels, kH, kW]`: 64 filters, each looking at 3 input channels through a 3×3 window." },
+      { "q": "Why did `models.vgg16(weights=own_vgg)` not use the saved dictionary?",
+        "a": "torchvision only accepts a weights enum there. Anything else is deprecated and treated as `IMAGENET1K_V1`, so the stock weights were loaded. It only matched because the saved weights were the stock weights." },
+      { "q": "What was wrong with the preprocessing, and how large is the effect?",
+        "a": "The transform came from `IMAGENET1K_FEATURES` (std `1/255`), while the model uses `IMAGENET1K_V1` (std about `0.23`). The inputs were roughly 58 times larger than the network expects, so prediction 549 cannot be trusted." },
+      { "q": "Why does a single image need `unsqueeze(dim=0)`?",
+        "a": "Models take a batch. `[3, 224, 224]` becomes `[1, 3, 224, 224]`, a batch of one." }
+    ],
+    "9": [
+      { "q": "What does `Normalize(mean=0.5, std=0.5)` do to pixel values in `[0, 1]`?",
+        "a": "`(x - 0.5) / 0.5` maps them to `[-1, 1]`, centred on zero. Displaying an image needs the reverse, `img / 2 + 0.5`." },
+      { "q": "Why does a 5×5 conv with no padding turn 32×32 into 28×28?",
+        "a": "The kernel only fits in `32 - 5 + 1 = 28` positions along each side." },
+      { "q": "Why does the CNN have about ten times fewer parameters (62,006) than the FashionMNIST MLP (669,706)?",
+        "a": "A conv kernel is shared across every position of the image, so it needs far fewer weights than a dense layer connecting every pixel to every unit." },
+      { "q": "Why does the loss sit at about 2.30 for most of the first epoch?",
+        "a": "2.30 is `ln 10`, the loss of a uniform guess over 10 classes. With plain SGD at `lr = 0.01` the network takes most of an epoch to start separating classes." }
+    ],
+    "10": [
+      { "q": "In data parallelism, what is split and what is copied?",
+        "a": "The batch is split. Each device holds a full copy of the model, computes gradients on its slice, and the gradients are combined so every copy takes the same update." },
+      { "q": "List the four things `nn.DataParallel` does on each forward pass on CUDA.",
+        "a": "It scatters the batch along dim 0, replicates the module onto each GPU, runs the replicas in parallel, and gathers the outputs onto the first GPU." },
+      { "q": "Why is `DistributedDataParallel` preferred for real multi-GPU training?",
+        "a": "`DataParallel` drives all GPUs from one Python process and re-copies the model every step, so the GIL and those copies make it slow. DDP runs one process per GPU and averages gradients with all-reduce." },
+      { "q": "If you save a `DataParallel` model's `state_dict`, what changes in the keys?",
+        "a": "Every key gains a `module.` prefix. Save `model.module.state_dict()` to load the weights into an unwrapped model." }
+    ],
+    "11": [
+      { "q": "What is the difference between `rearrange`, `reduce` and `repeat`?",
+        "a": "`rearrange` keeps the element count, `reduce` removes axes with a reduction such as `mean` or `min`, and `repeat` adds axes by copying. In `reduce` and `repeat` the patterns state which axes go or come." },
+      { "q": "`rearrange(data, \"a b c (d e) -> a b c d e\", e=2)` on `[1, 2, 3, 4]` gives what shape?",
+        "a": "`[1, 2, 3, 2, 2]`. The last axis of 4 is split into `d = 2` and `e = 2`, and `einops` infers `d` from `e`." },
+      { "q": "Why is `\"a b c d -> a b (c d)\"` still contiguous but `\"a b c d -> a b d c\"` is not?",
+        "a": "`c` and `d` are already adjacent in row-major order, so merging them is a plain reshape. Swapping them only changes the strides of a view, so the elements are no longer in row-major order." },
+      { "q": "How do you know which axis `reduce(data, \"a b c d -> a c d\", \"mean\")` averages over?",
+        "a": "`b` is missing from the output, so `b` is reduced. It equals `data.mean(dim=1)`." },
+      { "q": "What does `()` mean in `reduce(x, \"w h -> () w h\", \"min\")`?",
+        "a": "A new axis of size 1, like `unsqueeze(0)`. The result is `[1, 4, 4]`." }
+    ],
+    "12": [
+      { "q": "Why does the `lse` node's gradient need `.sum(dim=1, keepdim=True)`?",
+        "a": "`log_sum_exp` is `[10, 1]` and was broadcast across 2 columns when subtracted. Each copy contributed, so their gradients are summed back to the original shape." },
+      { "q": "`logits` gets gradient from two paths. Which ones?",
+        "a": "Directly through `log_probs = logits - lse`, and through `exp → sum → log` into `lse`. The second is added with `d_logits += exp * d_exp`." },
+      { "q": "Why is `d_b` a sum over the batch, while `d_a` equals `d_logits`?",
+        "a": "`b` is `[1, 2]` and was broadcast over 10 rows, so its gradient sums those rows. `a` has one entry per row of `logits`, so the gradient passes through unchanged." },
+      { "q": "What does indexing `log_probs[arange(n), y]` do to the gradient?",
+        "a": "It routes gradient only to the picked entries, the true class of each row. Every other entry of `d_log_probs` is 0." },
+      { "q": "In the 20-seed rerun, which entries failed the default `allclose`, and why there?",
+        "a": "Entries whose true gradient is near zero, from confidently correct samples. The hand path computes `-1/n + p/n` with `p ≈ 1`, two nearly equal float32 numbers, so a rounding error of about `1.5e-8` beats the default `atol = 1e-8`." }
+    ],
+    "13": [
+      { "q": "Which recorded loss values are just `ln 10`, and what do they show?",
+        "a": "The untrained FashionMNIST test loss of 2.303 and the CIFAR runs sitting near 2.30. They show models that are still guessing uniformly over 10 classes." },
+      { "q": "Which result in the table is only a training number, with no test evaluation?",
+        "a": "The CIFAR-10 CNN: running loss 2.3261 to 2.0785 over 2 epochs, with no test accuracy measured." },
+      { "q": "What changed between the recorded gradient check and the 20-seed rerun?",
+        "a": "Only the seeds. The recorded run passed, but 7 of 20 seeds failed under the default `allclose`; with `atol=1e-6` or float64 none fail." }
+    ],
+    "14": [
+      { "q": "Which mistakes in this lecture are silent, giving no error at all?",
+        "a": "The swapped BCE arguments, the ReLU on the logits, the ignored `weights=` dict, the mismatched VGG transform and the inverted device check when a GPU exists. Each runs and returns numbers." },
+      { "q": "Why can a gradient check with only `allclose` pass a wrong answer?",
+        "a": "`allclose` broadcasts, so a gradient with a wrong but broadcastable shape can match in value. Assert the shapes first." },
+      { "q": "What is the fix for averaging per-batch mean losses?",
+        "a": "Multiply each batch mean by its batch size and divide the total by the number of samples, so the short last batch counts in proportion." }
+    ],
+    "15": [
+      { "q": "What would a two-layer NumPy derivation add beyond Part 12?",
+        "a": "A hidden layer, which brings in the ReLU gradient and the transpose through `W2` that a single linear layer never exercises." },
+      { "q": "Why run a parity test over 20 seeds instead of one?",
+        "a": "One seed can hide a formula that is right only for some inputs, and Part 12.4 showed it also hides a tolerance too tight for float32." },
+      { "q": "What is the point of breaking each concept on purpose?",
+        "a": "To learn to tell a shape error from an autograd-graph error from a device error by its stack trace, so real bugs are recognised quickly later." }
+    ]
+  }
+}

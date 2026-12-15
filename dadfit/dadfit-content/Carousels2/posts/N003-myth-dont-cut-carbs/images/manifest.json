@@ -1,0 +1,152 @@
+{
+  "slides": {
+    "01": {
+      "variants": [
+        {
+          "file": "01-v1.png",
+          "mask": "01-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            62,
+            702,
+            1391,
+            1656
+          ],
+          "green_pixels": 35386,
+          "raw": "01-v1.jpg",
+          "prompt": "A man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, pushing a heaped bowl of white rice away towards the far edge of a wooden dining table as if banishing it; around it on the table, the leftovers of a New Year's Eve night: a crumpled paper party hat and a few curled party streamers; the rice bowl in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T19:44:47"
+        },
+        {
+          "file": "01-v2.png",
+          "mask": "01-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            40,
+            631,
+            1364,
+            1667
+          ],
+          "green_pixels": 34320,
+          "raw": "01-v2.jpg",
+          "prompt": "A man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, pushing a heaped bowl of white rice away towards the far edge of a wooden dining table as if banishing it; around it on the table, the leftovers of a New Year's Eve night: a crumpled paper party hat and a few curled party streamers; the rice bowl in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T19:44:49"
+        },
+        {
+          "file": "01-v3.png",
+          "mask": "01-v3-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            40,
+            752,
+            1379,
+            1724
+          ],
+          "green_pixels": 38170,
+          "raw": "01-v3.jpg",
+          "prompt": "A man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, pushing a heaped bowl of white rice away towards the far edge of a wooden dining table as if banishing it; around it on the table, the leftovers of a New Year's Eve night: a crumpled paper party hat and a few curled party streamers; the rice bowl in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T19:44:51"
+        }
+      ],
+      "selected": 2
+    },
+    "09": {
+      "variants": [
+        {
+          "file": "09-v1.png",
+          "mask": "09-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            62,
+            740,
+            1271,
+            1654
+          ],
+          "green_pixels": 128883,
+          "raw": "09-v1.jpg",
+          "prompt": "A paper airplane folded from a lined notebook page, gliding a little above a wooden table with a pencil lying on it; the paper airplane in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T19:45:18"
+        },
+        {
+          "file": "09-v2.png",
+          "mask": "09-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            61,
+            764,
+            1270,
+            1653
+          ],
+          "green_pixels": 130664,
+          "raw": "09-v2.jpg",
+          "prompt": "A paper airplane folded from a lined notebook page, gliding a little above a wooden table with a pencil lying on it; the paper airplane in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T19:45:17"
+        }
+      ],
+      "selected": 0
+    },
+    "05": {
+      "variants": [
+        {
+          "file": "05-v1.png",
+          "mask": "05-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            26,
+            688,
+            1391,
+            1600
+          ],
+          "green_pixels": 87263,
+          "raw": "05-v1.jpg",
+          "prompt": "An open three-compartment steel tiffin box on an office desk beside the corner of a closed laptop: the largest compartment piled high with dal and cubes of paneer, a smaller compartment with a modest portion of rice, a third with green-bean sabzi drawn in grey; the largest protein compartment in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T19:45:18"
+        },
+        {
+          "file": "05-v2.png",
+          "mask": "05-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            11,
+            581,
+            1269,
+            1653
+          ],
+          "green_pixels": 58530,
+          "raw": "05-v2.jpg",
+          "prompt": "An open three-compartment steel tiffin box on an office desk beside the corner of a closed laptop: the largest compartment piled high with dal and cubes of paneer, a smaller compartment with a modest portion of rice, a third with green-bean sabzi drawn in grey; the largest protein compartment in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-13T19:45:21"
+        }
+      ],
+      "selected": 0
+    }
+  }
+}

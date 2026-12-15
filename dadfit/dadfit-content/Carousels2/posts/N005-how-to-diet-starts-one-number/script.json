@@ -1,0 +1,166 @@
+{
+  "number": 5,
+  "type": "HOW-TO",
+  "funnel": "MOFU",
+  "story": "How-to for desk dads who decide to 'eat less' in January: your diet starts with one number. The quick way (Raghu's): start at 2,000-2,300 calories a day, see how your weight oscillates, adjust. The exact way: maintenance from an online calorie calculator, lose 1-2% a month, 1 kg is about 7,700 calories, so a 90 kg dad with a maintenance of 2,772 eats about 2,310; then weigh and log food. CTA: comment DIET for the YouTube diet video. Source: Scripts/2027-01-T03-your-diet-starts-with-one-number.md.",
+  "progress": false,
+  "slides": [
+    {
+      "id": "01",
+      "layout": "cover",
+      "bg": "deep",
+      "align": "center",
+      "lines": [
+        "YOUR DIET",
+        "STARTS WITH",
+        "[ONE NUMBER.]"
+      ],
+      "promise": "Find yours in 2 minutes.",
+      "size": 140,
+      "image": {
+        "prompt": "Seen from a high angle, an old round dial weighing scale of the kind used in Indian kitchens and grocery shops, with a steel thali of home food resting on its weighing pan: a small bowl of dal, a small heap of rice, two folded rotis and a bowl of curd. The scale's single needle has swung firmly to one point on the dial. The needle in flat green (#34C363) is the only green; the scale body, the dial and the food are grey pencil. The dial face is blank, with no numbers, ticks or marks",
+        "alt": "A steel thali of home food weighed on an old dial scale, its green needle pointing to one spot.",
+        "maxH": 560
+      }
+    },
+    {
+      "id": "02",
+      "layout": "rehook",
+      "headline": "Every January, dads decide to *eat less.*",
+      "body": [
+        "Less than what? Without a number, you guess. Too little and you quit in two weeks. Too much and the scale never moves."
+      ],
+      "closer": "Here's the quick way, then the exact one:",
+      "bg": "paper"
+    },
+    {
+      "id": "03",
+      "layout": "body",
+      "kicker": "THE QUICK WAY",
+      "headline": "No hassle? Start at *2,000-2,300.*",
+      "body": [
+        "If you just want to get started with fat loss, eat 2,000-2,300 calories a day.",
+        "See how your weight oscillates over the next few weeks. Then adjust from there."
+      ],
+      "closer": "Start. Watch the scale. Adjust.",
+      "image": {
+        "prompt": "The DadFit Dad seen from behind in three-quarter view, standing barefoot on a plain flat bathroom scale on a tiled bathroom floor early in the morning, head tilted down to look at his feet and the scale, a towel hanging on a hook on the wall beside him. His t-shirt in flat green (#34C363) is the only green; the scale is grey pencil and its display is blank",
+        "alt": "The DadFit Dad, seen from behind, standing on a bathroom scale in the morning and looking down."
+      },
+      "bg": "deep"
+    },
+    {
+      "id": "04",
+      "layout": "body",
+      "bg": "paper",
+      "kicker": "STEP 01",
+      "headline": "Want it exact? Find your *maintenance.*",
+      "body": [
+        "Maintenance is what you burn in a day. Eat this much and your weight stays put.",
+        "The easiest way to find it: any online calorie calculator. Put in your weight, height, age and how active you are."
+      ],
+      "closer": "That's your baseline."
+    },
+    {
+      "id": "05",
+      "layout": "body",
+      "kicker": "STEP 02",
+      "headline": "Pick a pace you can *keep.*",
+      "body": [
+        "Aim to lose 1-2% of your body weight a month. For 90 kg, that's about 1-2 kg a month.",
+        "My first year, I lost about 15-16 kg. Individual results vary."
+      ],
+      "closer": "Slow on purpose. Fast diets end in February.",
+      "bg": "deep"
+    },
+    {
+      "id": "06",
+      "layout": "body",
+      "bg": "paper",
+      "kicker": "STEP 03",
+      "headline": "Turn it into a *daily gap.*",
+      "body": [
+        "1 kg of body weight is about 7,700 calories.",
+        "Losing 1.8 kg a month: 1.8 x 7,700 = 13,860 calories. Spread over 30 days, that's about 460 a day."
+      ],
+      "closer": "Small enough that you won't feel starved."
+    },
+    {
+      "id": "07",
+      "layout": "stat",
+      "kicker": "STEP 04",
+      "number": "2,310",
+      "unit": "CALORIES A DAY",
+      "line": "Maintenance minus the gap. A 90 kg dad with a maintenance of 2,772, losing about 1.8 kg a month: 2,772 minus 462.",
+      "closer": "That's your number. Write it down.",
+      "bg": "deep"
+    },
+    {
+      "id": "08",
+      "layout": "body",
+      "bg": "paper",
+      "kicker": "STEP 05",
+      "headline": "Weigh and log *your food.*",
+      "body": [
+        "Get a digital food scale. Log what you eat in HealthifyMe or MyFitnessPal, in grams or tablespoons, not \"a bowl of rice\".",
+        "Start with one week."
+      ],
+      "closer": "Logging trains your eye for the days you can't weigh.",
+      "image": {
+        "prompt": "The desk-dad hand: a man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, setting a steel bowl of rice down onto a small flat digital kitchen scale on a kitchen counter; a phone lies face up beside the scale with a blank screen, and a steel spoon rests nearby. The kitchen scale in flat green (#34C363) is the only green; its display is blank, with no numbers",
+        "alt": "A man's hand setting a steel bowl of rice on a green digital kitchen scale, a phone beside it."
+      }
+    },
+    {
+      "id": "09",
+      "layout": "recap",
+      "kicker": "SAVE THIS",
+      "headline": "Your number, two ways.",
+      "style": "checklist",
+      "items": [
+        "QUICK: 2,000-2,300",
+        "EXACT: CALCULATOR, MINUS THE GAP",
+        "LOG ONE WEEK",
+        "[WATCH AND ADJUST]"
+      ],
+      "bg": "paper"
+    },
+    {
+      "id": "10",
+      "layout": "bridge",
+      "bg": "deep",
+      "headline": "Any number is a *starting point.*",
+      "body": [
+        "A dad who walks 8,000 steps and plays with his kids burns more than one who sits all day. See how your weight oscillates for a few weeks, then adjust from there.",
+        "Diabetes, BP or any medical condition? Check with your doctor first."
+      ]
+    },
+    {
+      "id": "11",
+      "layout": "cta",
+      "qualifier": "If you're a desk dad who wants the whole diet explained,",
+      "action": "COMMENT THE WORD",
+      "keyword": "DIET",
+      "promise": "and I'll share my YouTube diet video, explaining all about the diet.",
+      "x": {
+        "action": "REPLY WITH",
+        "promise": "and I'll DM you my YouTube diet video, explaining all about the diet."
+      },
+      "image": {
+        "prompt": "A three-tier steel tiffin carrier standing on an office desk beside a closed laptop, its clip handle up, ready to be carried. The tiffin's top lid in flat green (#34C363) is the only green; the rest of the tiffin, the desk and the laptop are grey pencil; the laptop has no logo",
+        "alt": "A steel tiffin carrier with a green lid on an office desk beside a closed laptop."
+      },
+      "bg": "paper"
+    }
+  ],
+  "x_cut": [
+    "01",
+    "03",
+    "09",
+    "11"
+  ],
+  "caption": "Your diet starts with one number.\n\nEvery January, dads decide to eat less. Less than what?\n\nThe quick way: start at 2,000-2,300 calories a day, see how your weight oscillates, then adjust from there.\n\nThe exact way: find your maintenance with any online calorie calculator. Aim to lose 1-2% of your body weight a month. 1 kg is about 7,700 calories. For a 90 kg dad with a maintenance of about 2,770, that's about 2,310 a day.\n\nDiabetes, BP or any medical condition? Check with your doctor first.\n\nComment DIET and I'll share my YouTube diet video, explaining all about the diet.\n\n#dadfit #indiandads #deskjob #fatloss #calories",
+  "tweet": [
+    "Every January, dads decide to eat less. Less than what?\n\n- quick way: start at 2,000-2,300 calories a day, watch the scale, adjust\n- exact way: maintenance from an online calculator, then lose 1-2% a month\n- log your food for a week\n\nReply DIET and I'll DM you my diet video."
+  ]
+}

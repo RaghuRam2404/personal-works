@@ -1,0 +1,76 @@
+{
+  "slides": {
+    "01": {
+      "variants": [
+        {
+          "file": "01-v1.png",
+          "mask": "01-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            158,
+            722,
+            1249,
+            1706
+          ],
+          "green_pixels": 12768,
+          "raw": "01-v1.jpg",
+          "prompt": "A tired Indian man in his mid-30s seen from behind, slumped in an office swivel chair at a desk at night, laptop glow, the chair seat deeply dented, the seat cushion in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T16:43:42"
+        }
+      ],
+      "selected": 0
+    },
+    "09": {
+      "variants": [
+        {
+          "file": "09-v1.png",
+          "mask": "09-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            45,
+            880,
+            1367,
+            1696
+          ],
+          "green_pixels": 140466,
+          "raw": "09-v1.jpg",
+          "prompt": "A cloth tailor's measuring tape loosely coiled on a wooden table, the tape in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T16:44:08"
+        }
+      ],
+      "selected": 0
+    },
+    "04": {
+      "variants": [
+        {
+          "file": "04-v1.png",
+          "mask": "04-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            59,
+            572,
+            1368,
+            1683
+          ],
+          "green_pixels": 49149,
+          "raw": "04-v1.jpg",
+          "prompt": "The DadFit Dad walking on an apartment terrace at night after dinner, seen from behind, water tanks and clothes lines around, his green t-shirt is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T16:44:15"
+        }
+      ],
+      "selected": 0
+    }
+  }
+}

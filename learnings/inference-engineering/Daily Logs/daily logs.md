@@ -229,7 +229,7 @@ Recalled MLP from Andrej's ipynb and coded it without seeing his implementation 
 - [ ] start the batch normalization and understand it deeply
 
 
-# Month 4 (from 2026-10-20) : In progress
+# Month 4 (from 2026-10-20 to 2026-11-20) : 1 month
 
 ## 2026-10-20
 
@@ -426,3 +426,113 @@ Wokeup late. Did optimizer test and have a rough idea of why to use AdamW. Saw b
 Timespent: 1.5 hour
 
 Finished LR scheduling & gradclip. Trained the model in GPU and stored it locally in the "TransformerDecoder_run4_modified_checkpoint" file, found train/test loss and tokens/sec.. Tomorrow, I need check the last part of session 16 to wrap up Month 4 with lecture notes.
+
+## 2026-11-19
+
+Timespent: 1.5 hour
+
+Wrote the Causal multihead attention without seeing the older one. I knew the concept well now. Had a mistake, only for that referred the older file. Created Lecture 4 with claude opus. Tomorrow read that lecture, start month 5's curriculum and create sessions. I must know what I am going to do in month 5 and have all things in place.
+
+## 2026-11-20
+
+Timespent: 30 mins
+
+Started reading the lecture notes. But split the month5's curriculum into proper md files with Opus. By tomorrow, I have to finish the session 0. It must be an easy one. I need to wake up fast. It's getting dragged.
+
+Finished the Month 4 fully :)
+
+# Month 5 (from 2026-11-21) : in progress
+
+## 2026-11-21
+
+Timespent: 3 hours throughout the day
+
+Finished session 0 and setup the base properly as per the plan. Now I feel that it's better to have code split properly in the packages as it's making me concentrate on the place where needed in the code. Also, I have addressed `.vscode/settings.json` to make sure that I can run the code in the interactive session just like I would run it as a standalone file in the terminal. The trick is to point to the current month folder properly.
+
+## 2026-11-23
+
+Timespent: 1 hour
+
+Didn't spend anytime tomorrow, but just started with the first 5 mins of the video. Today woke up at 6:30 AM, watched till 1 hour of the video. Tomorrow I plan to see the full video.
+
+## 2026-11-24
+
+Timespent: 1 hour
+
+Wokeup by 5:30.. But got out of bed by 6:25AM. Saw video for 1 hour. Pending video is there. I have to watch it tomorrow and see what should I do for session 1.
+
+## 2026-11-25
+
+Timespent: 15 mins
+
+woke up late. Did implement 2 functions as per session 1. Tomorrow let's finish session 1 and watch the remaining videos of Andrej.
+
+## 2026-11-26
+
+Timespent: 30 mins
+
+Finished session 1. Started with session 2. For the next 4 days, I need to sit and work when I get time, as I'll be on travel for most of the time.
+
+## 2026-12-01
+
+Timespent: 30 mins
+
+Over the past 4 days, I have finished implementing till session 2. I have already finished encode & decode part of session 3. Start with session 3 properly, as I have missed some codes parts.
+
+## 2026-12-02
+
+Timespent: 10mins
+
+Didn't do much. I wasn't able to wake up properly. I need to finish session 3 tomorrow. Let's try to watch the video by tonight and do the work by tomorrow morning. The Month 5's progress is slow and I need to catch up with consistency.
+
+
+## 2026-12-03
+
+Timespent: 1 hour
+
+Yesterday night watched the video. And today morning finished the session 3 in the tokenizer.py file. Tomorrow start with session 4. Finish till part 4 and part 5 cleanly. Let's wake up fast tomorrow.
+
+
+## 2026-12-04
+
+Timespent: 1 hour
+
+Didn't wake up fast. But I finished session 4 part 1 to part 5. Tomorrow, I need to finish part 6,7,8 atleast. I need to wake up fast tomorrow by sleeping early today. 
+
+## 2026-12-06
+
+Timespent: 3 hours across the day
+
+Finished session 4. The main part of session 4 is to tokenize the data properly and use it in the transformer model and generate the tokens properly (with last_logits_only as true). I started session 5. Finished part 1. Tomorrow I have to do Part 2, 3 and 4 combined with "Run 4.2" from "session14_trainlog.md" file. Now it's 11:20 PM. Try to wake up at 6AM.
+
+## 2026-12-09
+
+Timespent: 1 hour
+
+Still not done with session 5. Tomorrow I have to finish the parts mentioned by Opus and understand what is session 6 about.
+
+## 2026-12-10
+
+Timespent: 2-3 hours across the days
+
+Finished session 5. The smaller model's run logs are in [summary.md](../Month%205/session5.md) file and bigger 10M model's log is in [biggermodel_session5.md](../Month%205/biggermodel_session5.md) file. I have done changes to the [model.py](../Month%205/gpt/model.py)'s masking code with torch.nn.functional.scaled_dot_product_attention for better memory management. Also the [train.py](../Month%205/gpt/train.py) file with patience, save & load checkpoints
+
+Tomorrow need to start session 6
+
+## 2026-12-13
+
+Timespent: 3-4 hours across yesterday & today
+
+Finished Session 6.
+
+## 2026-12-14
+
+Timespent: 2 hours
+
+Woke up by 6. Spend really good time in working. Finished part 1 of session 7. Tomorrow I have to write generate_cached and finish part 2
+
+## 2026-12-15
+
+Timespent: 1.5 hours
+
+Finished Session 7 by writing generate_cached function. Rewritten the [Month5CurrSession8.md](../Curriculum/Monthly%20Curriculum/Month%205/Month5CurrSession8.md) with the proper story and what's to be done. Tomorrow I feel that if I wake up fast, I can finish part 1

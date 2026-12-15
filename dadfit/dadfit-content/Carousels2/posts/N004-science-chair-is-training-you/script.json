@@ -1,0 +1,159 @@
+{
+  "number": 4,
+  "type": "SCIENCE",
+  "funnel": "TOFU",
+  "story": "Science explainer for desk dads: your body gets good at whatever you do most, and for 7+ hours a day that's sitting. The chair tightens the neck, hip flexors and chest and switches off the shoulder stabilisers and core. Raghu had shoulder and lower back pain; the fix is to stretch what's tight, wake up what's switched off and brace when you lift. Source: Scripts/2027-01-T02-chair-is-training-you.md.",
+  "progress": false,
+  "slides": [
+    {
+      "id": "01",
+      "layout": "cover",
+      "setup": "7+ HOURS A DAY",
+      "lines": [
+        "[YOUR CHAIR]",
+        "IS TRAINING",
+        "YOU."
+      ],
+      "promise": "That stiff back isn't just age.",
+      "image": {
+        "prompt": "An empty office swivel chair seen from a low three-quarter angle, standing alone like a strict gym coach waiting for its trainee: a coach's metal whistle on a cord hangs from one armrest. The seat cushion has a deep worn dent and the backrest is bent slightly forward from years of a slouching body. The chair's upholstery (seat and backrest) in flat green (#34C363) is the only green; its metal base, wheels, armrests and the whistle are grey pencil",
+        "alt": "An empty office chair, its green seat worn into a dent, with a coach's whistle hanging from the armrest.",
+        "prompt_b": "The DadFit Dad seen from the side with his face turned away, standing up beside his office desk with his legs straight, but his upper body still frozen in the curved shape of sitting: head pushed forward, shoulders rounded, back hunched in a C-curve, arms half-bent as if still typing, as though an invisible chair were still under him. Right behind him, his empty office swivel chair drawn in grey pencil. His t-shirt in flat green (#34C363) is the only green"
+      }
+    },
+    {
+      "id": "02",
+      "layout": "rehook",
+      "headline": "Your body gets good at *whatever you do most.*",
+      "body": [
+        "For a desk dad, that's sitting. Head forward to the screen, shoulders hunched over the keyboard, hips bent, 7+ hours a day.",
+        "Do that for years, and your body starts holding the shape even after you stand up."
+      ],
+      "closer": "Here's what the chair does, head to hips:"
+    },
+    {
+      "id": "03",
+      "layout": "body",
+      "kicker": "THE NECK",
+      "headline": "Your head *drifts toward the screen.*",
+      "body": [
+        "The small muscles at the side and back of your neck hold it up all day so it doesn't fall forward.",
+        "By evening, that's the stiff neck you keep rubbing in the last meeting."
+      ],
+      "closer": "Often it's the chair, not your age."
+    },
+    {
+      "id": "04",
+      "layout": "body",
+      "bg": "deep",
+      "kicker": "THE SHOULDERS",
+      "headline": "Your shoulders *hunch toward the laptop.*",
+      "body": [
+        "Your chest muscles stay contracted all day, while your upper back gets stretched long.",
+        "And the small stabiliser muscles in your shoulders, like the rotator cuff, barely switch on."
+      ],
+      "closer": "A lot of shoulder pain starts here.",
+      "image": {
+        "prompt": "A jointed metal desk lamp on an office desk at night, its arm bent forward and its head drooping low over an open laptop, hunched exactly like a tired man's head and shoulders leaning into a screen; the long springs along the back of its arm are pulled taut and stretched, the joints at the front folded tight. The lamp's shade in flat green (#34C363) is the only green; the laptop has no logo",
+        "alt": "A desk lamp hunched low over a laptop like a tired man's shoulders, its green shade drooping toward the screen."
+      }
+    },
+    {
+      "id": "05",
+      "layout": "body",
+      "kicker": "THE HIPS",
+      "headline": "Your hip flexors *stay short all day.*",
+      "body": [
+        "Sitting keeps the muscles at the front of your hips contracted for hours, so they get tight and overactive.",
+        "Your core barely works in a chair either. So when you bend to pick something up, your lower back takes the load."
+      ],
+      "closer": "Tight hips. Idle core. Sore lower back."
+    },
+    {
+      "id": "06",
+      "layout": "body",
+      "bg": "deep",
+      "kicker": "MINE",
+      "headline": "For me, it was *shoulder pain and lower back pain.*",
+      "body": [
+        "I'm a software engineer. I sit at a desk all day too."
+      ],
+      "closer": "Both trace back to the chair.",
+      "image": {
+        "prompt": "The DadFit Dad seen in three-quarter view from behind, half-risen from an office swivel chair at a home desk with an open laptop, one hand pressed into his lower back, his other shoulder hiked up and stiff, his whole posture stiff and careful as he straightens up; a mug of chai on the desk beside the laptop; his t-shirt in flat green (#34C363) is the only green",
+        "alt": "The DadFit Dad half-rising from his desk chair, one hand pressed into his lower back, one shoulder stiff."
+      }
+    },
+    {
+      "id": "07",
+      "layout": "body",
+      "kicker": "THE FIX, PART 1",
+      "headline": "Stretch what the chair *keeps tight.*",
+      "body": [
+        "Hip flexors and neck. I stretch both as my warm-up on every workout day.",
+        "Then the muscles you're training that day: chest on upper-body days.",
+        "Stretching at the end of the day is recommended. Honestly, I struggle to do it every day."
+      ],
+      "closer": "Every workout day, no matter what."
+    },
+    {
+      "id": "08",
+      "layout": "body",
+      "bg": "deep",
+      "kicker": "THE FIX, PART 2",
+      "headline": "Wake up what the chair *switches off.*",
+      "body": [
+        "Then I activate what the day needs: rotator cuff before upper body, glute medius on leg days.",
+        "Core and glute activation happen on every workout day, no matter what. And brace your core every time you bend or lift, kids included."
+      ],
+      "closer": "Your lower back stops doing your core's job."
+    },
+    {
+      "id": "09",
+      "layout": "recap",
+      "kicker": "SAVE THIS",
+      "headline": "The desk-body fix, *head to hips.*",
+      "style": "checklist",
+      "items": [
+        "NECK AND HIPS: STRETCH",
+        "SHOULDERS: WAKE UP",
+        "CORE AND GLUTES: EVERY WORKOUT",
+        "BRACE WHEN YOU LIFT"
+      ]
+    },
+    {
+      "id": "10",
+      "layout": "bridge",
+      "bg": "deep",
+      "headline": "What comes first depends on *your body and your desk.*",
+      "body": [
+        "If you already have back, neck, shoulder or knee pain, check with your doctor or a physio before you start.",
+        "How your desk is set up and how much you move between meetings also change what you need first."
+      ]
+    },
+    {
+      "id": "11",
+      "layout": "cta",
+      "qualifier": "If you sit at a desk all day,",
+      "action": "SAVE THIS",
+      "promise": "for tomorrow at your desk.",
+      "x": {
+        "action": "BOOKMARK THIS"
+      },
+      "image": {
+        "prompt": "A closed laptop lying flat on a wooden desk like a closed book, with a long satin bookmark ribbon tucked between the lid and the keyboard and trailing out over the front edge of the desk; a pencil lies beside it. The bookmark ribbon in flat green (#34C363) is the only green; the laptop has no logo",
+        "alt": "A closed laptop with a green bookmark ribbon tucked into it, like a book saved for later."
+      }
+    }
+  ],
+  "x_cut": [
+    "01",
+    "02",
+    "09",
+    "11"
+  ],
+  "caption": "Your chair is training you.\n\n7+ hours a day, head forward, shoulders hunched, hips bent. Your body gets good at whatever you do most.\n\nFor me it was shoulder pain and lower back pain. The fix: stretch what the chair keeps tight (hip flexors, neck), wake up what it switches off (rotator cuff, core, glutes), and brace your core every time you lift.\n\nAlready in pain? Check with your doctor or a physio first.\n\nSave this for tomorrow at your desk.\n\n#dadfit #deskjob #posture #indiandads #backpain",
+  "tweet": [
+    "Your body gets good at whatever you do most. For a desk dad, that's sitting, 7+ hours a day.\n\n- neck and hips: stretch\n- shoulders: wake up the rotator cuff\n- core and glutes: every workout day\n- brace when you lift\n\nYour lower back stops doing your core's job."
+  ]
+}

@@ -227,7 +227,7 @@
         "a": "Train updates parameters, dev chooses hyperparameters, and test is looked at once at the very end."
       },
       {
-        "q": "What is wrong with the way this script makes its 80/10/10 split?",
+        "q": "What is wrong with the way this code makes its 80/10/10 split?",
         "a": "It slices windows rather than words, and it does not shuffle, so dev and test are the last 20% of the examples in `names.txt` order. Splitting by word after shuffling keeps each name's windows in one split and makes the sets comparable."
       }
     ],
@@ -255,7 +255,7 @@
     ],
     "13": [
       {
-        "q": "Why does the script still give different numbers on each run even though `g` is seeded with 42?",
+        "q": "Why does the code still give different numbers on each run even though `g` is seeded with 42?",
         "a": "`C` is created without `generator=g`, so it comes from the global random state, and `torch.randint` for the mini-batches is not seeded either. Runs repeat only if `torch.manual_seed` is also set."
       },
       {
@@ -272,7 +272,7 @@
       },
       {
         "q": "What were the full-split train, dev and test losses, and why might dev be higher than train?",
-        "a": "`train_loss = 2.0133`, `dev_loss = 2.4013`, `test_loss = 2.4281`. Some gap is expected from fitting the training examples, but the unshuffled file-order split also puts dev and test in a different part of `names.txt`, and the script cannot separate the two causes."
+        "a": "`train_loss = 2.0133`, `dev_loss = 2.4013`, `test_loss = 2.4281`. Some gap is expected from fitting the training examples, but the unshuffled file-order split also puts dev and test in a different part of `names.txt`, and this setup cannot separate the two causes."
       }
     ],
     "14": [

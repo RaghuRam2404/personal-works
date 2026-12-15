@@ -1,0 +1,131 @@
+{
+  "number": 1,
+  "type": "MYTH",
+  "funnel": "MOFU",
+  "story": "Desk-job dads think the gym is the fix. The real driver is 10 hours of sitting; walking + 3 short strength sessions beat a guilt gym membership.",
+  "progress": false,
+  "slides": [
+    {
+      "id": "01",
+      "layout": "cover",
+      "lines": [
+        "DESK DADS",
+        "[DON'T LOSE]",
+        "WEIGHT IN GYMS."
+      ],
+      "promise": "It's the 10 hours in the chair.",
+      "image": {
+        "prompt": "A tired Indian man in his mid-30s seen from behind, slumped in an office swivel chair at a desk at night, laptop glow, the chair seat deeply dented, the seat cushion in flat green (#34C363) is the only green",
+        "alt": "A tired dad slumped in an office chair at night; the dented seat cushion is green.",
+        "overlap": true
+      }
+    },
+    {
+      "id": "02",
+      "layout": "rehook",
+      "headline": "You can't out-train *10 hours of sitting.*",
+      "body": [
+        "One hour in the gym burns about 300 kcal. A day of sitting switches off the muscles that burn fat for the other 23."
+      ],
+      "closer": "Here are the 3 myths keeping desk dads stuck..."
+    },
+    {
+      "id": "03",
+      "layout": "contrast",
+      "kicker": "MYTH 01",
+      "headline": "More gym = *more fat loss.*",
+      "bad": {
+        "label": "Myth",
+        "items": [
+          "5 days a week in the gym",
+          "Skip the gym, lose the week"
+        ]
+      },
+      "good": {
+        "label": "Truth",
+        "items": [
+          "8,000 steps on most days",
+          "3 short strength sessions"
+        ]
+      },
+      "closer": "The gym is the 1 hour. The chair is the other 10."
+    },
+    {
+      "id": "04",
+      "layout": "body",
+      "bg": "deep",
+      "kicker": "MYTH 02",
+      "headline": "Walk after *every meal.*",
+      "body": [
+        "10 minutes after lunch flattens the sugar spike that makes you sleepy at 3 pm."
+      ],
+      "closer": "You don't need a gym for this one.",
+      "image": {
+        "prompt": "The DadFit Dad walking on an apartment terrace at night after dinner, seen from behind, water tanks and clothes lines around, his green t-shirt is the only green",
+        "alt": "The DadFit Dad walking on a terrace at night."
+      }
+    },
+    {
+      "id": "05",
+      "layout": "stat",
+      "kicker": "THE NUMBER",
+      "number": "8,000",
+      "unit": "STEPS",
+      "line": "Around this many steps a day is where the benefit for adults under 60 starts to level off.",
+      "closer": "Not 10,000. Not a marathon.",
+      "source": "Paluch et al., Lancet Public Health, 2022"
+    },
+    {
+      "id": "06",
+      "layout": "breath",
+      "text": "The gym was never *the problem.*",
+      "sub": "The chair was."
+    },
+    {
+      "id": "07",
+      "layout": "recap",
+      "kicker": "SAVE THIS",
+      "headline": "The desk-dad order of *operations.*",
+      "style": "chain",
+      "items": [
+        "SIT LESS",
+        "WALK",
+        "LIFT",
+        "SLEEP"
+      ],
+      "closer": "Fix them in this order."
+    },
+    {
+      "id": "08",
+      "layout": "bridge",
+      "headline": "This is the plan. *Doing it after a 10-hour day is the hard part.*",
+      "bg": "deep"
+    },
+    {
+      "id": "09",
+      "layout": "cta",
+      "qualifier": "If you're a desk dad who wants the plan without the gym guilt,",
+      "action": "COMMENT THE WORD",
+      "keyword": "ASSESS",
+      "promise": "and I'll send you the 2-minute DadFit check.",
+      "x": {
+        "action": "REPLY WITH",
+        "promise": "and I'll DM you the 2-minute DadFit check."
+      },
+      "image": {
+        "prompt": "A cloth tailor's measuring tape loosely coiled on a wooden table, the tape in flat green (#34C363) is the only green",
+        "alt": "A green measuring tape coiled on a table."
+      }
+    }
+  ],
+  "x_cut": [
+    "01",
+    "03",
+    "07",
+    "09"
+  ],
+  "caption": "Desk dads don't lose weight in the gym.\n\nThey lose it in the 23 hours outside it: the walk after lunch, the stairs instead of the lift, 3 short strength sessions a week.\n\nSave this for Monday.\n\nComment ASSESS and I'll send you the 2-minute DadFit check.\n\n#dadfit #deskjob #fatlossforDads #indiandads",
+  "tweet": [
+    "You can't out-train 10 hours of sitting.\n\n1 gym hour is about 300 kcal. The other 23 decide your belly.\n\n- 8,000 steps\n- walk 10 min after meals\n- 3 short strength sessions\n\nThe gym was never the problem. The chair was."
+  ]
+}

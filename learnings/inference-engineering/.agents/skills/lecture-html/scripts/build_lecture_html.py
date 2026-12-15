@@ -695,6 +695,16 @@ def _lecture_no(stem: str) -> tuple:
     return (int(m.group(1)) if m else 10**6, stem)
 
 
+def reader_source(md: Path) -> Path:
+    """The page is built from Notes/lectures/reader/<name>.md when it exists: the same lecture with
+    local file links and session numbers rewritten out. The original .md stays the user's own record."""
+    md = Path(md)
+    if md.parent.name == "reader":
+        return md
+    alt = md.parent / "reader" / md.name
+    return alt if alt.exists() else md
+
+
 def build_index(root: Path, out_dir: Path) -> list[dict]:
     """Regenerate index.html from every lecture .md that has a built .html next to the others."""
     global warnings
@@ -702,7 +712,7 @@ def build_index(root: Path, out_dir: Path) -> list[dict]:
     for md in sorted((root / "Notes" / "lectures").glob("*.md"), key=lambda p: _lecture_no(p.stem)):
         if (out_dir / f"{md.stem}.html").exists():
             saved = warnings
-            lectures.append(build(md, out_dir, write=False))
+            lectures.append(build(reader_source(md), out_dir, write=False))
             warnings = saved
     cards = []
     for k, lec in enumerate(lectures):
@@ -806,8 +816,9 @@ def main() -> int:
             print(f"missing: {f}")
             status = 1
             continue
-        rep = build(f, out_dir)
-        print(f"\n{f.name} -> {rep['out']}")
+        src = reader_source(f)
+        rep = build(src, out_dir)
+        print(f"\n{f.name} -> {rep['out']}" + (f"  (from {src.parent.name}/{src.name})" if src != f else ""))
         print(f"  sections: {rep['sections']}  refresher Q&A: {rep['refresher_q']}  self-check Q&A: {rep['selfcheck_q']}")
         if rep["images"]:
             print(f"  images copied to images/: {', '.join(rep['images'])}")

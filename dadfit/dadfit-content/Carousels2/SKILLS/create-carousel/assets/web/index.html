@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>DadFit carousels</title>
+<link rel="stylesheet" href="/assets/web/slides.css">
+<link rel="stylesheet" href="/assets/web/ui.css">
+</head><body>
+<header><h1>DAD<span class="g">FIT</span> carousels</h1><span class="sp"></span></header>
+<main>
+  <div class="panel"><h2>Carousels</h2><div class="list" id="list">Loading…</div></div>
+  <div class="panel">
+    <h2>The DadFit Dad — character reference</h2>
+    <p id="castNote" style="margin-top:0"></p>
+    <div class="cast" id="cast"></div>
+    <p><button id="moreCast">Generate 3 more candidates (~$0.40)</button></p>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (id) => document.getElementById(id);
+function toast(m, ms = 4000) { const t = $("toast"); t.textContent = m; t.style.display = "block"; setTimeout(() => (t.style.display = "none"), ms); }
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;");
+async function post(p, b) { const r = await fetch(p, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b || {}) }); return r.json(); }
+
+async function load() {
+  const list = await (await fetch("/api/carousels")).json();
+  $("list").innerHTML = list.length ? list.map((c) => `
+    <a class="item" href="/c/${encodeURIComponent(c.folder)}">
+      <span class="num">N° ${String(c.number).padStart(3, "0")}</span>
+      <span><span class="tag">${esc(c.type)} · ${c.slides} SLIDES</span><br><span class="hook">${esc((c.hook || "").replace(/[\[\]]/g, ""))}</span></span>
+      <span class="tag">${c.exported ? "EXPORTED" : "DRAFT"}</span>
+    </a>`).join("") : "No carousels yet. Ask Claude to create one.";
+
+  const cast = await (await fetch("/api/cast")).json();
+  $("castNote").textContent = cast.selected
+    ? `In use: ${cast.chosen_from || "dad.png"}. Click another to switch (affects future sketches only).`
+    : "Pick one: it becomes the reference for every sketch that shows the dad.";
+  $("cast").innerHTML = cast.candidates.map((f) => `
+    <figure><img src="/cast/candidates/${encodeURIComponent(f)}" data-f="${esc(f)}" class="${f === cast.chosen_from ? "sel" : ""}"><figcaption>${esc(f)}</figcaption></figure>`).join("");
+  document.querySelectorAll("#cast img").forEach((im) => (im.onclick = async () => {
+    await post("/api/cast/select", { file: im.dataset.f }); toast("Reference set to " + im.dataset.f); load();
+  }));
+}
+$("moreCast").onclick = async () => { await post("/api/cast/generate"); toast("Generating… refresh in about a minute.", 8000); };
+load();
+</script></body></html>

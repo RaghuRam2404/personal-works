@@ -61,8 +61,8 @@
       { "q": "What does `record_shapes=True` add, and why is it useful?",
         "a": "An `Input Shapes` column, and it enables `group_by_input_shape=True`. That splits one operator into a row per input shape, exposing odd shapes such as a short last batch." },
       { "q": "With `schedule(skip_first=1, wait=1, warmup=1, active=1, repeat=4)` over 10 steps, which steps are recorded?",
-        "a": "Steps **4, 7 and 10**, matching `trace_4.json`, `trace_7.json` and `trace_10.json`. After skipping one step, each cycle is wait, warmup, then active." },
-      { "q": "In the notebook's GPU run, a lot of CPU time went to `Runtime Triggered Module Loading` (58 calls). How should you read that?",
+        "a": "Steps **4, 7 and 10**, so the trace handler writes `trace_4.json`, `trace_7.json` and `trace_10.json`. After skipping one step, each cycle is wait, warmup, then active." },
+      { "q": "In a GPU run of the `resnet18` profile, a lot of CPU time went to `Runtime Triggered Module Loading` (58 calls). How should you read that?",
         "a": "As one-off warm-up cost, not steady state. This is why you profile only a steady-state window with a schedule." }
     ],
     "7": [
@@ -111,7 +111,7 @@
       { "q": "Why should you not compare the FP32 and AMP epoch times from these runs?",
         "a": "The AMP run covered 1 epoch against FP32's 15. Only the single-batch range and the isolated-kernel numbers are reliable." },
       { "q": "What is the first fix on the list of next experiments?",
-        "a": "Remove the per-batch `.item()` and add `set_seed` to both scripts. The sync was identified but never removed, and the missing seed makes accuracy runs incomparable." },
+        "a": "Remove the per-batch `.item()` and add `set_seed` to both training scripts. The sync was identified but never removed, and the missing seed makes accuracy runs incomparable." },
       { "q": "Which measurement was never taken, and how would you take it?",
         "a": "GPU utilization. Run `nvidia-smi dmon` or `nvidia-smi --query-gpu=utilization.gpu` alongside a training run." }
     ]

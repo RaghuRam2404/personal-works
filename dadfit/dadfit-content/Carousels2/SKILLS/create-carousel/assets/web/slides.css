@@ -1,0 +1,134 @@
+/* DadFit carousel slide system — values from "DadFit Carousel Brand Kit.md" §2–§5. */
+@font-face { font-family: "Anton"; src: url("/assets/fonts/Anton-Regular.ttf"); font-display: block; }
+@font-face { font-family: "Instrument Serif"; src: url("/assets/fonts/InstrumentSerif-Regular.ttf"); font-style: normal; font-display: block; }
+@font-face { font-family: "Instrument Serif"; src: url("/assets/fonts/InstrumentSerif-Italic.ttf"); font-style: italic; font-display: block; }
+@font-face { font-family: "Inter"; src: url("/assets/fonts/Inter.ttf"); font-weight: 100 900; font-display: block; }
+
+:root {
+  --paper: #F2EFE8; --paper-deep: #E7E2D8; --ink: #141414; --graphite: #5E5B55;
+  --rule: #CFC9BD; --green: #34C363; --green-ink: #1E7A3C;
+  --m: 80px; --w: 920px;
+}
+
+.slide {
+  position: relative; width: 1080px; height: 1350px; overflow: hidden;
+  background: var(--paper); color: var(--ink);
+  font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 0;
+}
+/* Inter's contextual alternates turn "2 x 14" into a times sign; Raghu wants plain characters only.
+   Set on every element, and important, because the font shorthand in later rules resets font-feature-settings. */
+.slide * { font-feature-settings: "calt" 0 !important; }
+.slide.bg-deep { background: var(--paper-deep); }
+.slide * { box-sizing: border-box; }
+
+/* top row: page counter only (right) */
+.meta { position: absolute; top: 72px; left: var(--m); right: var(--m); display: flex; justify-content: space-between;
+  font: 600 22px/1 "Inter"; letter-spacing: .18em; text-transform: uppercase; color: var(--graphite); z-index: 5; }
+.meta .count { font-variant-numeric: tabular-nums; letter-spacing: .12em; }
+.progress { position: absolute; top: 0; left: 0; height: 4px; background: var(--green); z-index: 6; }
+.footer { position: absolute; left: var(--m); bottom: 62px; font: 600 18px/1 "Inter"; letter-spacing: .06em; color: var(--graphite); z-index: 5; }
+.logo-mark { position: absolute; right: var(--m); bottom: 62px; z-index: 6; }
+.logo-mark img { width: 176px; height: auto; display: block; }
+
+/* text block */
+.text { position: absolute; left: var(--m); width: var(--w); top: 160px; z-index: 2; }
+
+/* cover */
+.cover-h { font-family: "Anton"; font-size: 132px; line-height: 1.0; text-transform: uppercase; letter-spacing: .002em; }
+.cover-h .line { display: block; }
+.box { display: inline-block; background: var(--green); color: var(--ink); padding: 0 .12em; margin: .06em 0; line-height: 1.0; }
+.cover-h .line.has-box { margin: .06em 0; }
+.setup { font: 700 40px/1.1 "Inter"; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 14px; }
+.promise { font: italic 50px/1.15 "Instrument Serif"; margin-top: 26px; }
+.byline { font: 600 20px/1 "Inter"; letter-spacing: .18em; color: var(--graphite); margin-top: 30px; text-transform: uppercase; }
+.text.center { text-align: center; }
+.text-bottom .splat { bottom: auto; top: 380px; }
+
+/* body */
+.kicker { font: 600 22px/1 "Inter"; letter-spacing: .18em; text-transform: uppercase; color: var(--graphite); margin-bottom: 26px; }
+.serif-h { font-family: "Instrument Serif"; font-weight: 400; font-size: 74px; line-height: 1.04; letter-spacing: -.005em; }
+.serif-h em, .breath-t em, .bridge-h em, .rehook-h em, .promise-green { font-style: italic; color: var(--green-ink); }
+.rule { width: 64px; height: 3px; background: var(--ink); margin: 30px 0 30px; }
+.copy p { font: 400 34px/1.35 "Inter"; margin: 0 0 18px; }
+.copy p strong, .closer strong { font-weight: 700; }
+.copy em { font-style: italic; }
+.closer { font: 700 36px/1.3 "Inter"; margin-top: 8px; }
+s, .strike { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: var(--graphite); color: var(--graphite); }
+
+/* re-hook */
+.rehook-h { font-family: "Instrument Serif"; font-size: 80px; line-height: 1.04; }
+.rehook .copy { margin-top: 34px; }
+
+/* breath */
+.breath-wrap { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center;
+  padding: 0 var(--m); text-align: center; z-index: 2; }
+.breath-t { font-family: "Instrument Serif"; font-size: 96px; line-height: 1.05; }
+.breath-sub { font: 400 32px/1.35 "Inter"; color: var(--graphite); margin-top: 34px; max-width: 760px; }
+
+/* contrast */
+.card { background: var(--paper-deep); border: 2px solid var(--rule); border-radius: 18px; padding: 40px 44px; margin-top: 10px; }
+.slide.bg-deep .card { background: var(--paper); }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.col-label { font: 700 24px/1 "Inter"; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 22px; display: flex; align-items: center; gap: 12px; }
+.col-label.bad { color: var(--graphite); }
+.mark-x { font: 700 30px/1 "Inter"; color: var(--graphite); }
+.mark-ok { font: 700 32px/1 "Inter"; color: var(--green-ink); }
+.col p { font: 400 31px/1.32 "Inter"; margin: 0 0 18px; }
+.col.bad p { color: var(--graphite); text-decoration: line-through; text-decoration-color: var(--graphite); text-decoration-thickness: 2px; }
+.pair { padding: 22px 0; border-top: 2px solid var(--rule); }
+.pair:first-child { border-top: 0; padding-top: 0; }
+.pair .bad { font: 400 30px/1.3 "Inter"; color: var(--graphite); display: flex; gap: 14px; }
+.pair .bad span.t { text-decoration: line-through; text-decoration-thickness: 2px; }
+.pair .good { font: 600 33px/1.3 "Inter"; margin-top: 10px; display: flex; gap: 14px; }
+
+/* stat */
+.stat-num { font-family: "Anton"; font-size: 230px; line-height: 1.05; display: flex; align-items: baseline; gap: .12em; padding: 34px 0 10px 28px; }
+.stat-num.after { color: var(--green-ink); }
+.stat-num .n { position: relative; display: inline-block; white-space: nowrap; }
+.stat-num .unit { font-size: .3em; }
+.stat-num svg.circle { position: absolute; left: -11%; top: -14%; width: 122%; height: 128%; overflow: visible; }
+.stat-line { font: 400 36px/1.35 "Inter"; margin-top: 30px; }
+.source { font: 400 18px/1.4 "Inter"; color: var(--graphite); margin-top: 22px; }
+
+/* recap */
+.chain { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; font-family: "Anton"; font-size: 76px; line-height: 1.08; text-transform: uppercase; }
+.chain .arrow { font-family: "Inter"; font-weight: 400; font-size: 54px; color: var(--graphite); }
+.check { display: flex; gap: 22px; align-items: baseline; padding: 20px 0; border-top: 2px solid var(--rule); font: 400 33px/1.3 "Inter"; }
+.check:first-child { border-top: 0; padding-top: 0; }
+.check.last { font-weight: 700; }
+.tbl { width: 100%; border-collapse: collapse; font: 400 28px/1.3 "Inter"; }
+.tbl th { font: 600 20px/1.2 "Inter"; letter-spacing: .14em; text-transform: uppercase; color: var(--graphite); text-align: left; padding: 0 14px 16px 0; }
+.tbl td { padding: 18px 14px 18px 0; border-top: 2px solid var(--rule); vertical-align: top; }
+.tbl td:first-child { font-weight: 600; }
+
+/* before / after photos */
+.ba-row { display: flex; align-items: flex-end; margin-top: 44px; }
+.ba-photo { position: relative; overflow: hidden; }
+.ba-photo img { position: absolute; max-width: none; }
+.ba-photo.ba-missing { border: 3px dashed var(--rule); border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  font: 400 20px/1.4 "Inter"; color: var(--graphite); text-align: center; }
+.ba-photo.ba-missing b { display: block; letter-spacing: .14em; }
+.ba-label { font-family: "Anton"; font-size: 44px; white-space: nowrap; line-height: 1; text-transform: uppercase; margin-top: 20px; color: var(--graphite); }
+.ba-label.after { color: var(--ink); }
+.layout-beforeafter .ba-label { margin-top: 26px; }
+.layout-beforeafter .stat-line { margin-top: 64px; }
+
+/* bridge */
+.bridge-h { font-family: "Instrument Serif"; font-size: 82px; line-height: 1.06; }
+
+/* CTA */
+.qual { font: 400 36px/1.35 "Inter"; }
+.action { font: 700 40px/1 "Inter"; letter-spacing: .06em; text-transform: uppercase; margin-top: 46px; }
+.keyword { font-family: "Anton"; font-size: 160px; line-height: 1; text-transform: uppercase; margin-top: 18px; }
+.cta-promise { font: italic 50px/1.15 "Instrument Serif"; margin-top: 26px; }
+
+/* images */
+.art { position: absolute; z-index: 1; pointer-events: none; }
+.art.over { z-index: 3; }
+.art img, .art .fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.art .fill { -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.splat { position: absolute; left: 24px; bottom: 96px; width: 300px; opacity: .6; z-index: 0; pointer-events: none; }
+.placeholder { position: absolute; z-index: 1; border: 3px dashed var(--rule); border-radius: 16px; display: flex; align-items: center; justify-content: center;
+  padding: 40px; text-align: center; font: 400 22px/1.4 "Inter"; color: var(--graphite); background: rgba(255,255,255,.18); }
+.placeholder b { display: block; font-weight: 700; letter-spacing: .14em; margin-bottom: 12px; }

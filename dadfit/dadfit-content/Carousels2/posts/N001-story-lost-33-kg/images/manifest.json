@@ -1,0 +1,283 @@
+{
+  "slides": {
+    "01": {
+      "variants": [
+        {
+          "file": "01-v1.png",
+          "mask": "01-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            44,
+            420,
+            1367,
+            1688
+          ],
+          "green_pixels": 89805,
+          "raw": "01-v1.jpg",
+          "prompt": "A heavier, overweight younger version of the DadFit Dad seen from behind, bent over with both hands on his knees, out of breath on a rocky jungle trail at the foot of a tall tiered waterfall, while an older couple with walking sticks strolls easily past him up the trail; his t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T17:04:28"
+        },
+        {
+          "file": "01-v2.png",
+          "mask": "01-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            65,
+            485,
+            1355,
+            1673
+          ],
+          "green_pixels": 68314,
+          "raw": "01-v2.jpg",
+          "prompt": "A heavier, overweight younger version of the DadFit Dad seen from behind, bent over with both hands on his knees, out of breath on a rocky jungle trail at the foot of a tall tiered waterfall, while an older couple with walking sticks strolls easily past him up the trail; his t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T17:04:23"
+        },
+        {
+          "file": "01-v3.png",
+          "mask": "01-v3-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            38,
+            466,
+            1371,
+            1654
+          ],
+          "green_pixels": 66406,
+          "raw": "01-v3.jpg",
+          "prompt": "A heavier, overweight younger version of the DadFit Dad seen from behind, bent over with both hands on his knees, out of breath on a rocky jungle trail at the foot of a tall tiered waterfall, while an older couple with walking sticks strolls easily past him up the trail; his t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T17:04:25"
+        },
+        {
+          "file": "01-v4.png",
+          "mask": "01-v4-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            54,
+            478,
+            1351,
+            1640
+          ],
+          "green_pixels": 43280,
+          "raw": "01-v4.jpg",
+          "prompt": "A heavier, overweight younger version of the DadFit Dad seen from behind, bent over with both hands on his knees, out of breath on a rocky jungle trail at the foot of a tall tiered waterfall, while an older fit couple without any walking sticks jogging easily past him up the trail; his t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T20:49:33"
+        },
+        {
+          "file": "01-v5.png",
+          "mask": "01-v5-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            42,
+            397,
+            1367,
+            1643
+          ],
+          "green_pixels": 55659,
+          "raw": "01-v5.jpg",
+          "prompt": "A heavier, overweight younger version of the DadFit Dad seen from behind, bent over with both hands on his knees, out of breath on a rocky jungle trail at the foot of a tall tiered waterfall, while an older fit couple without any walking sticks jogging easily past him up the trail; his t-shirt in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T20:49:31"
+        }
+      ],
+      "selected": 3
+    },
+    "05": {
+      "variants": [
+        {
+          "file": "05-v1.png",
+          "mask": "05-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            54,
+            544,
+            1379,
+            1635
+          ],
+          "green_pixels": 75834,
+          "raw": "05-v1.jpg",
+          "prompt": "A man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, sliding one heavy weight plate onto a loaded barbell resting on a squat rack in a quiet, empty gym; the plate he is adding is in flat green (#34C363) and is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T17:04:55"
+        },
+        {
+          "file": "05-v2.png",
+          "mask": "05-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            55,
+            494,
+            1364,
+            1670
+          ],
+          "green_pixels": 79132,
+          "raw": "05-v2.jpg",
+          "prompt": "A man's forearm in a rolled-up light-grey office-shirt sleeve with a plain steel wristwatch, entering from the right edge, sliding one heavy weight plate onto a loaded barbell resting on a squat rack in a quiet, empty gym; the plate he is adding is in flat green (#34C363) and is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T17:04:59"
+        }
+      ],
+      "selected": 0
+    },
+    "06": {
+      "variants": [
+        {
+          "file": "06-v1.png",
+          "mask": "06-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            53,
+            547,
+            1343,
+            1691
+          ],
+          "green_pixels": 1352,
+          "raw": "06-v1.jpg",
+          "prompt": "Dawn in a dim Indian apartment bedroom: a baby asleep in a wooden cot, and on the bedside table an old round twin-bell alarm clock with a completely blank face and no numbers; the clock's two hands are in flat green (#34C363) and are the only green; a pair of sneakers waiting by the half-open door",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T17:05:01"
+        },
+        {
+          "file": "06-v2.png",
+          "mask": "06-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            46,
+            474,
+            1357,
+            1672
+          ],
+          "green_pixels": 1248,
+          "raw": "06-v2.jpg",
+          "prompt": "Dawn in a dim Indian apartment bedroom: a baby asleep in a wooden cot, and on the bedside table an old round twin-bell alarm clock with a completely blank face and no numbers; the clock's two hands are in flat green (#34C363) and are the only green; a pair of sneakers waiting by the half-open door",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T17:04:58"
+        }
+      ],
+      "selected": 1
+    },
+    "13": {
+      "variants": [
+        {
+          "file": "13-v1.png",
+          "mask": "13-v1-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            16,
+            582,
+            1372,
+            1704
+          ],
+          "green_pixels": 91577,
+          "raw": "13-v1.jpg",
+          "prompt": "A cloth tailor's measuring tape loosely coiled on a wooden table beside a steel tiffin box, the tape in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T17:05:24"
+        },
+        {
+          "file": "13-v2.png",
+          "mask": "13-v2-mask.png",
+          "size": [
+            1400,
+            1738
+          ],
+          "bbox": [
+            79,
+            630,
+            1362,
+            1712
+          ],
+          "green_pixels": 107557,
+          "raw": "13-v2.jpg",
+          "prompt": "A cloth tailor's measuring tape loosely coiled on a wooden table beside a steel tiffin box, the tape in flat green (#34C363) is the only green",
+          "model": "gemini-3-pro-image",
+          "created": "2026-12-12T17:05:26"
+        }
+      ],
+      "selected": 1
+    },
+    "11-before": {
+      "variants": [
+        {
+          "file": "11-before-v1.png",
+          "mask": "11-before-v1-mask.png",
+          "size": [
+            881,
+            1210
+          ],
+          "bbox": [
+            146,
+            132,
+            869,
+            1210
+          ],
+          "green_pixels": 0,
+          "photo": true,
+          "raw": "11-before-v1.png",
+          "prompt": "(imported)",
+          "model": "photo",
+          "created": "2026-12-12T19:06:11"
+        }
+      ],
+      "selected": 0
+    },
+    "11-after": {
+      "variants": [
+        {
+          "file": "11-after-v1.png",
+          "mask": "11-after-v1-mask.png",
+          "size": [
+            1400,
+            1205
+          ],
+          "bbox": [
+            74,
+            258,
+            1265,
+            1205
+          ],
+          "green_pixels": 0,
+          "photo": true,
+          "raw": "11-after-v1.png",
+          "prompt": "(imported)",
+          "model": "photo",
+          "created": "2026-12-12T19:06:13"
+        }
+      ],
+      "selected": 0
+    }
+  }
+}
