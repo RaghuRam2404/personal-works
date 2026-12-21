@@ -4,7 +4,7 @@
 
 The solution is not to become capable of instantly suppressing work stress, family conflict, or frustration. The solution is to build **deliberate closure, physiological recovery, environmental friction, and degraded operating modes** into the accepted life plan. A schedule that works only on calm days is not a real system for a senior engineering leader raising two young boys; the plan must remain useful when work explodes, the children are unpredictable, sleep is poor, or a family disagreement occupies the mind.
 
-The strategic direction in the earlier report can remain intact: protect the Zoho role, develop inference-engineering capability, stay present with family, train three times weekly, and incubate the community in phases. The important correction is at the execution layer: the proposed 12 hours of technical learning and 8 hours of community work should be treated as eventual **capacity ceilings**, not weekly pass/fail requirements. Sleep, family stability, and job performance are the platform on which the leverage bets run—not obstacles competing with them.
+The strategic direction in the earlier report can remain intact: protect the Zoho role, develop inference-engineering capability, stay present with family, train 3–4 times weekly, and grow DadFit in phases (DadFit replaces the earlier community plan; see [dadfit.md](../dadfit/dadfit.md)). The important correction is at the execution layer: the proposed 12 hours of technical learning and 8 hours of side-business work should be treated as eventual **capacity ceilings**, not weekly pass/fail requirements. Sleep, family stability, and job performance are the platform on which the leverage bets run—not obstacles competing with them.
 
 ## Why switching fails
 
@@ -112,6 +112,7 @@ The early-morning learning block is valuable only when it does not borrow agains
 
 Use a **sleep-protection rule**:
 
+- Target bedtime is 9:00–9:30 p.m., which gives 7–8 hours before the 5:30 a.m. block.
 - If the previous night permits at least seven hours and sleep felt acceptable, run the normal morning block.
 - If sleep was shortened or fragmented, wake at the normal workday time rather than forcing a 5:30 a.m. study session.
 - If the night was severely disrupted, replace deep learning with a 10–20-minute continuity task after waking or later in the day.
@@ -131,9 +132,9 @@ For persistent insomnia, cognitive behavioral therapy for insomnia (CBT-I)—not
 
 The accepted plan needs variable-load execution. Flexible goal adjustment is associated with better well-being and functioning; a recent meta-analysis synthesized 235 studies and 1,421 effect sizes, although the authors rated the overall evidence quality as low to moderate. Flexibility here means scaling the action while preserving the direction—not abandoning the goal whenever discomfort appears.[^23][^24]
 
-| Mode | Trigger | Work | Family | Learning | Community | Training |
+| Mode | Trigger | Work | Family | Learning | DadFit | Training |
 |---|---|---|---|---|---|---|
-| Green | Normal sleep, manageable work and home | Full priorities | Present evening | 60–90 min deep block | Scheduled batch/admin | Full session |
+| Green | Normal sleep, manageable work and home | Full priorities | Present evening | 2-hour deep block (5:30–7:30 a.m.) | Scheduled batch/admin | Full session |
 | Yellow | Poor sleep, tense home, heavy work, sick child | Only critical outcomes | More buffer, fewer optional tasks | 20–30 min continuity block | 10–20 min maintenance only | Shortened or easy session |
 | Red | Crisis, severe conflict, illness, near-zero sleep | Protect safety and true essentials | Care and stabilization | 5–10 min “keep the chain alive,” or intentional zero | Zero | Walk/mobility or rest |
 
@@ -144,7 +145,7 @@ A Red day is not failure. It is a preauthorized incident mode. The rule is: **Ne
 Minimums should preserve identity and restart ease without pretending to equal a full session:
 
 - Inference engineering: open the current module, read one page, write one question, or run one known command.
-- Community: capture one content idea; do not produce or publish it.
+- DadFit: capture one content idea; do not produce or publish it.
 - Fitness: 10-minute walk or mobility sequence.
 - Family: one calm connection ritual with each boy, even if the broader evening was chaotic.
 - Work: record the incident state and first next-day action.
@@ -161,13 +162,13 @@ The earlier report’s fixed weekly blocks are directionally useful but leave to
 |---|---:|---|
 | Zoho | Existing work hours | Weekdays; side projects excluded |
 | Family/school preparation | Protected | Weekday evenings and weekend family blocks |
-| Inference engineering | 6–8 hours | Four 60–75-minute mornings plus one 2–3-hour weekend block |
-| Community seeding | 2–4 hours | One weekend batch; tiny midweek capture only |
-| Gym | Three sessions | Two weekday sessions and one weekend session |
+| Inference engineering | Up to 12 hours | 2-hour morning block (5:30–7:30 a.m.), Monday to Saturday; scaled by Green/Yellow/Red mode |
+| DadFit content | 4–5 hours | One weekend batch; short midweek reviews only |
+| Gym | 3–4 sessions | Weekday mornings, right after the school drop |
 | Weekly review | 30 minutes | Sunday, before planning the calendar |
 | Unallocated buffer | At least two evening/weekend windows | Absorbs fights, school events, illness, and fatigue |
 
-After four consecutive stable weeks—adequate sleep, acceptable work performance, family strain not rising, and no repeated late-night catch-up—add only 60–90 minutes to one leverage track. Do not scale both learning and community in the same month.
+After four consecutive stable weeks—adequate sleep, acceptable work performance, family strain not rising, and no repeated late-night catch-up—add only 60–90 minutes to one leverage track. Do not scale both learning and DadFit in the same month.
 
 ### Priority hierarchy
 
@@ -177,20 +178,20 @@ For the present phase, use this order:
 2. Zoho performance and leadership credibility.
 3. Family logistics and connection.
 4. Inference-engineering curriculum.
-5. Gym three times weekly.
-6. Community seeding.
+5. Gym 3–4 times weekly.
+6. DadFit.
 
 Fitness is placed below learning only as a scheduling tiebreaker, not because it is disposable. Regular physical activity generally improves sleep outcomes, while vigorous exercise ending within roughly an hour of bedtime may impair sleep for some people. If a 1.5-hour gym visit includes significant travel or waiting, compress the training itself rather than sacrificing sleep; a consistent 60-minute session can have more strategic value than an ideal session that destabilizes the week.[^26]
 
 ### Gym placement
 
-A workable default is Tuesday, Thursday, and Saturday:
+The chosen slot is 3–4 weekday mornings, right after the school drop, before reaching the office by 11:30 a.m.:
 
-- Tuesday/Thursday: gym after work or at another slot that does not remove the boys’ essential school-preparation support; no community work that night.
-- Saturday: earlier session, leaving the rest of the day flexible.
-- The morning after a late gym session should not automatically carry the hardest technical topic.
+- This keeps evenings free for family and bedtime, and keeps the 5:30–7:30 a.m. learning block untouched.
+- Gym days are shorter office days (about 6.5 hours), so plan heavy meetings and decisions on non-gym days where possible.
+- In a heavy work week, drop to 3 sessions before cutting the learning block or sleep.
 
-If evenings are the family’s highest-friction period, move one or both weekday sessions to morning, lunch, or immediately before returning home where feasible. The correct slot is the one that survives real family operations.
+The correct slot is the one that survives real family operations. If mornings stop working, revisit it in the weekly review rather than skipping sessions silently.
 
 ## Designing around the boys
 
@@ -199,7 +200,7 @@ Children’s non-determinism should be modeled as expected variance, not treated
 Use three layers:
 
 - **Anchors:** school readiness, meals, medication if any, bedtime sequence, work-critical meetings, and sleep window.
-- **Flex blocks:** learning, community production, errands, and optional household optimization.
+- **Flex blocks:** learning, DadFit content production, errands, and optional household optimization.
 - **Buffers:** 30–45 minutes before bedtime logistics and at least one unallocated weekend block.
 
 Prepare the environment before relying on willpower:
@@ -327,7 +328,7 @@ Do not respond to a poor week by rebuilding the entire system. Change one variab
 
 ### Days 11–20: Stabilize the week
 
-- Schedule four learning mornings, three gym sessions, one community batch, and two buffers.
+- Schedule six learning mornings, 3–4 gym sessions, one DadFit batch, and two buffers.
 - Preserve a minimum viable action on disrupted days.
 - Track only the five leading indicators.
 
@@ -336,7 +337,7 @@ Do not respond to a poor week by rebuilding the entire system. Change one variab
 - Review which commitment most often displaced sleep or family presence.
 - Reduce, delegate, or move that commitment.
 - Increase workload only if sleep, work, and family indicators remained stable.
-- Keep the community at seed-stage volume if inference engineering is the current primary leverage bet.
+- Keep DadFit within its 4–5 hours a week while inference engineering is the current primary leverage bet.
 
 ## When extra support is rational
 
@@ -352,7 +353,7 @@ Consider a psychologist or counselor when work or family rumination repeatedly d
 - **A degraded plan is still the plan:** Yellow and Red modes prevent one difficult day from destroying continuity.
 - **Use friction against algorithms:** X should be a scheduled information source, not an always-open environment.
 - **Model children as variance:** anchors and buffers outperform a minute-perfect household timetable.
-- **Protect one primary leverage bet:** in the present phase, inference engineering deserves more cognitive bandwidth than community expansion.
+- **Protect one primary leverage bet:** in the present phase, inference engineering deserves more cognitive bandwidth than DadFit expansion.
 - **Do not repay missed work at night:** resume at the next scheduled block.
 - **Measure recovery, not only output:** the ability to stop is part of the ability to work hard and smart for years.
 

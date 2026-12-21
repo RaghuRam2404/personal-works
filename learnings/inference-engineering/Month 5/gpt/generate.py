@@ -20,41 +20,50 @@ def validate_prompt_input(model, prompt_ids: torch.Tensor, max_new_tokens: int):
         raise ValueError("empty prompt")
     if max_new_tokens < 1:
         raise ValueError(f"max_new_tokens must be >= 1, got {max_new_tokens}")
+    block_size = model.config.block_size
+    if P + max_new_tokens > block_size:
+        raise ValueError(f"P + max_new_tokens = {P} + {max_new_tokens} = {P + max_new_tokens} "
+                         f"exceeds block_size={block_size}; inputs are never cropped")
     assert not model.training, "call model.eval() before generating (dropout must be off)"
 
 def generate_uncached(model, prompt_ids: torch.Tensor, max_new_tokens: int, *,
                       greedy: bool = False, temperature: float = 1.0,
-                      generator: torch.Generator | None = None) -> torch.Tensor:
+                      generator: torch.Generator | None = None,
+                      return_logits: bool = False) -> torch.Tensor:
     """prompt_ids: 1-D long tensor [P] on the model's device. Returns [N] new IDs only."""
     
     validate_prompt_input(model, prompt_ids, max_new_tokens)
-    
+    logits_out = []
     P = len(prompt_ids)
-    block_size = model.config.block_size
     new_tokens = torch.zeros(P + max_new_tokens, dtype=prompt_ids.dtype, device=prompt_ids.device)
     new_tokens[:P] = prompt_ids
 
     with torch.no_grad():
         for i in range(max_new_tokens):
             end = P + i
-            start = max(0, end-block_size)
-            input_ids = new_tokens[start: end]
+            input_ids = new_tokens[:end]       # full, uncropped prefix: validate_prompt_input guarantees it fits
             logits = model(input_ids.unsqueeze(0), last_logits_only=True)[0]  # [1, V] -> [V]
+            if return_logits:
+                logits_out.append(logits)
             new_token = select_next(logits, greedy=greedy, temperature=temperature, generator=generator)
             #print(new_token)
             new_tokens[end] = new_token
-
+    if return_logits:
+        return new_tokens[P:], logits_out
+    
     return new_tokens[P:]
 
 
 def generate_cached(model, prompt_ids: torch.Tensor, max_new_tokens: int, *,
                       greedy: bool = False, temperature: float = 1.0,
-                      generator: torch.Generator | None = None, trace: list | None = None) -> torch.Tensor:
+                      generator: torch.Generator | None = None, trace: list | None = None,
+                      return_logits: bool = False) -> torch.Tensor:
     """prompt_ids: 1-D long tensor [P] on the model's device. Returns [N] new IDs only."""
     
     #print(max_new_tokens)
     validate_prompt_input(model, prompt_ids, max_new_tokens)
     
+    logits_out = []
     P = len(prompt_ids)
     assert max_new_tokens+P <= model.config.block_size, f"{max_new_tokens=}+{P=} exceeds the block_size={model.config.block_size}"
     
@@ -72,6 +81,8 @@ def generate_cached(model, prompt_ids: torch.Tensor, max_new_tokens: int, *,
                 start_pos = model.cache_length(cache)
             
             logits = model(input, kv_cache=cache, last_logits_only=True)
+            if return_logits:
+                logits_out.append(logits)
             #print(cache[0][0].shape)
             new_token = select_next(logits[0], greedy=greedy, temperature=temperature, generator=generator)
             #print(input, logits[0], new_token)
@@ -85,6 +96,8 @@ def generate_cached(model, prompt_ids: torch.Tensor, max_new_tokens: int, *,
                 trace.append((operation, input_shape, start_pos, cache_length, new_token.item()))
             
             count += 1
+    if return_logits:
+        return new_tokens[P:], logits_out
         
     return new_tokens[P:]
 

@@ -299,64 +299,25 @@ def test_last_logits_only_equals_last_row_of_full_logits(model):
 
 # ---------------------------------------------------------------- generate_uncached: input validation
 
-def reference_sliding_greedy(model, prompt, n):
-    """Independent sliding-window loop: feed at most the last block_size tokens each step."""
-    seq = prompt.clone()
-    with torch.no_grad():
-        for _ in range(n):
-            window = seq[-BLOCK:]
-            logits = model(window[None])[0, -1, :]
-            seq = torch.cat([seq, logits.argmax(dim=-1, keepdim=True)], dim=0)
-    return seq[prompt.shape[0]:]
+@pytest.mark.parametrize("p, n", [
+    (5, BLOCK - 5 + 1),     # P + N = block_size + 1: off by one past the limit
+    (11, 12),               # P + N = 23: well past the limit (was the sliding-window case)
+    (BLOCK, 1),             # prompt fills the context, no room for even one token
+    (BLOCK + 7, 5),         # prompt alone is longer than block_size
+], ids=["off_by_one", "well_past", "full_prompt", "prompt_too_long"])
+def test_overflow_rejected_before_any_forward(model, p, n):
+    """P + N > block_size raises ValueError before any compute; inputs are never cropped.
 
-
-def record_input_lengths(model, fn):
-    lengths = []
-    h = model.register_forward_pre_hook(lambda m, args: lengths.append(args[0].shape[1]))
+    Replaces the Session 4 sliding-window tests: the Session 9 contract is "uncropped".
+    """
+    calls = []
+    h = model.register_forward_pre_hook(lambda *_: calls.append(1))
     try:
-        out = fn()
+        with pytest.raises(ValueError, match="block_size"):
+            generate_uncached(model, make_prompt(p), n, greedy=True)
     finally:
         h.remove()
-    return out, lengths
-
-
-def test_generation_past_block_size_slides_window(model):
-    # P + N = 11 + 12 = 23 > BLOCK (16): generation must continue, not raise.
-    p, n = 11, 12
-    prompt = make_prompt(p)
-    out, lengths = record_input_lengths(
-        model, lambda: generate_uncached(model, prompt, n, greedy=True))
-
-    assert out.shape == (n,)
-    assert torch.equal(out, reference_sliding_greedy(model, prompt, n))
-    # full prefix while it fits, then capped at block_size
-    assert lengths == [min(p + i, BLOCK) for i in range(n)]
-    assert max(lengths) <= BLOCK
-
-
-def test_prompt_longer_than_block_size_uses_last_block(model):
-    p, n = BLOCK + 7, 5
-    prompt = make_prompt(p)
-    out, lengths = record_input_lengths(
-        model, lambda: generate_uncached(model, prompt, n, greedy=True))
-
-    assert torch.equal(out, reference_sliding_greedy(model, prompt, n))
-    assert lengths == [BLOCK] * n
-    # only the last BLOCK prompt tokens matter: changing an earlier one must not change the output
-    altered = prompt.clone()
-    altered[0] = (altered[0] + 1) % V
-    assert torch.equal(out, generate_uncached(model, altered, n, greedy=True))
-
-
-def test_tokens_before_window_starts_sliding_are_unaffected(model):
-    # The first (BLOCK - P) tokens are generated with the full prefix, so they must be
-    # identical whether or not generation later continues past block_size.
-    p = 11
-    prompt = make_prompt(p)
-    within = generate_uncached(model, prompt, BLOCK - p, greedy=True)
-    beyond = generate_uncached(model, prompt, BLOCK - p + 8, greedy=True)
-    assert torch.equal(within, beyond[:BLOCK - p])
-    assert torch.equal(within, reference_greedy(model, prompt, BLOCK - p))
+    assert len(calls) == 0, f"{len(calls)} forward calls before rejecting P + N = {p + n}"
 
 
 def test_empty_prompt_raises(model):

@@ -536,3 +536,23 @@ Woke up by 6. Spend really good time in working. Finished part 1 of session 7. T
 Timespent: 1.5 hours
 
 Finished Session 7 by writing generate_cached function. Rewritten the [Month5CurrSession8.md](../Curriculum/Monthly%20Curriculum/Month%205/Month5CurrSession8.md) with the proper story and what's to be done. Tomorrow I feel that if I wake up fast, I can finish part 1
+
+## 2026-12-16
+
+Timespent: 1.5 hours
+
+Finished Part 1 of session 8, understood the test cases and I let the AI write the cases and I read them all. Try to finish Part 2 tomorrow.
+
+## 2026-12-18
+
+Timespent: 1 hour
+
+I didn't work yesterday, but did today. I didn't code much. AI wrote the test and I understood those. Marking session 8 as done and I am going to proceed to session 9.
+
+## 2026-12-19
+
+Timespent: 2-3 hours across the day
+
+Except last part session 9 is done. Tomorrow morning need to finish session 9 and start session 10. 
+
+## 2026-12-20

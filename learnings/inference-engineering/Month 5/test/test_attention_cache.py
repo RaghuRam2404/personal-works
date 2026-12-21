@@ -138,6 +138,7 @@ def test_prefix_then_chunk(setup, P, T_new):
 def test_decode_weights_cover_all_keys(setup):
     """Rules out: the naive mask[:T_new, :S] slice, where the new token sees only key 0."""
     cfg, attn, x, _ = setup
+    attn.use_sdpa = False                                  # SDPA does not expose weights
     cache = {}
     with torch.inference_mode():
         attn(x[:, :5], kv_cache=cache, layer_id=0)
@@ -152,6 +153,7 @@ def test_chunk_weights_are_offset_causal(setup):
     """The chunk's weights must be zero exactly where j > P + i."""
     _, attn, x, _ = setup
     P, T_new = 3, 2
+    attn.use_sdpa = False                                  # SDPA does not expose weights
     cache = {}
     with torch.inference_mode():
         attn(x[:, :P], kv_cache=cache, layer_id=0)
@@ -202,3 +204,50 @@ def test_layer_entries_are_independent(setup):
     assert cache[0][0].shape[2] == 5 and cache[1][0].shape[2] == 3
     assert torch.allclose(out0, full[:, 4:5], atol=ATOL, rtol=0)
     assert torch.allclose(out1, full[:, 2:3], atol=ATOL, rtol=0)
+
+
+# 7 -------------------------------------------------------------------------------------
+# SDPA vs manual: the two branches of forward() must give the same numbers on the same
+# input. Every other test checks one branch against a reference; these check the branches
+# against each other, so a change to only one of them fails here.
+# --------------------------------------------------------------------------------------
+def manual_twin(cfg, attn):
+    """A use_sdpa=False copy of attn with identical weights."""
+    twin = CausalSelfAttention(cfg, use_sdpa=False).eval()
+    twin.load_state_dict(attn.state_dict())
+    return twin
+
+
+@pytest.mark.parametrize("T", [1, 5, 16])
+def test_sdpa_matches_manual_no_cache(setup, T):
+    """The no-cache path, which training uses. T=1 and T=block_size are the edges."""
+    cfg, attn, _, _ = setup
+    assert attn.use_sdpa                                   # the default really is SDPA
+    twin = manual_twin(cfg, attn)
+    x = torch.randn(B, T, cfg.n_embd, dtype=DT)
+    with torch.inference_mode():
+        assert torch.allclose(attn(x), twin(x), atol=ATOL, rtol=0)
+
+
+@pytest.mark.parametrize("chunks", [
+    (5, 1, 1, 1),        # prefill, then decode steps    -> is_causal path, then no mask
+    (3, 2, 4, 1),        # prefill, then multi-token chunks -> explicit offset mask
+    (1,) * N,            # decode from an empty cache, one token at a time
+], ids=["prefill+decode", "chunks", "stepwise"])
+def test_sdpa_matches_manual_cached(setup, chunks):
+    """Every call pattern the cache dispatch can take, run through both branches."""
+    cfg, attn, x, _ = setup
+    twin = manual_twin(cfg, attn)
+    cache_sdpa, cache_manual = {}, {}
+    start = 0
+    with torch.inference_mode():
+        for T in chunks:
+            xs = x[:, start:start + T]
+            out_sdpa = attn(xs, kv_cache=cache_sdpa, layer_id=0)
+            out_manual = twin(xs, kv_cache=cache_manual, layer_id=0)
+            assert torch.allclose(out_sdpa, out_manual, atol=ATOL, rtol=0), \
+                f"call at start={start}, T={T}"
+            start += T
+    # the branches share the cache code, so the stored K/V must be identical
+    for i in (0, 1):
+        assert torch.equal(cache_sdpa[0][i], cache_manual[0][i])

@@ -33,8 +33,9 @@ class FeedForward(nn.Module):
 
 class CausalSelfAttention(nn.Module):
     
-    def __init__(self, config, persist=False): 
+    def __init__(self, config, persist=False, use_sdpa=True): 
         super().__init__()
+        self.use_sdpa = use_sdpa # False: manual attention, which sets self.last_weights
         self.n_embd = config.n_embd # C
         self.n_head = config.n_head # H
         self.block_size = config.block_size # == T as of now
@@ -64,7 +65,6 @@ class CausalSelfAttention(nn.Module):
             assert layer_id is not None, "kv_cache given without layer_id: layers would share one cache entry"
             assert not self.training, "kv_cache requires eval mode: dropout makes stored K/V differ from recomputed K/V"
 
-            
         #assert (kv_cache == None and layer_id == None) or (kv_cache is not None and layer_id is not None)
         use_kv_cache = kv_cache is not None and layer_id in kv_cache
         prefill = kv_cache is not None and layer_id not in kv_cache
@@ -88,44 +88,44 @@ class CausalSelfAttention(nn.Module):
         Vh = V.view(B, T, H, Dv).transpose(1,2) # B H T Dv
         
         if prefill:
-            K_cache = Kh
-            V_cache = Vh
-            kv_cache[layer_id] = (Kh, Vh)
-            # print(kv_cache[layer_id][0].shape)
-        
-        #"""
-        if use_kv_cache:
-            # print(f"{Qh.shape=},{Kh.shape=},{K_cache.shape=}")
-            Kh = torch.cat([K_cache, Kh], dim=2)
-            # print(f"{Kh.shape=}")
-        
-        scores = Qh @ Kh.transpose(2,3) 
-        # print(f"{scores.shape=}")
-        scaled_scores = scores / Dk ** 0.5
-        mask = ~self.get_buffer("mask")[P:P+T, :P+T]
-        # print(f"{mask.shape=}")
-        masked_scores = torch.masked_fill(scaled_scores, mask, value=float("-inf"))
-        
-        weights = torch.softmax(masked_scores, dim=3)
-        self.last_weights = weights
-        attention_weights = self.attn_dropout(weights)
-        
-        if use_kv_cache:
-            # print(f"{attention_weights.shape=},{Vh.shape=},{V_cache.shape=}")
-            Vh = torch.cat([V_cache, Vh], dim=2)
-            # print(f"{Vh.shape=}")
-            kv_cache[layer_id] = (Kh, Vh)
-            
-        pre_out = attention_weights @ Vh
-        # print(pre_out.shape)
+            kv_cache[layer_id] = (Kh, Vh)  # only the dict entry outlives this call
 
-        """
-        pre_out = nn.functional.scaled_dot_product_attention(
-            Qh, Kh, Vh,
-            is_causal=True,
-            dropout_p=self.dropout if self.training else 0.0
-        )
-        """
+        if use_kv_cache:
+            Kh = torch.cat([K_cache, Kh], dim=2)
+            Vh = torch.cat([V_cache, Vh], dim=2)
+            kv_cache[layer_id] = (Kh, Vh)
+
+        if self.use_sdpa:
+
+            is_causal, attn_mask = False, None
+            if P == 0:      # prefill & training
+                is_causal = True
+            elif T == 1:    # decode
+                pass
+            else:           # chunk after a prefix: needs the bottom-right offset mask
+                attn_mask = self.get_buffer("mask")[P:P+T, :P+T]
+                
+            self.last_weights = None  # SDPA never builds the weights; don't keep stale ones
+            
+            pre_out = nn.functional.scaled_dot_product_attention(
+                Qh, Kh, Vh,
+                is_causal=is_causal,
+                attn_mask = attn_mask,
+                dropout_p=self.dropout if self.training else 0.0
+            )
+            
+        else:
+            # manual path (from the old forward1): keeps the weights inspectable
+            scores = Qh @ Kh.transpose(2,3) 
+            scaled_scores = scores / Dk ** 0.5
+            mask = ~self.get_buffer("mask")[P:P+T, :P+T]
+            masked_scores = torch.masked_fill(scaled_scores, mask, value=float("-inf"))
+            
+            weights = torch.softmax(masked_scores, dim=3)
+            self.last_weights = weights
+            attention_weights = self.attn_dropout(weights)
+            pre_out = attention_weights @ Vh
+        
         concat = pre_out.transpose(1,2).contiguous().view(B, T, C)
         self.last_y = concat
         y = self.c_proj(concat)
@@ -165,7 +165,7 @@ class RepeatedAttentionBlock(nn.Module):
         for idx,ab in enumerate(self.attn_blocks):
             out = ab(out, kv_cache=kv_cache, layer_id=idx)
         return out
-    
+
 class LastLinear(nn.Module):
     def __init__(self, config) -> None:
         super().__init__()
