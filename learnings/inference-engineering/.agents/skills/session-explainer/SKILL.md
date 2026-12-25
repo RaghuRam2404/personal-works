@@ -26,6 +26,7 @@ If the user names no file, use the one open in the IDE. Rewrite only the file(s)
 - Every step, code block, shape ledger, formula, file path, function signature, config value, test, link and number. You may reword the text around a step, split it, or add a reason after it. Don't drop it, merge it away, or change what it asks for.
 - The tables "What you should have working at the end", "What carries over and what is new", Deliverable, Exit criteria (checkboxes) and Bridge. Fix wording only.
 - The Part numbering and order. Other sessions refer to "Part 3", "Part 7", and so on.
+- If the session has no Parts (for example, a numbered list of steps under "Steps:"), group the steps into Parts numbered from 1, in their original order. Keep each step's wording and its original number, so references to "step 6" still work.
 
 ## What to add
 
@@ -54,9 +55,19 @@ Also add a short **Why:** to "Before coding: predict" (writing guesses down firs
 
 ### 3. Two sittings, with minutes and a type for every Part
 
-Every session takes **4–6 hours (240–360 min) across exactly 2 sittings**. Show this in three places:
+Every session must be something the user can finish in **3–5 hours (180–300 min) across exactly 2 sittings**. That total includes reading the session file itself.
 
-- **Session heading:** put the total in brackets, for example `## Session 6 — Cache inside attention (5 hours, two sittings)`. This is the one change allowed to the heading.
+If the original asks for more than 300 minutes of work:
+
+1. Keep in the two sittings everything the Deliverable, Exit criteria and later sessions depend on.
+2. Mark the rest as optional, starting with extra experiments, extra reading and polish. Keep it in the file with its number and full text, end its heading with `(optional, outside the two sittings, N min)`, and say in its Why what the user misses by skipping it. Leave its minutes out of the totals.
+3. If the required work alone is still over 300 minutes, don't shrink the estimates to fit. Write the honest numbers and tell the user in your final message, with a suggested place to split the session.
+
+Unattended time (training runs, downloads) doesn't count. State it separately.
+
+Show the two sittings in three places:
+
+- **Session heading:** put the total in brackets, for example `## Session 6 — Cache inside attention (3 h 40 min, two sittings)`. This is the one change allowed to the heading.
 - **Sitting heading:** split the Parts into two sittings at a natural break (usually understand → build/prove). Don't split one Part across sittings. Label each sitting by purpose and give its total minutes: `#### Sitting 1 (Parts 1–4): understand before you build (130 min)`.
 - **Part heading:** end each Part heading with its minutes and its type: `### Part 4 — Implement the cached forward (55 min, Coding)`. The type is one of **Deep thinking**, **Coding**, **Testing** or **Reading**. If a Part mixes types, split its minutes: `(40 min: Coding 30, Testing 10)`.
 
@@ -71,13 +82,13 @@ Replace the "Time plan" table near the top with one in this shape:
 | **2** | | **Sitting 2 total** | | **…** |
 | | | **Session total** | | **…** |
 
-Use single numbers, not ranges, so the totals add up. Part minutes must sum to their sitting's total, and the two sittings must sum to the session total. Estimate each Part from the work its steps actually ask for. If the honest total falls outside 240–360 min, don't add or cut steps to make it fit (see Accuracy rules): give the honest numbers and tell the user in your final message.
+Use single numbers, not ranges, so the totals add up. Part minutes must sum to their sitting's total, and the two sittings must sum to the session total. Estimate each Part from the work its steps actually ask for. If the honest total is under 180 min, don't add work to fill it: give the honest number and tell the user.
 
 ## Accuracy rules
 
 - Every reason must come from the curriculum files or from the maths of the step itself. Don't invent facts about later sessions. If you say "Session 8 tests this", check the Month overview or that session's file first.
 - Check every number you add (token counts, shapes, sums) by working it out.
-- Don't make the steps easier or harder, and don't add new required work. Optional context ("you'll meet this in real engines") is fine if it's true and short.
+- Don't make the steps easier or harder, and don't add new required work. Marking a step optional to fit the time limit (section 3) is the one exception. Optional context ("you'll meet this in real engines") is fine if it's true and short.
 - If a step looks wrong or contradicts another session, keep it as written and tell the user in your final message. Don't silently "fix" the curriculum.
 
 ## Style
@@ -116,5 +127,5 @@ A finished full example is `Curriculum/Monthly Curriculum/Month 5/Month5CurrSess
 1. Read the target file in full, then the previous session's Bridge and last Parts, the next session, and the Month overview's entry for this session.
 2. Make a list of every Part and, for each one, write in one line what it achieves, what breaks without it, its minutes and its type. If you can't say what breaks, read the later sessions until you can. Then split the Parts into two sittings.
 3. Rewrite the whole file in place following the sections above.
-4. Check the rewrite against the original: every code block, path, number, test and checkbox is still there and unchanged in meaning. Add up the minutes: Parts → sittings → session, and the session lands in 240–360.
-5. Report back briefly: which file you rewrote, the two sitting totals and the session total, two or three examples of the new "Why" reasons, and anything in the original that looked wrong or inconsistent (including a session that can't honestly fit 4–6 hours).
+4. Check the rewrite against the original: every code block, path, number, test and checkbox is still there and unchanged in meaning. Add up the minutes: Parts → sittings → session, and the session lands in 180–300, not counting optional work.
+5. Report back briefly: which file you rewrote, the two sitting totals and the session total, two or three examples of the new "Why" reasons, and anything in the original that looked wrong or inconsistent (including a session that can't honestly fit 3–5 hours). List anything you marked optional.
