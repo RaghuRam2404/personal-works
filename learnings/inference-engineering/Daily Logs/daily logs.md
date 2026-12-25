@@ -555,4 +555,12 @@ Timespent: 2-3 hours across the day
 
 Except last part session 9 is done. Tomorrow morning need to finish session 9 and start session 10. 
 
-## 2026-12-20
+## 2026-12-20 to 23
+
+Didn't work much. Shortened the [Month5CurrSession10.md](../Curriculum/Monthly%20Curriculum/Month%205/Month5CurrSession10.md) to [Month5CurrSession10.min.md](../Curriculum/Monthly%20Curriculum/Month%205/Month5CurrSession10.min.md).
+
+## 2026-12-24
+
+Timespent: 2 hours
+
+Finished till idea 4, 5, 6. Tomorrow need to start session 11.
