@@ -15,7 +15,7 @@ def load_artifacts(artifacts_dir: Path, device: str) -> tuple[BasicBPETokenizer,
     tokenizer.load(str(tokenizer_path))
     
     model_path = artifacts_dir/model_path
-    chkpt = load_checkpoint(str(model_path), device)
+    chkpt = load_checkpoint(str(model_path), device, expected_fingerprint=tokenizer.fingerprint())
     
     config = config_from_checkpoint(chkpt, device)
     

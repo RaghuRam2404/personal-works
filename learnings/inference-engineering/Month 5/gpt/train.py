@@ -155,9 +155,9 @@ for epoch in range(1,max_steps+1):
             
             if va < best_val:
                 best_val, best_step = va, epoch
-                save_checkpoint("artifacts/best_checkpoint.pt", model, opt, sched, epoch, config, best_val, val_meta)
+                save_checkpoint("artifacts/best_checkpoint.pt", model, opt, sched, epoch, config, best_val, val_meta, tokenizer.fingerprint())
             
-            save_checkpoint("artifacts/latest_checkpoint.pt", model, opt, sched, epoch, config, best_val, val_meta)
+            save_checkpoint("artifacts/latest_checkpoint.pt", model, opt, sched, epoch, config, best_val, val_meta, tokenizer.fingerprint())
             
             #print(f"Epoch {epoch:5d}/{max_steps:5d} -> train_loss: {tr:.5f}, test_loss: {va:.5f}")
             print(f"Epoch {epoch:5d}/{max_steps:5d} -> train_loss: {tr:.5f}, test_loss: {va:.5f} | best {best_val:.4f}@{best_step}")

@@ -58,6 +58,10 @@ class BasicBPETokenizer:
         out = out.decode('utf-8', errors="replace")
         return out
     
+    def fingerprint(self):
+        merges_str = str(list(self.merges.items()))
+        return hashlib.sha256(merges_str.encode("utf-8")).hexdigest() 
+    
     def save(self, train_text, filename) -> None:
         hash = hashlib.sha256(train_text.encode("utf-8")).hexdigest()
         file_content = {}

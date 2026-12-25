@@ -1,0 +1,239 @@
+{
+  "lecture": "Lecture5.md",
+  "parts": {
+    "1": [
+      { "q": "Why was the old GPT measured again before anything new was built?",
+        "a": "Almost every result in this lecture is a comparison, and a comparison needs a fixed starting point. The recorded numbers later show whether a change that should preserve behaviour really did." },
+      { "q": "The package model scored 1.4422640800476074 on validation, and Run 4.2 had logged 1.444. Why is that a pass?",
+        "a": "The 200 random batches are not the ones Run 4.2 used, so agreement within about 0.02 is the expected result. An exact match is expected only when the same script runs again, as it does in Part 13." },
+      { "q": "Which two numbers in `GPTConfig` change for a new tokenizer with a longer context, and why is that enough?",
+        "a": "`vocab_size` and `block_size`. Every module reads its shape from this one object, so the change reaches all of them." },
+      { "q": "What does `__post_init__` assert, and why does attention need it?",
+        "a": "That `n_embd` is divisible by `n_head`. Each head gets `D = C / H` channels, so the division must leave no remainder." }
+    ],
+    "2": [
+      { "q": "What does Byte Pair Encoding trade for what?",
+        "a": "It makes the sequence shorter and the vocabulary larger. One token is one step of sequence length, so with raw bytes a 1,024-token context holds only 1,024 English characters." },
+      { "q": "`안` takes 3 bytes in UTF-8 and 8 in UTF-32. What are the extra bytes, and why is UTF-8 the better raw material?",
+        "a": "They are a byte-order mark (`255, 254`) and zeros that pad the small code point. UTF-8 keeps plain English at one byte per character with no padding." },
+      { "q": "In `merge_pair`, why does `i` move by 2 after a merge, and why is the result a new list?",
+        "a": "Both members of the pair are consumed, so a token can take part in only one merge. The result goes into a new list because deleting inside the list being walked shifts every later index." },
+      { "q": "`[7, 1, 2, 7, 7, 7, 1]` has two pairs with count 2. Which one does `max(counts, key=counts.get)` return, and how long is the list after merging it?",
+        "a": "`(7, 1)`, because it was seen first and a dictionary keeps insertion order. Its two IDs differ, so the length drops by exactly its count, from 7 to 5." }
+    ],
+    "3": [
+      { "q": "What one step does BPE training repeat?",
+        "a": "Count all neighbouring pairs, take the most frequent one, give it the next free ID, and replace it everywhere. No gradients are involved: `512 - 256 = 256` repeats give the whole table." },
+      { "q": "Why is `new_token = self.vocab_size` always the next free ID?",
+        "a": "`vocab_size` is the current length of `vocab`, and `vocab` grows by one entry per merge. It starts with the 256 single bytes, so the first merge gets ID 256." },
+      { "q": "Every merge joins only two IDs. How can token 479 hold the six bytes of `␣that␣`?",
+        "a": "The next count runs on the merged list, so later merges are built from earlier ones: 479 is made from 273 (`␣th`) and 311. `vocab` stores the joined bytes, so one lookup gives all six." },
+      { "q": "Six of the first twelve merges end in a space, and ID 267 is `:\\n`. What do they say about the training text?",
+        "a": "They are its most frequent pairs: the end of a word plus the space after it, and the end of the line with the speaker's name. Every speech in a play starts with such a line." },
+      { "q": "Why did only 256 merges take 28.448 seconds?",
+        "a": "Each iteration counts every pair again, in a list that starts at about one million IDs. That comes to about 0.11 seconds per merge." }
+    ],
+    "4": [
+      { "q": "In `encode`, what does `self.merges.get(p, float(\"inf\"))` do, and why may the loop stop when the best pair is unknown?",
+        "a": "It uses the merge ID as the rank and puts unknown pairs last. If even the best pair is unknown, then all of them are, so nothing is left to merge." },
+      { "q": "After pass 2 of the `test th` trace the list is `[116, 101, 115, 258, 257]`. Which known pairs are in it, and which one is merged next?",
+        "a": "`es` (280) and `st␣` (310). The lower ID was learned earlier, so `es` becomes 280. Then 280 and 258 form `est␣`, which is 484." },
+      { "q": "Why does `encode` call `get_pair_counts` if it never uses the counts?",
+        "a": "It needs only the set of pairs that are present. The frequencies were settled during training, and now the rank decides." },
+      { "q": "Only `merges` is saved. How does `load` rebuild `vocab`, and why is one pass enough?",
+        "a": "It starts with the 256 single bytes and joins the bytes of each pair in turn. The list keeps training order, so every merge refers only to IDs that are already in the table." },
+      { "q": "`வணக்கம்` is 21 bytes and stays at 21 tokens. Has the tokenizer failed?",
+        "a": "No. The merges were learned from Shakespeare, so none of them applies and nothing is compressed. The word still encodes and decodes correctly, which is the benefit of starting from bytes." }
+    ],
+    "5": [
+      { "q": "Where does the new tokenizer reach the model, and what stays as it was?",
+        "a": "`V` sets the rows of the token embedding and the columns of the output layer. The longer `T` sets the rows of the position embedding and the size of the causal mask. The attention and feed-forward weights depend only on `C`, so their code stays." },
+      { "q": "The new vocabulary adds 114,879 parameters to the small model. Where do they sit?",
+        "a": "In the token embedding (8,320 → 65,536) and in the output layer (8,385 → 66,048). Every other part of the small model keeps its size." },
+      { "q": "Why does tripling `C` account for almost all of the growth to 11,425,280 parameters?",
+        "a": "One block has `12C² + 9C` parameters, so it grows with `C²`: from 197,760 to 1,772,928. The six blocks hold 10,637,568 of the total." },
+      { "q": "What does `last_logits_only` save, and what can it not save?",
+        "a": "The output layer runs on one row and returns `[B, V]` instead of `[B, T, V]`. The blocks still process every position, because the last position attends to all of them." },
+      { "q": "Both splits were encoded once and pickled. Why, and what does `assert max(train_tokens) < tokenizer.vocab_size` confirm when they are loaded?",
+        "a": "Encoding counts all pairs again for every merge, which takes time on a million characters. The assert confirms that every ID has a row in the embedding table." }
+    ],
+    "6": [
+      { "q": "Why are the validation windows fixed and not random?",
+        "a": "The lowest validation loss decides which checkpoint is kept, so two evaluations should differ only because the model changed. The big model is scored on the same 55 windows, 56,320 tokens, every time." },
+      { "q": "Why is the number of windows `(len(val_ids) - 1) // T`, with the `- 1`?",
+        "a": "A window needs `T + 1` IDs, because the targets are the inputs shifted by one. The `- 1` leaves room for the last target." },
+      { "q": "The training loop tests `va < best_val` and `va < best_val - min_delta`. What does each one decide?",
+        "a": "The first decides whether to save the checkpoint. The second decides whether training is still making progress: patience is 3 evaluations without an improvement of at least 0.01." },
+      { "q": "The step-7,750 sample reads better than the step-1,000 one. Why is step 1,000 the checkpoint to keep?",
+        "a": "Its validation loss is 3.11763 against 6.69038. A sample shows what the model can repeat, while the validation loss shows how well it predicts text it was not trained on." },
+      { "q": "Which tensor made SDPA worth using for the big run?",
+        "a": "The attention scores. The manual path builds `[32, 6, 1024, 1024]` in every layer, which is 805 MB in float32, and SDPA returns the same output without keeping that tensor." }
+    ],
+    "7": [
+      { "q": "If `best_checkpoint.pt` and `bpe.json` stop matching, what fails?",
+        "a": "Nothing visible. Every shape still fits, loading succeeds and generation runs. Only the meaning of the IDs is wrong, so a check has to be added on purpose." },
+      { "q": "With two merges swapped in memory, `test th` came back as `test e`. Why did the round trip notice this swap?",
+        "a": "Only `merges` was edited. `encode` now sent `th` to 256, while `vocab` still said that 256 is `e␣`, so the two tables disagreed." },
+      { "q": "What goes into the fingerprint, and why is `training_text_hash` left out?",
+        "a": "The merges and their order, because those decide every ID. `training_text_hash` only describes the file, and changing it changes no ID." },
+      { "q": "What evidence makes it honest to stamp a checkpoint that was saved before `fingerprint()` existed?",
+        "a": "Encoding both splits with `bpe.json` gives exactly the token files the model was trained on, all 511,316 and 56,894 IDs. A stamp claims that this tokenizer produced the training tokens, and that comparison supports the claim." },
+      { "q": "Why do the tests also check that the real pair of files loads?",
+        "a": "It is the control. Without it, a check that always fails would also pass the test that a swapped file is refused." }
+    ],
+    "8": [
+      { "q": "The goal is a faster generator. Why build a slow one so carefully first?",
+        "a": "It plays two roles: the reference for every correctness test, and the baseline for every timing. So it has to be certainly correct." },
+      { "q": "Which two improvements does the uncached generator already contain, and why?",
+        "a": "The output buffer is allocated once, and only the last row goes through the output layer. The cached generator does both too, so the cache is the only difference between them." },
+      { "q": "What do temperatures below 1 and above 1 do, and where is the temperature applied?",
+        "a": "The logits are divided by it before the softmax. Below 1 it sharpens the distribution toward the top token, and above 1 it flattens it." },
+      { "q": "Why does the generator refuse a model in train mode instead of calling `eval()` itself?",
+        "a": "Dropout must be off, but switching the mode would change the caller's model. The function refuses and leaves that step to the caller." },
+      { "q": "How does a test show that an overlong request costs nothing?",
+        "a": "It asks for `P + N = block_size + 1`, which raises, and a hook counts 0 forward calls. The input is validated before any forward pass." }
+    ],
+    "9": [
+      { "q": "Why can adding `x_4` not change `k_1`, `k_2` or `k_3`?",
+        "a": "A projection works row by row: row `j` of `K = X W_k` uses only token `j`'s own `x`. A new row in `X` adds a new row to `K` and leaves the others as they are." },
+      { "q": "Which queries, keys and values does output row `o_3` need?",
+        "a": "One query, its own `q_3`, and all keys and values up to its position: `k_1, k_2, k_3` and `v_1, v_2, v_3`. The causal mask removes everything after it." },
+      { "q": "What shape is the score matrix when token 4 arrives, with stored keys and values and without them?",
+        "a": "`1 × 4` with them, and `4 × 4` when everything is recomputed. Rows 1 to 3 never look at position 4, so only row 4 is new." },
+      { "q": "How was the claim checked on the real attention layer?",
+        "a": "The layer ran on the first 3 tokens and on the first 2. The outputs and the keys of the two shared tokens were the same, so appending a token changed nothing before it." }
+    ],
+    "10": [
+      { "q": "Why is the one-layer argument not enough for layer 2?",
+        "a": "The key of token `j` in layer 2 is made from the output of layer 1 at position `j`, and that output already mixes in other tokens. It must also be shown that none of them is a later token." },
+      { "q": "Which part of a block mixes positions, and in which direction?",
+        "a": "Only attention, and only backward: position `j` attends to positions `≤ j`. The residual addition, LayerNorm and the feed-forward network all work on row `j` alone." },
+      { "q": "Dropout in train mode breaks the cache from layer 2 on. Why does layer 1 survive?",
+        "a": "The embedding has no dropout, so layer 1 gets the same input every time and its keys and values repeat. Later layers get inputs that passed through dropout, so a recomputed value differs from the stored one." },
+      { "q": "BatchNorm breaks the argument in train mode but not in eval mode. What changes?",
+        "a": "In train mode its mean and variance mix all positions, so a new token changes every earlier row. In eval mode it uses fixed running statistics and treats each row on its own." },
+      { "q": "Reuse needs both causality and eval mode. What does each one contribute?",
+        "a": "Causality makes old `K` and `V` independent of the future. Eval mode makes them repeatable, because the same input then always gives the same output." }
+    ],
+    "11": [
+      { "q": "Why does the mask slice start at row `P`?",
+        "a": "New query `i` sits at absolute position `P + i` and may see every key `j ≤ P + i`. Those are rows `P` to `P+T−1` of the full mask, so the slice is `mask[P:P+T, :P+T]`." },
+      { "q": "Why can a test with one new token not catch a missing mask?",
+        "a": "For `T = 1` the correct row is all ones, so code that applies no mask at all gives the same result. Only several new tokens after a prefix have both ones and zeros in the correct mask." },
+      { "q": "What does `if kv_cache:` do on the first cached call, and why is it hard to notice?",
+        "a": "The cache is `{}`, which is falsy, so the call stores nothing. The logits are still right on that call, so only a check on the cache itself reveals it." },
+      { "q": "The big model has `P` tokens stored and decodes one more. What are the shapes of `Kh` after `cat`, and of the scores?",
+        "a": "`Kh` is `[1, 6, P+1, 64]` and the scores are `[1, 6, 1, P+1]`. The keys grow along `dim=2`, the sequence axis, and the one new token brings one query row." },
+      { "q": "Why does the layer assert eval mode when it is given a cache?",
+        "a": "Dropout makes stored `K` and `V` differ from recomputed ones. The assert turns that silent error into an immediate one." }
+    ],
+    "12": [
+      { "q": "With one query and five keys, which mask does `is_causal=True` build, and what does the new token see?",
+        "a": "`[True, False, False, False, False]`, because SDPA aligns the triangle to the upper left. The new token sees only the very first token, and no error is raised." },
+      { "q": "The manual path inverts the mask buffer with `~` and the SDPA path does not. Why?",
+        "a": "In SDPA's boolean mask, `True` means may attend. In `masked_fill`, `True` means fill with −inf, so the same buffer has to be inverted there." },
+      { "q": "Why is the manual path kept behind `use_sdpa=False`?",
+        "a": "It keeps the attention weights open to inspection. SDPA never builds them, so `last_weights` is set to `None` on that path." },
+      { "q": "One cached test uses the call pattern `(3, 2, 4, 1)`. Which branches of the dispatch does it reach?",
+        "a": "All three. The 3 is the prefill with `is_causal=True`, the 2 and the 4 are chunks that need the offset slice, and the 1 is a decode that needs no mask." }
+    ],
+    "13": [
+      { "q": "A cached call has two separate offsets. Where does each one enter, and what is its value?",
+        "a": "One enters the mask slice, and the other enters the position embedding as `start_pos`. Both are `P`, the number of positions already stored, and both must be right." },
+      { "q": "Why is the position offset read from the cache and not kept in a counter?",
+        "a": "A separate counter can drift away from what is stored, and the cache's own length cannot. `cache_length` also asserts that every layer has an entry of the same length." },
+      { "q": "Why is `past_length` read once, before any block runs?",
+        "a": "The first block extends its entry during the call. A length read in the middle of the call gives different answers for different layers." },
+      { "q": "Why does the block call LayerNorm and attention itself, and why is the `nn.Sequential` container still there?",
+        "a": "A `Sequential` passes one positional input along, so it cannot hand `kv_cache` and `layer_id` to attention. The container stays so that every `state_dict` key keeps its name and the trained checkpoint loads with `strict=True`." }
+    ],
+    "14": [
+      { "q": "What does the model receive on the first call of `generate_cached`, and what on every later call?",
+        "a": "First the whole prompt, `[1, P]`: the prefill. After that only the newest token, `[1, 1]`: a decode, because the cache already holds everything before it." },
+      { "q": "After a prefill of 4 tokens, which positions are stored, and where does the token just selected belong?",
+        "a": "Positions 0–3 are stored, and the selected token belongs at position 4. Its own `K` and `V` do not exist until it is fed in on the next call, so selection runs one step ahead of the cache." },
+      { "q": "A generator keeps its cache but feeds the whole prompt again at every step. What goes wrong?",
+        "a": "The prompt enters a second time at new positions, and for `P = 4` the cache grows 4 → 9 → 15. The model continues a different text, so the output is wrong." },
+      { "q": "Why does a prefill tend to be limited by arithmetic, and a decode by memory reads?",
+        "a": "A prefill uses each weight `P` times per load, as matrix × matrix work. A decode loads the same weights to process a single row, and it also reads the whole K/V cache of every layer." },
+      { "q": "The first timing gave 34.91×. Why is that not yet a result for the trained model?",
+        "a": "It is a single number from one configuration: a random model with `C = 256`, in float64, with manual attention and a 256-token prompt. The trained model is measured in Parts 16–18, and its number is different." }
+    ],
+    "15": [
+      { "q": "A model with a broken cache can still write fluent text. What do the tests compare instead?",
+        "a": "Logits, on a fixed sequence of tokens fed to both paths. Text is only the output of the model, and reading it tells you nothing about how it was computed." },
+      { "q": "What do `atol` and `rtol` each cover, and what do they allow in float32?",
+        "a": "`atol` covers logits near 0, and `rtol` scales with the size of the logit. In float32 that allows 1e-05 at logit 0 and 0.00101 at logit ±10." },
+      { "q": "Why do the tests run in float64 first and in float32 afterwards?",
+        "a": "In float64, rounding noise lies far below `1e-8`, so a difference above the tolerance points to a real bug. float32 follows because it is the type that is benchmarked." },
+      { "q": "On the trained checkpoint the prefill difference is exactly 0, while decoding one token at a time differs by up to 2.575e-05. Why?",
+        "a": "With an empty cache, the prefill runs the same operations as the uncached call. One-token steps multiply matrices of other shapes, so the same numbers are added in a different order and the last digits change." },
+      { "q": "When may two correct greedy runs choose different tokens?",
+        "a": "When the top two logits are closer than the rounding noise. The test treats a gap below `1e-6` as a tie, and a different ID with a larger gap is a real failure." }
+    ],
+    "16": [
+      { "q": "Name three ways an unfair setup can decide a benchmark, and the rule that prevents each one.",
+        "a": "A GPU clock that stops before the work is finished: synchronize before both clock reads. First-call costs: one untimed warm-up request. One mode always running second on a warmer machine: alternate the order." },
+      { "q": "How is throughput computed, and which tokens count?",
+        "a": "It is `N / t`. Only the new tokens count, never `N + P`, and the time includes the prefill." },
+      { "q": "Why is every request saved as a raw row before the table is made?",
+        "a": "The table is computed from that file, so it can be checked. The median of 3 is taken at that point, which keeps one disturbed run from setting the result." },
+      { "q": "Which device gained most at `N = 800`, and which one missed the target of 3×?",
+        "a": "The Colab CPU gained most, with 7.16×. CUDA missed the target with 0.93×: the cached generator is slightly slower there at every length." },
+      { "q": "Which three patterns in the table need an explanation?",
+        "a": "The speedup grows with `N` on both CPUs and on MPS. It stays far below the work saved, which is about 402× at `N = 800`. On CUDA the cache is slightly slower." }
+    ],
+    "17": [
+      { "q": "What is a token-forward, and why count it?",
+        "a": "One token position going through the whole model once. It is a count of work that needs no clock, so it shows how much work was removed before asking how much time that saves." },
+      { "q": "With `P = 5` and `N = 50`, how many token-forwards does each generator need?",
+        "a": "Uncached: `N·P + N(N−1)/2 = 250 + 1,225 = 1,475`. Cached: `P + (N−1) = 54`. The ratio is 27.31×, and it grows with `N` because uncached work grows with `N²`." },
+      { "q": "Why is the FLOP ratio (395.22) a little below the token-forward ratio (402.49)?",
+        "a": "The output layer costs the same on both sides. `last_logits_only` makes it one row per call in both modes, 0.315 billion FLOPs in total, and equal work on both sides pulls the ratio down." },
+      { "q": "Where do the 9,588 `cat` operations come from?",
+        "a": "Two `cat` calls, for `K` and `V`, in each of 6 layers, in each of 799 decode steps: `12 × 799 = 9,588`." },
+      { "q": "What does the cache do to the arithmetic, and what to the number of operations?",
+        "a": "It cuts the arithmetic by a factor of 395 and adds about 5 % more operations. Whether that is fast depends on what the hardware is waiting for." }
+    ],
+    "18": [
+      { "q": "What are the two terms of a step's time, and which one can the cache shrink?",
+        "a": "A fixed cost of the call, plus work times the time per unit of work. The cache makes the second term tiny and cannot touch the first." },
+      { "q": "From step 1 to step 799 the uncached input grows 134 times, but the time grows only 7.8 times. Why?",
+        "a": "At the start, most of the step is the fixed cost of the call, so extra tokens hardly show. The time follows the work only once the work outweighs that cost." },
+      { "q": "Why does the cached step time jump at step 82?",
+        "a": "PyTorch splits a copy across threads once it reaches about 32,768 elements, and at step 82 the stored `K` of one layer holds `86 × 6 × 64 = 33,024`. One `cat` then takes about 30 µs instead of about 3 µs, and a step makes 12 of them." },
+      { "q": "On CUDA the uncached time per token is 3.166 ms at `N = 50` and 3.186 ms at `N = 800`. What does that flat line show?",
+        "a": "The time does not follow the arithmetic. The GPU finishes each small kernel almost at once and waits for the CPU to launch the next one: about 90 launches per call, at around 35 µs each." },
+      { "q": "What helps a GPU that is overhead-bound?",
+        "a": "Fewer launches, with `torch.compile` or CUDA Graphs, or more work per launch: a bigger model, a longer context or a larger batch. The time is in the launches, so removing arithmetic alone does not help." }
+    ],
+    "19": [
+      { "q": "What does each factor in `2 · L · B · T · C · s` stand for?",
+        "a": "2 for `K` and `V`, `L` layers, batch size `B`, `T` stored positions, `C = H · D` channels, and `s` bytes per element. So the cache grows with the batch size and with the context length." },
+      { "q": "Why is it worth asserting that the formula matches the real tensors to the byte?",
+        "a": "An exact match is a test in itself: an extra copy or a wrong dtype changes the total." },
+      { "q": "Why is `T = 804` after a 5-token prompt and 800 new tokens?",
+        "a": "The last generated token is returned and never fed back, so its `K` and `V` are never stored. That leaves `5 + 800 − 1 = 804` positions." },
+      { "q": "What does `torch.cat` copy at every step, and how does a preallocated buffer avoid it?",
+        "a": "The whole old cache, for `K` and `V` in every layer, because `cat` cannot extend a tensor in place. A preallocated buffer reserves the full context once and writes each new `K` and `V` into the next free slot." },
+      { "q": "For `C = 12,288` and a 64,000-token context the same copying moves 1.208 PB. What does that mean for `cat`?",
+        "a": "At 100 GB/s, with each byte read and written, it takes 6.71 hours. So `cat` is acceptable for this small model and unacceptable at a 64k context." }
+    ],
+    "20": [
+      { "q": "Which of the three models has the lowest validation loss per character, and why is the comparison made per character?",
+        "a": "The character model with 1.4423, then the small BPE model with 1.511 and the big one with 1.591. The losses per token have different units, because a BPE token covers about two characters." },
+      { "q": "Which device is fastest with the cache at `N = 800`, and is it the one with the largest speedup?",
+        "a": "MPS is fastest, with 1186.7 tokens per second and a speedup of 3.65×. The largest speedup, 7.16×, is on the Colab CPU at 272.4 tokens per second, so a speedup says how much a device gained and not how fast it is." },
+      { "q": "For one 800-token request the cache needs 395.22× fewer FLOPs. What does it add?",
+        "a": "About 5 % more PyTorch operations (203,194 against 193,604) and 14.819 MB of K/V memory held at the end." }
+    ],
+    "21": [
+      { "q": "The first stamping function rebuilt the config object and saved it again. Why would the next load fail?",
+        "a": "That writes a `torch.float32` object where the loader expects the string `\"float32\"`. The fix is to load the dictionary, add one key, and save it to a new file." },
+      { "q": "The cached generator came out slower on CUDA. What was checked before that was accepted as a result?",
+        "a": "The IDs were the same, the clock was synchronized, and the time per token was flat. The cause is real: the time there is the CPU launching small kernels, and the cache adds 12 launches per call." },
+      { "q": "34.91× in the first measurement and 6.47× in the benchmark. Which one is wrong?",
+        "a": "Neither. The model, the dtype, the attention path, the prompt (256 against 5 tokens) and the length were all different, so every speedup needs its setup stated next to it." }
+    ]
+  }
+}

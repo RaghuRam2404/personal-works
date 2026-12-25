@@ -1,0 +1,30 @@
+{
+  "name": "lecture-videos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "node tools/registry.mjs && remotion studio --no-open",
+    "voice": "node tools/voice.mjs",
+    "check": "node tools/check.mjs",
+    "render": "node tools/render.mjs",
+    "types": "node tools/registry.mjs && tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/media": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "katex": "0.16.11",
+    "kokoro-js": "1.2.1",
+    "prism-react-renderer": "2.4.1",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/katex": "0.16.7",
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

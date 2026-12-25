@@ -1,0 +1,21 @@
+{
+  "engine": "kokoro",
+  "voice": "af_heart",
+  "speed": 1.0,
+  "gapSeconds": 0.35,
+  "leadSeconds": 0.5,
+  "tailSeconds": 0.7,
+  "pronounce": {
+    "PyTorch": "pie torch",
+    "tanh": "tan h",
+    "NLL": "N L L",
+    "MLP": "M L P",
+    "MLPs": "M L Pees",
+    "logits": "loh-jits",
+    "argmax": "arg max",
+    "softmax": "soft max",
+    "autograd": "auto grad",
+    "FP16": "F P sixteen",
+    "FP32": "F P thirty-two"
+  }
+}
