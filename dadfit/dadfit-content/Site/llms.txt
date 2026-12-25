@@ -1,0 +1,30 @@
+# DadFit
+
+> DadFit is a fitness consultancy for Indian dads with desk jobs, run by Raghu Ram, a NASM Certified Personal Trainer, full-time software engineer and dad. A consultant you keep for years, not a coach you hire for 90 days.
+
+- For: salaried Indian dads, about 30-45, with desk jobs and young kids.
+- Not for: 30-day transformations, six-pack shortcuts or rep-by-rep personal training.
+- First step: a free 15-minute discovery call. If it fits, a paid 45-60 minute consult follows. The price is shared before the person decides.
+- Raghu went from 96 kg in 2019 to about 63 kg (33 kg lost). He trains 3-4 days a week. Individual results vary.
+- DadFit is not medical advice. See a doctor before starting a new diet or workout.
+
+## Main pages
+
+- [Home](https://dadfit.in/): what DadFit is, how it works, Raghu's story and FAQs
+- [Book a free 15-minute call](https://dadfit.in/contact.html)
+- [Free assessment](https://dadfit.in/assessment.html): 15 questions, 3 minutes
+
+## Free resources
+
+- [Resources](https://dadfit.in/resources.html): exercise library, stretches, Indian protein tables, sample meal plans
+- [Workout builder](https://dadfit.in/ai-workout-builder.html)
+- [DadFit video course](https://www.youtube.com/playlist?list=PLPp5lrulpyPcG5hE_8WXX1irRDNqNLF-U): introduction, diet, exercise, life situations
+- [Video course transcript](https://dadfit.in/video_overall_transcript.txt)
+
+## Guides
+
+- [2-day training plan for dads](https://dadfit.in/posts/2-day-dad-protocol.html)
+- [Dumbbell-only home workouts](https://dadfit.in/posts/dumbbell-workouts.html)
+- [Home workouts, 10-30 minutes](https://dadfit.in/posts/home-workouts.html)
+- [Weekly Indian meal plan and groceries](https://dadfit.in/posts/meal-plan-groceries.html)
+- [High-volume, low-calorie foods](https://dadfit.in/posts/high-volume-low-calorie-foods.html)

@@ -1,511 +1,554 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="description" content="Take the free DadFit Assessment - discover exactly what is blocking your fitness progress and get a personalized plan built for your life as a dad.">
-    <meta name="keywords" content="dad fitness, indian dad fitness, fitness assessment, dad workout plan, sustainable fitness">
-    <meta name="author" content="DAD FIT">
-    <meta property="og:title" content="Still Out of Shape Even Though You Keep Trying? - DadFit">
-    <meta property="og:description" content="Take the free 3-minute DadFit Assessment and get a personalized fitness roadmap built for your life as a dad.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://dadfit.in">
-    <meta property="og:image" content="images/Transformation.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DadFit: Fitness Consultant for Indian Dads With Desk Jobs</title>
+    <meta name="description" content="Fitness for Indian dads with desk jobs, built around work, kids and home food. Book a free 15-minute call with Raghu, a NASM certified trainer who lost 33 kg.">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="author" content="Raghu Ram">
     <link rel="canonical" href="https://dadfit.in/">
+    <meta property="og:site_name" content="DadFit">
+    <meta property="og:title" content="DadFit: Fitness Consultant for Indian Dads With Desk Jobs">
+    <meta property="og:description" content="Fitness for Indian dads with desk jobs, built around work, kids and home food. Book a free 15-minute call with Raghu, a NASM certified trainer who lost 33 kg.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://dadfit.in/">
+    <meta property="og:image" content="https://dadfit.in/images/og-dadfit.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#34C363">
-    <meta name="msapplication-navbutton-color" content="#34C363">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="icon" type="image/png" href="Favicon (1).png">
-    <title>DadFit - Free Fitness Assessment for Busy Indian Dads</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preload" as="image" href="images/raghu-after-hero.webp" type="image/webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn-in.pagesense.io/js/dadfitin/c77d1e3929134d1faab48d5f738e4489.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="css/assessment-based-landing.css">
-
-    <!-- Structured Data: FAQPage -->
+    <script async src="https://cdn-in.pagesense.io/js/dadfitin/c77d1e3929134d1faab48d5f738e4489.js"></script>
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
     {
-      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": "https://dadfit.in/#site",
+      "url": "https://dadfit.in/",
+      "name": "DadFit",
+      "inLanguage": "en-IN",
+      "publisher": {
+        "@id": "https://dadfit.in/#org"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://dadfit.in/#org",
+      "name": "DadFit",
+      "url": "https://dadfit.in/",
+      "logo": "https://dadfit.in/images/logo.png",
+      "image": "https://dadfit.in/images/og-dadfit.jpg",
+      "description": "A fitness consultancy for Indian dads with desk jobs.",
+      "founder": {
+        "@id": "https://dadfit.in/#raghu"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "sameAs": [
+        "https://www.youtube.com/playlist?list=PLPp5lrulpyPcG5hE_8WXX1irRDNqNLF-U",
+        "https://www.instagram.com/dadfit.in/"
+      ]
+    },
+    {
+      "@type": "Person",
+      "@id": "https://dadfit.in/#raghu",
+      "name": "Raghu Ram",
+      "jobTitle": "Fitness consultant and software engineer",
+      "description": "NASM Certified Personal Trainer and founder of DadFit. Went from 96 kg in 2019 to about 63 kg while working full-time as a software engineer.",
+      "image": "https://dadfit.in/images/raghu-after.jpg",
+      "url": "https://dadfit.in/#about",
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "NASM Certified Personal Trainer",
+          "url": "https://credentials.nasm.org/profile/raghuram26717/wallet"
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "name": "NASM nutrition certification",
+          "url": "https://credentials.nasm.org/profile/raghuram26717/wallet"
+        }
+      ],
+      "knowsAbout": [
+        "Strength training",
+        "Fat loss",
+        "Nutrition for Indian diets",
+        "Fitness for desk workers",
+        "Fitness for dads"
+      ],
+      "sameAs": [
+        "https://credentials.nasm.org/profile/raghuram26717/wallet"
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://dadfit.in/#discovery-call",
+      "name": "Free 15-minute discovery call",
+      "serviceType": "Fitness consultation",
+      "provider": {
+        "@id": "https://dadfit.in/#org"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "audience": {
+        "@type": "PeopleAudience",
+        "audienceType": "Indian dads with desk jobs",
+        "suggestedGender": "male"
+      },
+      "description": "A free 15-minute call where Raghu Ram gets to know a dad's work, family, food and fitness history, and says honestly whether a consult would help.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "INR",
+        "url": "https://dadfit.in/contact.html"
+      }
+    },
+    {
       "@type": "FAQPage",
+      "@id": "https://dadfit.in/#faqpage",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "What exactly is this assessment?",
+          "name": "What is DadFit?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It's 15 questions that map your actual life — your schedule, sleep, stress, eating habits, and fitness history — to identify the specific blockers keeping you stuck. You get a personalised breakdown at the end. Not generic advice. Your specific blockers, with a roadmap to fix them. Takes 3 minutes."
+            "text": "DadFit is a fitness consultancy for Indian dads with desk jobs, run by Raghu Ram, a NASM Certified Personal Trainer who is also a full-time software engineer and a dad. It teaches the fundamentals of diet, exercise and lifestyle for free, and helps dads apply them to their own life over the years."
           }
         },
         {
           "@type": "Question",
-          "name": "I've tried getting fit before. Why would this be different?",
+          "name": "What happens on the free 15-minute call?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It probably won't be — if you do the same thing. The assessment is designed to find why your past attempts didn't stick. Not your motivation. The actual structural blockers: wrong timing, wrong program type, missing recovery, meal misalignment. Fix those, and the effort you've already put in starts working."
+            "text": "You tell Raghu about your work, your family, what you eat, any pain, and what you have tried before. He tells you honestly whether a consult would help you, or whether the free videos are enough for now. It is a conversation, not a workout plan or a sales script."
           }
         },
         {
           "@type": "Question",
-          "name": "How much time do I actually need each week?",
+          "name": "Is the call really free?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "3–4 sessions, 45–60 minutes each. If that's too much right now, 2 sessions still works. The goal is to find what fits your actual week — not what a fitness magazine says you should do. 5:30 AM before the family wakes up. Lunch break. Post-bedtime. Whatever window exists, we use it."
+            "text": "Yes. The 15-minute discovery call is free and you do not enter any payment details. If a consult fits, that is a paid service. You will know the price before you decide, and you can say no."
           }
         },
         {
           "@type": "Question",
-          "name": "Do I have to follow a strict diet?",
+          "name": "How is DadFit different from a personal trainer or a 90-day program?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "No strict meal plan. No cutting out food your family eats. You'll make small, specific changes that actually compound — without becoming the guy who can't eat at a restaurant or has to cook a separate meal at home."
+            "text": "A trainer watches your reps, and a 90-day program ends after 90 days. Life does not: there is always a new baby, a new job, travel, an injury or a wedding season. DadFit is a consultant you keep for years, not a coach you hire for 90 days. There are no transformation challenges and no fixed packages."
           }
         },
         {
           "@type": "Question",
-          "name": "Is this actually free? What's the catch?",
+          "name": "Who is DadFit for?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The assessment is free. No credit card. No automatic upsell at the end. If you want personalised coaching after seeing your results, that option exists. But you can take the assessment, get your roadmap, and never hear from me again. It was built because most dad fitness advice is generic. This gives you something specific to act on — right now."
+            "text": "Salaried Indian dads, roughly 30 to 45, with desk jobs and young kids, who are short on time and sleep and have restarted more than once. It is not for someone who wants a 30-day transformation, a six-pack shortcut, or a trainer to count every rep."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many days a week do I need to work out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Two to four days a week can work, depending on your schedule. Raghu cut down from 5-6 gym days to 3-4 after he got married, and got better results. A plan you can keep up for years beats a perfect plan you drop in a month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I have to give up rice, roti and home food?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Indian home food can stay. It is usually high in carbs and fat and low in protein, so the work is in the balance and the portions. DadFit recommends 1.5 to 1.75 g of protein per kg of body weight a day, which is about 100-115 g for a 65 kg man."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How soon will I see results?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the person, so DadFit does not promise a number or a date. Raghu lost about 15-16 kg in his first year and 33 kg in total. That is his own experience. Individual results vary."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "I have back pain, knee pain or a medical condition. Can I still book?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, and please mention it when you book. Raghu is a certified trainer, not a doctor or a dietitian, so he does not diagnose or prescribe. See your doctor before starting a new diet or workout."
           }
         }
       ]
     }
+  ]
+}
     </script>
 </head>
 <body>
-
     <nav class="lp-nav" id="lp-nav" aria-label="Main navigation">
-        <!-- Desktop + Tablet bar -->
         <div class="lp-nav-inner">
-            <a href="index.html" class="lp-nav-brand" aria-label="DadFit Home">
-                <img src="images/logo.svg" alt="DAD FIT" height="16">
+            <a href="index.html" class="lp-nav-brand" aria-label="DadFit home">
+                <img src="images/logo.svg" alt="DadFit" height="16">
             </a>
-            <!-- Desktop nav links -->
-            <ul class="lp-nav-links" role="list">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#value">Assessment</a></li>
-                <li><a href="#about">My Story</a></li>
+            <ul class="lp-nav-links">
+                <li><a href="#how">How it works</a></li>
+                <li><a href="#about">My story</a></li>
                 <li><a href="#faq">FAQ</a></li>
-                <li><a href="resources.html">Resources</a></li>
+                <li><a href="resources.html">Free resources</a></li>
                 <li><a href="posts.html">Posts</a></li>
-                <li><a href="coffee.html">Coffee</a></li>
             </ul>
-            <!-- Desktop CTA (hidden on tablet/mobile) -->
-            <a href="assessment.html" class="lp-nav-cta lp-nav-desktop-cta">Start Assessment &#8594;</a>
-            <!-- Hamburger toggler (shown on tablet/mobile) -->
-            <button class="lp-nav-toggler" id="lp-toggler" aria-label="Toggle navigation" aria-expanded="false">
+            <a href="#book" class="lp-nav-cta js-book">Book a free call</a>
+            <button class="lp-nav-toggler" id="lp-toggler" aria-label="Toggle navigation" aria-expanded="false" aria-controls="lp-drawer">
                 <span></span><span></span><span></span>
             </button>
         </div>
-        <!-- Mobile drawer -->
         <div class="lp-nav-drawer" id="lp-drawer">
-            <a href="#home">Home</a>
-            <a href="#value">Assessment</a>
-            <a href="#about">My Story</a>
+            <a href="#how">How it works</a>
+            <a href="#about">My story</a>
             <a href="#faq">FAQ</a>
-            <a href="resources.html">Resources</a>
+            <a href="resources.html">Free resources</a>
             <a href="posts.html">Posts</a>
-            <a href="coffee.html">Coffee</a>
-            <a href="assessment.html" class="lp-nav-cta">Start My Free Assessment &#8594;</a>
         </div>
     </nav>
 
-    <!-- SECTION 1 + 2: HERO (Hook + Subheading) -->
+<main>
+    <!-- HERO -->
     <section class="lp-hero" id="home" aria-labelledby="hero-heading">
         <div class="lp-hero-row">
-
-            <!-- PHOTOS WRAPPER: display:contents on desktop (children join flex), flex-row on mobile -->
             <div class="lp-hero-persons">
-
-            <!-- LEFT: Before photo — Thailand, 2019 (relatable, heavier) -->
-            <div class="lp-hero-person lp-hero-person--left">
-                <picture>
-                    <source srcset="images/raghu-before-compressed.webp" type="image/webp">
-                    <img src="images/raghu-before.jpg"
-                         alt="Raghu at Erawan waterfalls, Thailand 2019 — before his fitness transformation"
-                         loading="eager">
-                </picture>
-                <div class="lp-hero-person-cap">2019 &middot; Before</div>
+                <div class="lp-hero-person lp-hero-person--left">
+                    <img src="images/raghu-before-hero.webp" width="600" height="945"
+                         alt="Raghu Ram at 96 kg at Erawan Waterfalls, Thailand, in 2019">
+                    <div class="lp-hero-person-cap">2019, 96 kg</div>
+                </div>
+                <div class="lp-hero-person lp-hero-person--right">
+                    <img src="images/raghu-after-hero.webp" width="600" height="950" fetchpriority="high"
+                         alt="Raghu Ram in 2025, at about 63 kg, holding a small child">
+                    <div class="lp-hero-person-cap">2025, about 63 kg</div>
+                </div>
             </div>
-
-            <!-- RIGHT: After photo — gym flex, 2025 (aspirational, fit) -->
-            <div class="lp-hero-person lp-hero-person--right">
-                <picture>
-                    <source srcset="images/raghu-after-compressed.webp" type="image/webp">
-                    <img src="images/raghu-after.jpg"
-                         alt="Raghu at the gym, 2025 — fit and strong after his transformation"
-                         loading="eager">
-                </picture>
-                <div class="lp-hero-person-cap">2025 &middot; After</div>
-            </div>
-
-            </div><!-- /.lp-hero-persons -->
-
-            <!-- CENTER: Hook text + CTA -->
             <div class="lp-hero-inner">
-                <h1 class="lp-hook" id="hero-heading">
-                    Still Out of Shape<br>
-                    <em>Even Though You Keep Trying?</em>
-                </h1>
+                <p class="lp-eyebrow">For Indian dads with desk jobs</p>
+                <h1 class="lp-hook" id="hero-heading">Get fit around your job and your kids. <em>Stay fit for decades.</em></h1>
                 <p class="lp-subheading">
-                    A dad who went from 96kg to 62kg will show you exactly what&#39;s blocking your progress.
+                    I am Raghu, a software engineer and a dad. I went from 96 kg to 63 kg, and I train 3-4 days a week.
+                    Tell me what your life looks like, and I will tell you honestly if I can help.
                 </p>
                 <div class="lp-cta-group">
-                    <a href="assessment.html" class="lp-cta-btn">FIND OUT WHY</a>
+                    <a href="#book" class="lp-cta-btn js-book">Book my free call</a>
                     <div class="lp-microcopy">
-                        <span>3 minutes</span>
-                        <span>100% free</span>
-                        <span>Your specific blockers</span>
+                        <span>15 minutes</span>
+                        <span>Free</span>
+                        <span>Talk to Raghu himself</span>
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
     <!-- PROOF STRIP -->
-    <div class="lp-proof" aria-label="Key results">
+    <div class="lp-proof">
         <div class="container">
             <div class="lp-proof-grid">
-                <div class="lp-proof-item">
-                    <div class="lp-proof-num">96&#8594;62</div>
-                    <div class="lp-proof-lbl">kg transformation</div>
-                </div>
-                <div class="lp-proof-item">
-                    <div class="lp-proof-num">6 yrs</div>
-                    <div class="lp-proof-lbl">results sustained</div>
-                </div>
-                <div class="lp-proof-item">
-                    <div class="lp-proof-num">3&#8211;4x</div>
-                    <div class="lp-proof-lbl">workouts/week as a dad</div>
-                </div>
-                <div class="lp-proof-item">
-                    <div class="lp-proof-num">NASM</div>
-                    <div class="lp-proof-lbl">certified personal trainer</div>
-                </div>
+                <div class="lp-proof-item"><div class="lp-proof-num">33 kg</div><div class="lp-proof-lbl">lost, 96 to 63 kg</div></div>
+                <div class="lp-proof-item"><div class="lp-proof-num">12-15%</div><div class="lp-proof-lbl">body fat</div></div>
+                <div class="lp-proof-item"><div class="lp-proof-num">3-4 days</div><div class="lp-proof-lbl">training a week</div></div>
+                <div class="lp-proof-item"><div class="lp-proof-num">NASM</div><div class="lp-proof-lbl">certified trainer</div></div>
             </div>
+            <p class="lp-proof-note">Raghu's own results. Individual results vary.</p>
         </div>
     </div>
 
-    <!-- SECTION 3: VALUE PROPOSITION (3 Pillars) -->
+    <!-- BOOK A CALL -->
+    <section class="lp-book" id="book" aria-labelledby="book-heading">
+        <div class="container">
+            <div class="lp-book-grid">
+                <div>
+                    <h2 class="lp-section-heading lp-left" id="book-heading">What happens on the call</h2>
+                    <ul class="lp-list">
+                        <li><strong>You talk first.</strong> Your work, your kids, your food, any pain, what you have tried.</li>
+                        <li><strong>You get an honest answer.</strong> Whether a consult would help, or the free videos are enough for now.</li>
+                        <li><strong>No pressure.</strong> If a consult fits, you will know the price before you decide.</li>
+                    </ul>
+                    <p class="lp-aside">Not ready to talk? <a href="assessment.html">Take the free 3-minute assessment</a> first.</p>
+                </div>
+                <form id="callForm" class="cf" action="https://crm.zoho.in/crm/WebToLeadForm" name="WebToLeads1166383000000602627" method="POST" accept-charset="UTF-8" novalidate>
+                    <!-- Zoho CRM hidden fields. Do not remove. -->
+                    <input type="hidden" name="xnQsjsdp" value="47e327ca27bd4b2696f7cc5461feddc122f8658e69fda44d4acae7d079df70dc">
+                    <input type="hidden" name="zc_gad" id="zc_gad" value="">
+                    <input type="hidden" name="xmIwtLD" value="a0283f886a15199e4fc0f64570d74e5a003798d66b2e308fc21dbd8d0bd9fd5b690af8b35dddbf2248ca1f6ad2a752ed">
+                    <input type="hidden" name="actionType" value="TGVhZHM=">
+                    <input type="hidden" name="returnURL" value="https://dadfit.in/contact_success">
+                    <input type="text" style="display:none" name="aG9uZXlwb3Q" value="" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    <input type="hidden" name="Lead Source" value="WebForm-DFSite">
+                    <!-- Filled in by js/book-call.js -->
+                    <input type="hidden" name="Company" value="Not asked (call form)">
+                    <input type="hidden" name="LEADCF4" id="cf-source" value="Others">
+                    <input type="hidden" name="LEADCF1" id="cf-message" value="">
+
+                    <p class="cf-title">Book your free 15-minute call</p>
+                    <p class="cf-sub">Takes under a minute. No payment details.</p>
+
+                    <div class="cf-field">
+                        <label for="cf-name">Your name</label>
+                        <input type="text" id="cf-name" name="Last Name" maxlength="80" autocomplete="name" required aria-describedby="cf-name-err">
+                        <p class="cf-err" id="cf-name-err">Please enter your name.</p>
+                    </div>
+                    <div class="cf-field">
+                        <label for="cf-phone">WhatsApp number</label>
+                        <input type="tel" id="cf-phone" name="Mobile" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="98765 43210" required aria-describedby="cf-phone-err">
+                        <p class="cf-err" id="cf-phone-err">Please enter a 10-digit mobile number, or include your country code with a +.</p>
+                    </div>
+                    <div class="cf-field">
+                        <label for="cf-email">Email</label>
+                        <input type="email" id="cf-email" name="Email" maxlength="100" autocomplete="email" placeholder="you@example.com" required aria-describedby="cf-email-err">
+                        <p class="cf-err" id="cf-email-err">Please enter a valid email address.</p>
+                    </div>
+                    <div class="cf-row">
+                        <div class="cf-field">
+                            <label for="cf-goal">What do you want help with?</label>
+                            <select id="cf-goal" name="LEADCF2" required aria-describedby="cf-goal-err">
+                                <option value="-None-" selected>Choose one</option>
+                                <option value="Lose fat and feel confident">Losing fat</option>
+                                <option value="Build strength and muscle">Getting stronger</option>
+                                <option value="Improve overall health and energy">Health and energy</option>
+                                <option value="Maintain fitness during busy seasons">Staying consistent</option>
+                                <option value="Get fit but unsure where to start">Not sure where to start</option>
+                                <option value="Other">Something else</option>
+                            </select>
+                            <p class="cf-err" id="cf-goal-err">Please choose one.</p>
+                        </div>
+                        <div class="cf-field">
+                            <label for="cf-time">Best time to call</label>
+                            <select id="cf-time" required aria-describedby="cf-time-err">
+                                <option value="-None-" selected>Choose one</option>
+                                <option>Weekday morning</option>
+                                <option>Weekday evening</option>
+                                <option>Weekend morning</option>
+                                <option>Weekend evening</option>
+                                <option>Any time works</option>
+                            </select>
+                            <p class="cf-err" id="cf-time-err">Please choose one.</p>
+                        </div>
+                    </div>
+                    <div class="cf-field">
+                        <label for="cf-note">Anything I should know? <span>(optional)</span></label>
+                        <textarea id="cf-note" rows="2" maxlength="800" placeholder="Kids' ages, any pain, what you have tried"></textarea>
+                    </div>
+                    <button type="submit" class="lp-cta-btn cf-submit">Book my free call</button>
+                    <p class="cf-note">I will message you on WhatsApp within 48 hours to fix the time. Your details are used only for this. <a href="privacy.html">Privacy</a></p>
+                    <noscript><p class="cf-note">Please turn on JavaScript to send this form.</p></noscript>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHAT DADFIT IS -->
     <section class="lp-value" id="value" aria-labelledby="value-heading">
         <div class="container">
-            <div class="lp-section-tag">Why most dads stay stuck</div>
-            <h2 class="lp-section-heading" id="value-heading">Three things that decide if you get fit &#8212;<br>or keep trying.</h2>
+            <h2 class="lp-section-heading" id="value-heading">A consultant you keep for years, not a coach you hire for 90 days</h2>
             <p class="lp-section-desc">
-                Fix all three and results become almost inevitable. Ignore even one and you&#39;ll keep starting over.
+                DadFit is a fitness consultancy for Indian dads with desk jobs. There is no secret to getting fit.
+                It is a few fundamentals kept up for decades. The hard part is making them work in your life.
             </p>
             <div class="lp-pillars">
                 <div class="lp-pillar">
-                    <picture>
-                        <source srcset="images/pillar1-compressed.webp" type="image/webp">
-                        <img src="images/pillar1.png" class="lp-pillar-icon" alt="Nutrition habits" loading="lazy">
-                    </picture>
-                    <div class="lp-pillar-title">You don&#39;t need a diet.<br>You need habits that survive Friday night.</div>
-                    <p class="lp-pillar-body">
-                        Most dad diets fail at the first family dinner or office lunch.
-                        We find the two or three changes that actually stick &#8212; without cooking separate meals or going hungry.
-                    </p>
+                    <img src="images/pillar1-compressed.webp" class="lp-pillar-icon" alt="" width="96" height="96" loading="lazy">
+                    <h3 class="lp-pillar-title">Diet</h3>
+                    <p class="lp-pillar-body">Dal, roti, rice and family functions stay. You learn to get enough protein and keep calories in check without a separate meal at home.</p>
                 </div>
                 <div class="lp-pillar">
-                    <picture>
-                        <source srcset="images/pillar2-compressed.webp" type="image/webp">
-                        <img src="images/pillar2.png" class="lp-pillar-icon" alt="Training consistency" loading="lazy">
-                    </picture>
-                    <div class="lp-pillar-title">Workouts that survive school runs, deadlines, and 9pm exhaustion.</div>
-                    <p class="lp-pillar-body">
-                        Generic fitness plans are built for people with no schedule.
-                        We build around your actual week &#8212; so missing one session doesn&#39;t unravel everything.
-                    </p>
+                    <img src="images/pillar2-compressed.webp" class="lp-pillar-icon" alt="" width="96" height="96" loading="lazy">
+                    <h3 class="lp-pillar-title">Exercise</h3>
+                    <p class="lp-pillar-body">Strength and cardio in the days you really have. Enough to carry your kids and a 20 kg water can without hurting your back.</p>
                 </div>
                 <div class="lp-pillar">
-                    <picture>
-                        <source srcset="images/pillar3-compressed.webp" type="image/webp">
-                        <img src="images/pillar3.png" class="lp-pillar-icon" alt="Sleep and recovery" loading="lazy">
-                    </picture>
-                    <div class="lp-pillar-title">The real reason most dads quit isn&#39;t motivation. It&#39;s running on empty.</div>
-                    <p class="lp-pillar-body">
-                        Poor sleep and unmanaged stress kill progress before the workout even starts.
-                        Fix recovery first and everything &#8212; energy, fat loss, consistency &#8212; gets dramatically easier.
-                    </p>
+                    <img src="images/pillar3-compressed.webp" class="lp-pillar-icon" alt="" width="96" height="96" loading="lazy">
+                    <h3 class="lp-pillar-title">Lifestyle</h3>
+                    <p class="lp-pillar-body">Sleep, stress, steps and playing with your kids. These decide how much you get out of the other two.</p>
+                </div>
+            </div>
+            <div class="lp-fit">
+                <div>
+                    <h3>DadFit is for you if</h3>
+                    <ul class="lp-list">
+                        <li>You sit at a laptop most of the day, and your back, neck or shoulders tell you so.</li>
+                        <li>Work and small kids leave you short on time and sleep.</li>
+                        <li>You have started and stopped more than once.</li>
+                        <li>You want to be strong and pain-free at 60, not just lighter by summer.</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>It is not for you if</h3>
+                    <ul class="lp-list lp-list--no">
+                        <li>You want a 30-day transformation.</li>
+                        <li>You are looking for a six-pack shortcut.</li>
+                        <li>You want someone to train you rep by rep.</li>
+                    </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 4: CREDIBILITY -->
+    <!-- HOW IT WORKS -->
+    <section class="lp-how" id="how" aria-labelledby="how-heading">
+        <div class="container">
+            <h2 class="lp-section-heading" id="how-heading">How it works</h2>
+            <ol class="lp-steps">
+                <li>
+                    <h3>Free 15-minute call</h3>
+                    <p>We get to know each other. I tell you whether a consult fits. Not everyone needs one.</p>
+                </li>
+                <li>
+                    <h3>Learn the basics, free</h3>
+                    <p>If we go ahead, you watch four videos and fill in a detailed questionnaire, so our time is not spent on theory.</p>
+                </li>
+                <li>
+                    <h3>Your consult</h3>
+                    <p>A paid 45-60 minute call where we apply the fundamentals to your schedule, your food, your body and your family.</p>
+                </li>
+            </ol>
+            <div class="lp-cta-group">
+                <a href="#book" class="lp-cta-btn js-book">Book my free call</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORY -->
     <section class="lp-cred" id="about" aria-labelledby="cred-heading">
         <div class="container">
             <div class="lp-cred-grid">
-                <!-- Name block: shown above image on mobile/iPad, hidden on desktop -->
-                <div class="lp-cred-img-header">
-                    <div class="lp-cred-badge">&#10003; NASM Certified Personal Trainer</div>
-                    <div class="lp-cred-name" id="cred-heading">Raghu Ram</div>
-                    <div class="lp-cred-role">Creator of DadFit &#183; Software Engineer &#183; Dad</div>
-                </div>
-                <div class="lp-cred-img">
-                    <picture>
-                        <source srcset="images/Transformation-compressed.webp" type="image/webp">
-                        <img src="images/Transformation.png"
-                             alt="Raghu Ram before (96 kg, 2019) and after (62 kg, 2025)"
-                             loading="lazy">
-                    </picture>
-                    <div class="lp-cred-img-cap">2019 &#8594; 2025 &#183; From 96 kg to 62&#8211;65 kg &#8212; maintained as a working dad</div>
+                <div class="lp-story-pics">
+                    <figure>
+                        <img src="images/raghu-story-2019.webp" width="575" height="960" loading="lazy" alt="Raghu Ram in Thailand in 2019, at 96 kg">
+                        <figcaption>2019, 96 kg</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="images/raghu-story-2025.webp" width="575" height="960" loading="lazy" alt="Raghu Ram in 2025, at about 63 kg">
+                        <figcaption>2025, about 63 kg</figcaption>
+                    </figure>
                 </div>
                 <div class="lp-cred-content">
-                    <div class="lp-cred-badge lp-cred-desktop-only">&#10003; NASM Certified Personal Trainer</div>
-                    <div class="lp-cred-name lp-cred-desktop-only" id="cred-heading-desktop">Raghu Ram</div>
-                    <div class="lp-cred-role lp-cred-desktop-only">Creator of DadFit &#183; Software Engineer &#183; Dad</div>
-                    <p class="lp-cred-bio">
-                        I was a <strong>software engineer at 96 kg</strong> who got winded on a hiking trail
-                        while older tourists breezed past me. No personal trainer. No shortcuts.
-                        Just figuring out what actually works when you have a full-time job, a family,
-                        and eventually a toddler at home.<br><br>
-                        I went from <strong>96 kg to 62 kg</strong>, earned my
-                        <strong><a href="https://credentials.nasm.org/profile/raghuram26717/wallet" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">NASM Personal Training &amp; Nutrition certifications</a></strong>,
-                        and now work out 3&#8211;4 days a week &#8212; fitting fitness around dad life, not the other way around.
-                    </p>
-                    <div class="lp-cred-numbers">
-                        <div class="lp-cred-num">
-                            <div class="lp-cred-num-val">&#8722;34 kg</div>
-                            <div class="lp-cred-num-lbl">weight lost</div>
-                        </div>
-                        <div class="lp-cred-num">
-                            <div class="lp-cred-num-val">12&#8211;15%</div>
-                            <div class="lp-cred-num-lbl">body fat</div>
-                        </div>
-                        <div class="lp-cred-num">
-                            <div class="lp-cred-num-val">6 yrs</div>
-                            <div class="lp-cred-num-lbl">maintained</div>
-                        </div>
+                    <h2 class="lp-cred-name" id="cred-heading">I was the one out of breath</h2>
+                    <p class="lp-cred-role">Raghu Ram, software engineer, dad, NASM Certified Personal Trainer</p>
+                    <div class="lp-cred-bio">
+                        <p>In early 2019 I weighed <strong>96 kg</strong>. On a hike at Erawan Waterfalls in Thailand, I had to stop for breath while older people walked past me. That day I decided to get fit for life, not just lose weight.</p>
+                        <p>I joined a gym in late 2019 and lost about 15-16 kg in the first year. Then I got married, and cut down from 5-6 gym days a week to 3-4. I got better results. When our baby came in late 2022, I trained around his sleep, sometimes at 5:30 in the morning.</p>
+                        <p>Today I am at about <strong>63 kg</strong>, and I still have a full-time desk job. I finished my <a href="https://credentials.nasm.org/profile/raghuram26717/wallet" target="_blank" rel="noopener">NASM personal training and nutrition certifications</a> by the end of 2024.</p>
                     </div>
-                    <div class="lp-insight-box">
-                        <p>
-                            <strong>78% of working dads</strong> say &#8220;no time&#8221; is their #1 reason for skipping fitness &#8212;
-                            yet the real barrier is having no system that fits their actual life.
-                            This assessment finds <em>your</em> specific blockers.
-                        </p>
-                    </div>
+                    <a href="#book" class="lp-cta-btn js-book">Talk to me, free</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- VIDEO -->
-    <section class="lp-video" aria-labelledby="video-heading">
+    <!-- FREE RESOURCES -->
+    <section class="lp-free" aria-labelledby="free-heading">
         <div class="container">
-            <div class="lp-section-tag">See what DadFit is about</div>
-            <h2 class="lp-section-heading" id="video-heading">
-                What a personal transformation<br>actually looks like for a dad
-            </h2>
-            <div class="lp-video-wrap">
-                <iframe
-                    src="https://www.youtube.com/embed/eFEGr6Jsahs?modestbranding=1&rel=0&playsinline=1"
-                    title="DadFit — Brand Animation"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowfullscreen
-                    loading="lazy">
-                </iframe>
+            <h2 class="lp-section-heading" id="free-heading">Learn it yourself, free</h2>
+            <p class="lp-section-desc">Everything DadFit teaches is open. Start with any of these.</p>
+            <div class="lp-free-grid">
+                <a href="https://www.youtube.com/playlist?list=PLPp5lrulpyPcG5hE_8WXX1irRDNqNLF-U" target="_blank" rel="noopener"><strong>The 4-video course</strong><span>Introduction, diet, exercise and life situations, on YouTube.</span></a>
+                <a href="assessment.html"><strong>DadFit assessment</strong><span>15 questions, 3 minutes. See which habits to work on first.</span></a>
+                <a href="ai-workout-builder.html"><strong>Workout builder</strong><span>Get a plan for the days and equipment you have.</span></a>
+                <a href="resources.html"><strong>Protein tables and meal plans</strong><span>Indian veg and non-veg foods, plus an exercise library.</span></a>
             </div>
         </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- FAQ: keep the text the same as the FAQPage data in the head -->
     <section class="lp-faq" id="faq" aria-labelledby="faq-heading">
         <div class="container">
-            <div class="row justify-content-center">
-                <div class="col-lg-8">
-                    <div class="lp-section-tag">Common questions</div>
-                    <h2 class="lp-section-heading" id="faq-heading" style="margin-bottom:2rem">FAQs</h2>
-                    <div class="accordion" id="lpFaqAccordion">
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#lpFaq1"
-                                        aria-expanded="false" aria-controls="lpFaq1">
-                                    What exactly is this assessment?
-                                </button>
-                            </h3>
-                            <div id="lpFaq1" class="accordion-collapse collapse" data-bs-parent="#lpFaqAccordion">
-                                <div class="accordion-body">
-                                    It&#39;s 15 questions that map your actual life &#8212; your schedule, sleep,
-                                    stress, eating habits, and fitness history &#8212; to identify the specific
-                                    blockers keeping you stuck.<br><br>
-                                    You get a personalised breakdown at the end. Not generic advice.
-                                    Your specific blockers, with a roadmap to fix them.
-                                    Takes 3 minutes.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#lpFaq2"
-                                        aria-expanded="false" aria-controls="lpFaq2">
-                                    I&#39;ve tried getting fit before. Why would this be different?
-                                </button>
-                            </h3>
-                            <div id="lpFaq2" class="accordion-collapse collapse" data-bs-parent="#lpFaqAccordion">
-                                <div class="accordion-body">
-                                    It probably won&#39;t be &#8212; if you do the same thing.<br><br>
-                                    The assessment is designed to find why your past attempts didn&#39;t stick.
-                                    Not your motivation. The actual structural blockers: wrong timing,
-                                    wrong program type, missing recovery, meal misalignment.
-                                    Fix those, and the effort you&#39;ve already put in starts working.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#lpFaq3"
-                                        aria-expanded="false" aria-controls="lpFaq3">
-                                    How much time do I actually need each week?
-                                </button>
-                            </h3>
-                            <div id="lpFaq3" class="accordion-collapse collapse" data-bs-parent="#lpFaqAccordion">
-                                <div class="accordion-body">
-                                    3&#8211;4 sessions, 45&#8211;60 minutes each. If that&#39;s too much right now,
-                                    2 sessions still works. The goal is to find what fits your actual week &#8212;
-                                    not what a fitness magazine says you should do.<br><br>
-                                    5:30 AM before the family wakes up. Lunch break. Post-bedtime.
-                                    Whatever window exists, we use it.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#lpFaq4"
-                                        aria-expanded="false" aria-controls="lpFaq4">
-                                    Do I have to follow a strict diet?
-                                </button>
-                            </h3>
-                            <div id="lpFaq4" class="accordion-collapse collapse" data-bs-parent="#lpFaqAccordion">
-                                <div class="accordion-body">
-                                    No strict meal plan. No cutting out food your family eats.<br><br>
-                                    You&#39;ll make small, specific changes that actually compound &#8212;
-                                    without becoming the guy who can&#39;t eat at a restaurant or has to cook
-                                    a separate meal at home.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="accordion-item">
-                            <h3 class="accordion-header">
-                                <button class="accordion-button collapsed" type="button"
-                                        data-bs-toggle="collapse" data-bs-target="#lpFaq5"
-                                        aria-expanded="false" aria-controls="lpFaq5">
-                                    Is this actually free? What&#39;s the catch?
-                                </button>
-                            </h3>
-                            <div id="lpFaq5" class="accordion-collapse collapse" data-bs-parent="#lpFaqAccordion">
-                                <div class="accordion-body">
-                                    The assessment is free. No credit card. No automatic upsell at the end.<br><br>
-                                    If you want personalised coaching after seeing your results, that option exists.
-                                    But you can take the assessment, get your roadmap, and never hear from me again.
-                                    I built it because most dad fitness advice is generic.
-                                    This gives you something specific to act on &#8212; right now.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <h2 class="lp-section-heading" id="faq-heading">Questions dads ask</h2>
+            <div class="lp-qa-wrap">
+                <details class="lp-qa" open>
+                    <summary><h3>What is DadFit?</h3></summary>
+                    <p>DadFit is a fitness consultancy for Indian dads with desk jobs, run by Raghu Ram, a NASM Certified Personal Trainer who is also a full-time software engineer and a dad. It teaches the fundamentals of diet, exercise and lifestyle for free, and helps dads apply them to their own life over the years.</p>
+                </details>
+                <details class="lp-qa">
+                    <summary><h3>What happens on the free 15-minute call?</h3></summary>
+                    <p>You tell Raghu about your work, your family, what you eat, any pain, and what you have tried before. He tells you honestly whether a consult would help you, or whether the free videos are enough for now. It is a conversation, not a workout plan or a sales script.</p>
+                </details>
+                <details class="lp-qa">
+                    <summary><h3>Is the call really free?</h3></summary>
+                    <p>Yes. The 15-minute discovery call is free and you do not enter any payment details. If a consult fits, that is a paid service. You will know the price before you decide, and you can say no.</p>
+                </details>
+                <details class="lp-qa">
+                    <summary><h3>How is DadFit different from a personal trainer or a 90-day program?</h3></summary>
+                    <p>A trainer watches your reps, and a 90-day program ends after 90 days. Life does not: there is always a new baby, a new job, travel, an injury or a wedding season. DadFit is a consultant you keep for years, not a coach you hire for 90 days. There are no transformation challenges and no fixed packages.</p>
+                </details>
+                <details class="lp-qa">
+                    <summary><h3>Who is DadFit for?</h3></summary>
+                    <p>Salaried Indian dads, roughly 30 to 45, with desk jobs and young kids, who are short on time and sleep and have restarted more than once. It is not for someone who wants a 30-day transformation, a six-pack shortcut, or a trainer to count every rep.</p>
+                </details>
+                <details class="lp-qa">
+                    <summary><h3>How many days a week do I need to work out?</h3></summary>
+                    <p>Two to four days a week can work, depending on your schedule. Raghu cut down from 5-6 gym days to 3-4 after he got married, and got better results. A plan you can keep up for years beats a perfect plan you drop in a month.</p>
+                </details>
+                <details class="lp-qa">
+                    <summary><h3>Do I have to give up rice, roti and home food?</h3></summary>
+                    <p>No. Indian home food can stay. It is usually high in carbs and fat and low in protein, so the work is in the balance and the portions. DadFit recommends 1.5 to 1.75 g of protein per kg of body weight a day, which is about 100-115 g for a 65 kg man.</p>
+                </details>
+                <details class="lp-qa">
+                    <summary><h3>How soon will I see results?</h3></summary>
+                    <p>It depends on the person, so DadFit does not promise a number or a date. Raghu lost about 15-16 kg in his first year and 33 kg in total. That is his own experience. Individual results vary.</p>
+                </details>
+                <details class="lp-qa">
+                    <summary><h3>I have back pain, knee pain or a medical condition. Can I still book?</h3></summary>
+                    <p>Yes, and please mention it when you book. Raghu is a certified trainer, not a doctor or a dietitian, so he does not diagnose or prescribe. See your doctor before starting a new diet or workout.</p>
+                </details>
             </div>
         </div>
     </section>
 
-    <!-- SECTION 5: FINAL CTA -->
+    <!-- FINAL CTA -->
     <section class="lp-final" aria-labelledby="final-cta-heading">
         <div class="lp-final-inner">
-            <div class="lp-eyebrow" style="margin-bottom:1.25rem">Free &#183; 3 minutes &#183; No obligation</div>
-            <h2 class="lp-section-heading" id="final-cta-heading" style="margin-bottom:1rem">
-                Find Your Specific Blockers<br>- Free Assessment
-            </h2>
-            <p class="lp-section-desc" style="margin-bottom:2.75rem">
-                Take the free assessment and discover your specific blockers.
-            </p>
+            <h2 class="lp-section-heading" id="final-cta-heading">Being unfit is hard. Being fit is hard. Only one pays you back.</h2>
+            <p class="lp-section-desc">Start with a 15-minute conversation.</p>
             <div class="lp-cta-group">
-                <a href="assessment.html" class="lp-cta-btn">FIND OUT WHY</a>
-                <div class="lp-microcopy">
-                    <span>3 minutes</span>
-                    <span>100% free</span>
-                    <span>Your specific blockers</span>
-                </div>
+                <a href="#book" class="lp-cta-btn js-book">Book my free call</a>
             </div>
         </div>
     </section>
-
-    <!-- FOOTER -->
+</main>
     <footer class="lp-footer">
         <div class="container">
             <div class="lp-footer-row">
-                <a href="#" aria-label="DadFit Home">
-                    <img src="images/logo.svg" alt="DAD FIT" height="14">
-                </a>
+                <a href="index.html" aria-label="DadFit home"><img src="images/logo.svg" alt="DadFit" height="14"></a>
                 <nav class="lp-footer-links" aria-label="Footer navigation">
-                    <a href="posts.html">Posts</a>
+                    <a href="contact.html" class="js-book">Book a free call</a>
+                    <a href="assessment.html">Free assessment</a>
                     <a href="resources.html">Resources</a>
-                    <a href="coffee.html">Buy Me a Coffee</a>
-                    <a href="https://www.youtube.com/playlist?list=PLPp5lrulpyPcG5hE_8WXX1irRDNqNLF-U"
-                       target="_blank" rel="noopener noreferrer">YouTube</a>
-                    <a href="contact.html">Contact</a>
+                    <a href="posts.html">Posts</a>
+                    <a href="https://www.youtube.com/playlist?list=PLPp5lrulpyPcG5hE_8WXX1irRDNqNLF-U" target="_blank" rel="noopener">YouTube</a>
+                    <a href="https://www.instagram.com/dadfit.in/" target="_blank" rel="noopener">Instagram</a>
+                    <a href="privacy.html">Privacy</a>
                 </nav>
             </div>
             <p class="lp-footer-legal">
-                &#169; 2026 DadFit &#183; NASM Certified Personal Trainer &#183;
-                Results are individual and may vary. This is not medical advice.
+                &copy; 2026 DadFit. Individual results vary. This site is not medical advice. See your doctor before starting a new diet or workout.
             </p>
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-    (function(){
-        var nav=document.getElementById('lp-nav');
-        var toggler=document.getElementById('lp-toggler');
-        var drawer=document.getElementById('lp-drawer');
-
-        window.addEventListener('resize',function(){
-            if(window.innerWidth>=992){
-                toggler.classList.remove('open');
-                drawer.classList.remove('open');
-                toggler.setAttribute('aria-expanded','false');
-            }
-        },{passive:true});
-
-        // Hamburger open/close
-        toggler.addEventListener('click',function(){
-            var open=drawer.classList.toggle('open');
-            toggler.classList.toggle('open',open);
-            toggler.setAttribute('aria-expanded',open?'true':'false');
-        });
-
-        // Close drawer on any drawer link click
-        drawer.querySelectorAll('a').forEach(function(a){
-            a.addEventListener('click',function(){
-                drawer.classList.remove('open');
-                toggler.classList.remove('open');
-                toggler.setAttribute('aria-expanded','false');
-            });
-        });
-
-        // Active nav link based on scroll position
-        var sections=document.querySelectorAll('section[id]');
-        var navLinks=document.querySelectorAll('.lp-nav-links a[href^="#"]');
-        window.addEventListener('scroll',function(){
-            var scrollY=window.scrollY+100;
-            var current='';
-            sections.forEach(function(sec){
-                if(scrollY>=sec.offsetTop) current=sec.id;
-            });
-            navLinks.forEach(function(l){
-                l.classList.toggle('active', l.getAttribute('href')==='#'+current);
-            });
-        },{passive:true});
-    })();
-    </script>
+    <div class="lp-sticky" id="lp-sticky"><a href="#book" class="lp-cta-btn js-book">Book my free call</a></div>
+    <script id="wf_anal" src="https://crm.zohopublic.in/crm/WebFormAnalyticsServeServlet?rid=b47b7136c23eee81b79fb3321f292fba56558a26fc9a485e8e27cd2a2713fe499cf7e1531ae927401628800dd1016186gid15aeff66373f47527cefa21525a1a5bd785579e5a5cca54dc81880c38fe2fe49gid6615305c100b02c2797baa279532a334df0c08d7c5d276aa6f00d701cb9fc5d4gid0de1c094b4fd1c68db7a92a50c505eed40d16753ffafc7bdcb9efe2f70e62468&tw=bc4319c92e06f01de41d875e51dbccaba4d56a016c249568a087b7b7ab893550"></script>
+    <script src="js/landing.js"></script>
+    <script src="js/book-call.js"></script>
 </body>
 </html>

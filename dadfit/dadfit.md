@@ -9,7 +9,7 @@ What DadFit sells, who it's for, and how every piece of brand work leads there.
 > - **What we teach** (every concept and number): [DadFit Ideology](dadfit-content/Resources/DadFit%20Ideology.md).
 > - **Never offer, price or promise anything that isn't in section 4.** If a piece seems to need it, ask Raghu.
 >
-> Last updated: 13 Dec 2026.
+> Last updated: 25 Dec 2026.
 
 ---
 
@@ -58,7 +58,7 @@ Everything today is a service: Raghu's time for money. There is no digital produ
 
 | Offer | What it is | Who can get it | Price | Status |
 |---|---|---|---|---|
-| **Discovery call** | A short call where Raghu gets to know the person and decides whether a consult fits | Anyone who asks | Free (to confirm, see section 14) | No booking link yet |
+| **Discovery call** | A short call where Raghu gets to know the person and decides whether a consult fits | Anyone who asks | Free, 15 minutes (confirmed 25 Dec 2026) | Booked through the form on [dadfit.in](https://dadfit.in/contact.html); Raghu confirms the time on WhatsApp |
 | **Consult** | After the discovery call: a detailed questionnaire, then a 45-60 min call that applies the fundamentals to the person's own life | People Raghu accepts after the discovery call | Paid. Proposed price in section 10, not confirmed | Not live |
 | **DadFit community** | A paid WhatsApp community for the years after. Members share what's going on, check in, and get help as life situations come up | **Only people Raghu vets.** Invite-only | Paid. A bit premium, to keep out people who won't take action, but reasonable. Proposed price in section 10, not confirmed | Not live |
 
@@ -175,7 +175,7 @@ Suggested on 12 Dec 2026 for Raghu to confirm or change. Until he confirms a pri
 
 | Offer | Proposed price | Why |
 |---|---|---|
-| Discovery call | Free, about 15-20 min | It's how Raghu vets people. Charging for it would turn people away before they've met him |
+| Discovery call | Free, 15 min (confirmed) | It's how Raghu vets people. Charging for it would turn people away before they've met him |
 | Consult | ₹2,500 | Pays for about 2 hours of Raghu's time per client: the discovery call, reading the questionnaire, the 45-60 min call and notes |
 | Community, monthly | ₹1,999 a month | A bit premium, to keep out people who won't take action, but still reasonable |
 | Community, yearly | ₹19,999 a year (about two months free) | DadFit is about years, so this is the plan to lead with. It also makes income steadier |
@@ -250,22 +250,21 @@ Suggested on 12 Dec 2026 for Raghu to confirm or change. Until he confirms a pri
 | Credentials | NASM Certified Personal Trainer and NASM nutrition certification, both finished by the end of 2024 |
 | Diet 70 / exercise 30 | His rule of thumb, not a study |
 
-The site still says 62 kg and 34 kg lost. New content uses 63 kg and 33 kg.
+The site and all new content use 63 kg and 33 kg.
 
 ## 13. Where things stand (Dec 2026)
 
 - **Instagram:** about 300 followers, and no paying clients yet. Three months of polished reels, then 3 carousels a day (fitness, daily advice, finance), got no traction. The plan in section 6 replaces both.
 - **Network:** none to sell to, so every customer will be a stranger (section 11).
 - **Live:** dadfit.in (assessment, resources, posts) and the YouTube playlist.
-- **Not live yet:** discovery-call booking, payments, the consult, the community, the newsletter, keyword auto-DMs.
-- **Site gaps:** no booking or newsletter sign-up, no Instagram or X links, the Buy Me a Coffee page is a placeholder, and the weight numbers differ from section 12.
+- **Not live yet:** a booking calendar (calls are requested by form), payments, the consult, the community, the newsletter, keyword auto-DMs.
+- **Site gaps:** no newsletter sign-up, no X link, no ad pixel. The Buy Me a Coffee page is a placeholder, so it is unlinked and hidden from search.
 
 ## 14. Still to decide
 
 Treat each of these as not live until it's filled in above.
 
 - Prices: confirm or change the proposal in section 10.
-- The discovery call: free or not, and how long.
 - The community's weekly routine and what membership includes, for example a weekly check-in thread or a monthly group call. Decide before the first member joins (section 11).
 - What a consult gives the person (for example a one-page plan for their week), decided before the first case study (section 11), and how follow-up consults work for community members.
 - The newsletter's tool, name and sign-up keyword.

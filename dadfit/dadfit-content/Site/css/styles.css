@@ -2095,3 +2095,10 @@ body:has(.resources-nav) .navbar {
         padding: 0 1rem 1rem;
     }
 }
+/* "Book a free call" button in the navbar */
+.nav-book{background:var(--primary-green);color:var(--primary-white);font-weight:700;font-size:.85rem;line-height:1;padding:.65rem 1.1rem;border-radius:50px;text-decoration:none;white-space:nowrap;display:inline-block}
+.nav-book:hover{background:#2ba854;color:var(--primary-white)}
+@media(min-width:992px){.navbar-nav{align-items:center}}
+.cta-box .btn-primary{background:var(--primary-green);border-color:var(--primary-green);color:var(--primary-white);font-weight:600}
+.cta-box .btn-primary:hover{background:#2ba854;border-color:#2ba854}
+@media(max-width:575px){.navbar-brand img{width:112px;height:auto}.nav-book{font-size:.8rem;padding:.6rem .9rem}}

@@ -208,16 +208,13 @@ WORKOUT STRUCTURE TEMPLATE:
 Each workout day should follow this format:
 
 ═══════════════════════════════════════
-💬 Hey, quick note from Coach Raghu
+A quick note from Raghu at DadFit
 ═══════════════════════════════════════
 
-This AI workout is a solid starting point! But if you ever feel stuck with form, nutrition, or just need someone to bounce ideas off - I'm here.
+This plan is a good start. But a plan does not know that you slept four hours, or that your knee hurts.
 
-I work with Indian dads who are juggling family, work, and fitness. No cookie-cutter plans, just real conversations about what works for YOUR life.
-
-If you'd like to chat: https://dadfit.in/contact
-
-(We can talk about workout tweaks, nutrition without crash diets, or just accountability check-ins over WhatsApp. Whatever helps!)
+I am a software engineer and a dad, and I help Indian dads with desk jobs fit this into real life. If you want to talk it through, book a free 15-minute call:
+https://dadfit.in/contact.html?utm_source=workout-builder
 
 ═══════════════════════════════════════
 
